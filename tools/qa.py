@@ -39,6 +39,10 @@ PAGES = [
     "posts/nocode-automation-n8n-make.html",
     "posts/pdf-data-extraction.html",
     "posts/it-security-checklist.html",
+    "posts/google-sheets-query-arrayformula.html",
+    "posts/chatgpt-meeting-notes-quotes.html",
+    "posts/cloud-backup-comparison-office.html",
+    "posts/office-network-printer-troubleshooting.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -169,11 +173,15 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 5개 표시", total == 5, f"{total}")
+            check("홈 카드 9개 표시", total == 9, f"{total}")
             page.click('[data-filter="security"]')
             page.wait_for_timeout(120)
             sec = page.locator("[data-post]:visible").count()
-            check("보안 필터 1개", sec == 1, f"{sec}")
+            check("보안 필터 2개", sec == 2, f"{sec}")
+            page.click('[data-filter="it"]')
+            page.wait_for_timeout(120)
+            itcat = page.locator("[data-post]:visible").count()
+            check("IT·업무환경 필터 1개", itcat == 1, f"{itcat}")
             page.click('[data-filter="all"]')
             page.fill("#q", "n8n")
             page.wait_for_timeout(150)
@@ -186,7 +194,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=ai", wait_until="load")
             page.wait_for_timeout(150)
             ai = page.locator("[data-post]:visible").count()
-            check("?cat=ai 링크 2개", ai == 2, f"{ai}")
+            check("?cat=ai 링크 3개", ai == 3, f"{ai}")
             check("?cat=ai 칩 활성", page.get_attribute('[data-filter="ai"]', "aria-pressed") == "true")
 
             # ---------- 글 페이지 기능 ----------
