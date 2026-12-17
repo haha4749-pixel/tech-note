@@ -17,7 +17,7 @@ assets/js/app.js               테마 · 홈 검색/필터 · 목차 · 진행�
 assets/js/posts.js             글 목록 메타데이터 (홈 필터가 참조)
 assets/img/og-default.png      OpenGraph/Twitter 카드 이미지 (1200×630)
 assets/favicon.svg             파비콘
-sitemap.xml  robots.txt  ads.txt  feed.xml
+sitemap.xml  robots.txt  ads.txt  feed.xml  404.html  .nojekyll
 qa/                            검증 스크린샷·리포트
 tools/qa.py                    헤드리스 Chromium 검증 스크립트
 ```

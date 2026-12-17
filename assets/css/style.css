@@ -310,7 +310,7 @@ html[data-theme="light"] .icon-btn .moon { display: none; }
 .editor-note b { color: var(--ink); }
 
 /* article */
-.post-layout { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 26px 0 50px; }
+.post-layout { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 26px 20px 50px; }
 @media (min-width: 1060px) {
   .post-layout { grid-template-columns: minmax(0, 720px) 232px; justify-content: center; gap: 56px; }
 }
