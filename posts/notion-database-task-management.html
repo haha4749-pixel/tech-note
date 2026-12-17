@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법 | 테크노트</title>
+<meta name="description" content="업무 목록을 표로만 쓰면 금방 엉킵니다. 상태·담당·마감일 속성을 나누고 보드·캘린더 뷰를 따로 두면 같은 목록을 용도별로 볼 수 있습니다. 무료 플랜 제한과 운영 규칙까지 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/notion-database-task-management.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법">
+<meta property="og:description" content="상태·담당·마감일 네 가지 속성과 용도별 뷰. 속성을 많이 만들수록 아무도 안 채웁니다.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/notion-database-task-management.html">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:section" content="엑셀·시트·노션">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="노션 데이터베이스로 업무 목록 관리하기, 속성부터">
+<meta name="twitter:description" content="뷰는 복제가 아니라 필터입니다. 처음 잡을 네 가지 속성과 무료 플랜 제한.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법",
+  "description": "업무 목록을 노션 데이터베이스로 옮길 때 필요한 속성 설계, 뷰 운영, 삭제 사고를 막는 규칙과 무료 플랜 제한을 정리한 실무 가이드.",
+  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "articleSection": "엑셀·시트·노션",
+  "keywords": "노션 데이터베이스, 업무 관리, 상태 속성, 보드 뷰, 캘린더 뷰, 노션 무료 플랜",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/notion-database-task-management.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
+    {"@type": "ListItem", "position": 2, "name": "엑셀·시트·노션", "item": "https://haha4749-pixel.github.io/tech-note/?cat=office"},
+    {"@type": "ListItem", "position": 3, "name": "노션 데이터베이스 업무 관리"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office" aria-current="page">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../index.html?cat=it">IT 환경</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=office">엑셀·시트·노션</a><span>/</span>
+        <span>노션 데이터베이스 업무 관리</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=office">엑셀·시트·노션</a>
+        <h1>노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법</h1>
+        <p class="dek">노션에 업무 목록을 만들었다가 두 달 뒤에 아무도 안 쓰는 페이지가 되는 이유는 대개 입력 칸이 너무 많아서입니다. 처음에 필요한 속성은 네 개면 충분하고, 나머지는 실제로 거를 일이 생겼을 때 붙이면 됩니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span class="sep">·</span><span>읽는 시간 약 9분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>노션 데이터베이스는 페이지 목록이 아니라 <b>속성을 붙인 업무 목록</b>으로 쓸 때 쓸모가 생깁니다.</li>
+          <li>처음에는 <b>상태·담당·마감일·우선순위</b> 네 가지면 충분합니다.</li>
+          <li>뷰는 데이터를 복제하는 게 아니라 <b>같은 목록을 다르게 거르는 창</b>입니다.</li>
+          <li>속성을 많이 만들면 입력이 귀찮아져서 결국 아무도 안 채웁니다.</li>
+          <li>무료·유료 제한은 요금제에 따라 다르므로 팀 도입 전 공식 요금 페이지를 확인하세요.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>노션을 처음 쓰는 팀이 가장 많이 하는 일은 표 블록으로 업무 목록을 만드는 것입니다. 처음 몇 주는 잘 굴러갑니다. 항목이 50개를 넘고 담당자가 셋을 넘으면 같은 질문이 반복됩니다. “내 것만 볼 수 없나요”, “마감 지난 건 어디 있죠”, “이거 끝난 건가요”.</p>
+
+        <h2 id="table"><span class="h2n">1</span>표로 쓰다가 막히는 지점</h2>
+
+        <p>표 블록은 칸에 글자를 넣는 도구입니다. 담당자가 누구인지, 마감이 언제인지가 그냥 글자라서, “담당자가 나인 행만” 같은 걸 물을 수 없습니다. 데이터베이스로 바꾸면 각 행이 하나의 페이지가 되고 행마다 속성이 붙습니다. 핵심은 행을 늘리는 게 아니라 <b>나중에 걸러 볼 기준을 속성으로 미리 정해 두는 것</b>입니다.</p>
+
+        <p>행을 페이지로 쓴다는 점도 다릅니다. 업무 하나에 회의 메모, 첨부 파일, 체크리스트를 그 행 안에 넣어 둘 수 있습니다. 목록에는 요약만 보이고, 열어 보면 진행 기록이 남습니다.</p>
+
+        <h2 id="props"><span class="h2n">2</span>속성 설계: 네 가지면 시작됩니다</h2>
+
+        <div class="table-wrap">
+          <table>
+            <caption>처음 만들 속성</caption>
+            <thead><tr><th>속성</th><th>형식</th><th>정해 둘 것</th></tr></thead>
+            <tbody>
+              <tr><td>상태</td><td>상태 또는 선택</td><td>이름을 팀에서 하나로 통일(예: 지시됨·진행 중·검토 대기·완료·보류)</td></tr>
+              <tr><td>담당</td><td>사람 또는 선택</td><td>외부 협업자가 섞이면 선택이 관리하기 쉬움</td></tr>
+              <tr><td>마감일</td><td>날짜</td><td>날짜만 쓸지, 시간까지 쓸지</td></tr>
+              <tr><td>우선순위</td><td>선택</td><td>높음이 전체의 절반을 넘지 않게 운영</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>여기에 요청 내용과 결과 기록을 텍스트 속성으로 붙이면, 행을 열지 않고도 목록에서 내용을 확인할 수 있습니다. 반대로 태그, 프로젝트, 부서, 분류를 처음부터 다 만들면 입력 화면만 길어집니다. 실제로 거르는 데 쓰는 속성만 남기는 편이 오래갑니다.</p>
+
+        <p>속성 이름도 중요합니다. “상태”와 “진행상태”가 섞이면 필터가 갈라져서 한쪽 목록에서 빠진 항목이 생깁니다. 이름을 바꿀 때는 기존 행 값까지 함께 바뀌는지 확인하고, 팀 공지 한 줄을 남겨 두세요.</p>
+
+        <div class="callout warn">
+          <p><b>속성을 지워도 되는지 먼저 확인.</b> 속성을 지우면 그 열의 값이 전부 사라집니다. 잠시 안 쓰는 속성이라면 지우지 말고 뷰에서 숨기세요. 데이터는 남고 화면만 가벼워집니다.</p>
+        </div>
+
+        <h2 id="views"><span class="h2n">3</span>뷰는 복제가 아니라 필터입니다</h2>
+
+        <p>같은 데이터베이스를 여러 뷰로 볼 수 있다는 점이 노션 업무 관리의 핵심입니다. 뷰마다 필터·정렬·표시할 속성을 다르게 두면, 하나의 목록을 용도별로 나눠 쓸 수 있습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>업무 목록에 자주 쓰는 뷰</caption>
+            <thead><tr><th>뷰</th><th>거르는 조건</th><th>쓰는 상황</th></tr></thead>
+            <tbody>
+              <tr><td>표</td><td>조건 없음(전체)</td><td>주간 점검, 누락 확인</td></tr>
+              <tr><td>내 할 일</td><td>담당 = 나, 상태 ≠ 완료</td><td>출근 후 오늘 할 일 확인</td></tr>
+              <tr><td>보드</td><td>상태를 열로 표시</td><td>어느 단계에서 막히는지 볼 때</td></tr>
+              <tr><td>캘린더</td><td>마감일 기준</td><td>마감이 몰린 주를 미리 볼 때</td></tr>
+              <tr><td>검토 대기</td><td>상태 = 검토 대기</td><td>승인·확인할 건만 모을 때</td></tr>
+              <tr><td>타임라인</td><td>시작일·마감일</td><td>기간이 겹치는 일을 볼 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>뷰에서 행을 고치면 원본 데이터가 바뀝니다. 뷰를 지워도 행은 남습니다. 반대로 데이터베이스 자체를 지우면 모든 뷰와 행이 함께 사라집니다. 이 차이를 모르고 정리하다가 목록을 날리는 일이 생기니, 삭제 전에는 데이터베이스인지 뷰인지 먼저 확인하세요. 삭제한 페이지는 휴지통에서 되살릴 수 있지만, 기간이 지나면 사라집니다.</p>
+
+        <h2 id="rules"><span class="h2n">4</span>운영 규칙</h2>
+
+        <p>도구보다 규칙이 오래갑니다. 아래 네 줄만 정해도 “전부 진행 중”이 되는 상황은 줄어듭니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>팀에서 합의할 규칙</caption>
+            <thead><tr><th>상황</th><th>규칙</th><th>없을 때 생기는 일</th></tr></thead>
+            <tbody>
+              <tr><td>상태 변경</td><td>지시한 사람이 “지시됨”, 맡은 사람이 “진행 중”, 결과를 올리면 “검토 대기”, 확인한 사람이 “완료”</td><td>모든 행이 “진행 중”에 쌓임</td></tr>
+              <tr><td>일이 갈라질 때</td><td>새 행으로 나누고, 원래 행에 어디로 갈라졌는지 한 줄</td><td>한 행에 여러 일이 섞여 완료 처리가 안 됨</td></tr>
+              <tr><td>결과 기록</td><td>채팅이 아니라 행 안의 결과·인수인계 칸에 요약</td><td>담당이 바뀌면 경위를 찾을 수 없음</td></tr>
+              <tr><td>완료 정리</td><td>지우지 말고 기본 뷰에서 “완료 제외” 필터</td><td>기록이 사라지거나 목록이 끝없이 길어짐</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>규칙은 첫 주에만 지켜지는 경우가 많습니다. 한 달에 한 번 30분, 전체 목록을 열어 담당·상태·마감일이 비어 있는 행만 훑는 시간을 정해 두면 유지됩니다.</p>
+
+        <h2 id="plan"><span class="h2n">5</span>무료 플랜으로 어디까지 되나</h2>
+
+        <p>노션 무료 플랜의 제한은 2026년 12월 17일 공식 요금 페이지와 도움말에서 확인한 값입니다. 요금제 정책은 바뀔 수 있으니 도입 전에 다시 확인하세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>노션 무료 플랜 제한 (2026-12-17 확인)</caption>
+            <thead><tr><th>항목</th><th>무료 플랜</th><th>영향</th></tr></thead>
+            <tbody>
+              <tr><td>게스트</td><td>워크스페이스당 10명</td><td>외부 협업자가 그 이상이면 유료 검토</td></tr>
+              <tr><td>페이지 기록</td><td>7일</td><td>그 이전 수정 내용은 되돌릴 수 없음</td></tr>
+              <tr><td>파일 업로드</td><td>파일 1개 5MB</td><td>스캔 PDF·큰 이미지 첨부에 제약</td></tr>
+              <tr><td>워크스페이스 저장 공간</td><td>512MB</td><td>파일을 많이 붙이면 금방 참</td></tr>
+              <tr><td>블록</td><td>2명 이상 워크스페이스는 1,000블록</td><td>업무 목록이 커지면 한계에 닿음</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>혼자 쓰는 업무 목록이라면 무료로 충분한 경우가 많습니다. 팀으로 쓰기 시작하면 게스트 수와 기록 보관 기간이 먼저 걸립니다. 특히 7일 기록은 “지난달에 누가 이 값을 바꿨나”를 확인할 수 없다는 뜻이라, 인수인계가 필요한 조직에서는 유료 플랜의 이유가 됩니다.</p>
+
+        <h2 id="vs"><span class="h2n">6</span>시트와 나누는 기준</h2>
+
+        <p>계산이 중심이면 시트, 상태와 담당과 기록이 중심이면 데이터베이스가 맞습니다. 견적서 합계, 재고 수량, 정산 금액처럼 숫자를 더하고 빼는 일은 노션보다 스프레드시트가 빠릅니다. 반대로 “누가 언제 무엇을 했는지”가 중요하면 노션이 낫습니다.</p>
+
+        <p>둘을 섞어 쓰는 방법도 있습니다. 금액 계산은 시트에 두고, 노션에는 그 파일 링크와 진행 상태만 적는 식입니다. 어느 쪽이 원본인지 정해 두지 않으면, 두 곳의 숫자가 달라졌을 때 어느 쪽을 믿을지 알 수 없게 됩니다. 도구 선택 기준은 <a href="excel-sheets-notion.html">엑셀·구글시트·노션 비교 글</a>에 더 자세히 적었습니다.</p>
+
+        <p>목록이 자리를 잡으면 반복 입력을 자동화할 수 있습니다. 폼으로 접수받거나, 다른 도구의 알림으로 행을 만드는 방식입니다. 다만 자동으로 만든 행의 속성 이름이 바뀌면 자동화가 조용히 멈추므로, 속성 이름은 함부로 바꾸지 않는 규칙이 필요합니다. <a href="nocode-automation-n8n-make.html">노코드 자동화 글</a>에서 다룬 “열 이름 고정” 원칙과 같습니다.</p>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>표 블록을 데이터베이스로 바꿀 수 있나요?</summary>
+          <div class="a"><p>표 블록에는 속성이 없어서 그대로는 업무 목록으로 쓸 수 없습니다. 업무 목록으로 쓸 계획이라면 처음부터 데이터베이스로 만드는 편이 낫고, 이미 표로 쌓인 항목은 데이터베이스를 새로 만들어 복사해 옮기는 방식이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>속성은 몇 개까지 만드는 게 좋나요?</summary>
+          <div class="a"><p>정해진 수는 없지만, 필터·정렬·정리에 쓰지 않는 속성은 빼는 편이 좋습니다. 입력 칸이 길어질수록 아무도 채우지 않게 됩니다. 한 달 써 보고 한 번도 거르는 데 쓰지 않은 속성은 뷰에서 숨기세요.</p></div>
+        </details>
+        <details>
+          <summary>담당을 사람 속성으로 할까요, 선택으로 할까요?</summary>
+          <div class="a"><p>팀원이 노션 계정을 갖고 있으면 사람 속성이 편합니다. 알림과 “내 할 일” 필터가 그대로 동작합니다. 외부 협업자나 계정 없는 담당이 섞이면 선택 형식이 관리하기 쉽습니다.</p></div>
+        </details>
+        <details>
+          <summary>완료된 행이 쌓여 목록이 길어집니다.</summary>
+          <div class="a"><p>완료 행을 지우지 말고 기본 뷰에서 상태가 완료인 행을 거르는 필터를 걸어 두세요. 기록은 남고 화면은 짧아집니다. 분기마다 별도 보관용 데이터베이스로 옮기는 방법도 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>다른 데이터베이스와 연결할 수 있나요?</summary>
+          <div class="a"><p>관계형 속성으로 프로젝트 목록과 업무 목록을 연결하고, 롤업으로 관련 값을 모을 수 있습니다. 다만 처음부터 연결하면 구조가 복잡해지므로, 한 목록 운영이 자리 잡은 뒤에 검토하세요.</p></div>
+        </details>
+        <details>
+          <summary>뷰에서 지운 행은 어디로 가나요?</summary>
+          <div class="a"><p>뷰에서 행을 지우면 데이터베이스에서도 지워지고 휴지통으로 갑니다. 뷰만 없애고 싶다면 행이 아니라 뷰 탭을 닫아야 합니다. 이 둘을 헷갈리면 목록이 통째로 비어 보입니다.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="excel-sheets-notion.html"><span class="dir">함께 읽기</span>엑셀 vs 구글시트 vs 노션 — 정산·재고 관리 선택 기준</a>
+        <a href="saas-pricing-comparison-checklist.html"><span class="dir">다음 글</span>SaaS 요금 비교, 월 요금표만 보면 비싸게 계약합니다</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>노션</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+          <li><a href="../index.html?cat=it">IT·업무환경</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

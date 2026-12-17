@@ -2,12 +2,13 @@
 """테크노트 정적 사이트 검증 (헤드리스 Chromium)
 
 검사 항목
-- 10개 페이지 로드, 콘솔 오류 0 / 페이지 예외 0 / 실패한 요청 0
+- 22개 페이지 로드, 콘솔 오류 0 / 페이지 예외 0 / 실패한 요청 0
 - title·description·canonical·h1 존재, JSON-LD 파싱
 - 내부 링크(상대 경로) 전부 200, 이미지 로드
 - 홈 검색·카테고리 필터 동작
 - 글 페이지 목차 생성, 테마 전환·유지
 - 모바일(390px) 가로 넘침 없음
+- 금지 표현(알아보겠습니다·결론적으로·디지털 전환 등) 0
 - 스크린샷 저장(qa/)
 
 사용:
@@ -34,6 +35,14 @@ QA = ROOT / "qa"
 
 PAGES = [
     "index.html",
+    "posts/excel-xlookup-vs-vlookup.html",
+    "posts/spreadsheet-slow-checklist.html",
+    "posts/hometax-e-tax-invoice-automation.html",
+    "posts/saas-pricing-comparison-checklist.html",
+    "posts/notion-database-task-management.html",
+    "posts/pdf-edit-ocr-practical-guide.html",
+    "posts/excel-pivot-table-practical-guide.html",
+    "posts/work-account-password-2fa-guide.html",
     "posts/ai-work-prompt-patterns.html",
     "posts/excel-sheets-notion.html",
     "posts/nocode-automation-n8n-make.html",
@@ -173,15 +182,19 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 9개 표시", total == 9, f"{total}")
+            check("홈 카드 17개 표시", total == 17, f"{total}")
             page.click('[data-filter="security"]')
             page.wait_for_timeout(120)
             sec = page.locator("[data-post]:visible").count()
-            check("보안 필터 2개", sec == 2, f"{sec}")
+            check("보안 필터 3개", sec == 3, f"{sec}")
+            page.click('[data-filter="office"]')
+            page.wait_for_timeout(120)
+            office = page.locator("[data-post]:visible").count()
+            check("엑셀·시트·노션 필터 6개", office == 6, f"{office}")
             page.click('[data-filter="it"]')
             page.wait_for_timeout(120)
             itcat = page.locator("[data-post]:visible").count()
-            check("IT·업무환경 필터 1개", itcat == 1, f"{itcat}")
+            check("IT·업무환경 필터 2개", itcat == 2, f"{itcat}")
             page.click('[data-filter="all"]')
             page.fill("#q", "n8n")
             page.wait_for_timeout(150)
@@ -194,7 +207,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=ai", wait_until="load")
             page.wait_for_timeout(150)
             ai = page.locator("[data-post]:visible").count()
-            check("?cat=ai 링크 3개", ai == 3, f"{ai}")
+            check("?cat=ai 링크 4개", ai == 4, f"{ai}")
             check("?cat=ai 칩 활성", page.get_attribute('[data-filter="ai"]', "aria-pressed") == "true")
 
             # ---------- 글 페이지 기능 ----------
@@ -242,7 +255,7 @@ def main() -> int:
             mp = mob.new_page()
             mob_errors = []
             mp.on("pageerror", lambda e: mob_errors.append(str(e)))
-            for rel in ["index.html", "posts/it-security-checklist.html"]:
+            for rel in ["index.html", "posts/it-security-checklist.html", "posts/hometax-e-tax-invoice-automation.html"]:
                 mp.goto(base_url + rel, wait_until="load")
                 mp.wait_for_timeout(200)
                 overflow = mp.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
@@ -264,6 +277,16 @@ def main() -> int:
                     if w.lower() in text.lower():
                         hits.append(f"{rel}:{w}")
             check("교체용 표시 문구 없음", not hits, ", ".join(hits[:5]))
+
+            banned = ["알아보겠습니다", "결론적으로", "디지털 전환", "살겨보겠습니다", "것이 중요합니다", "업무시간 30"]
+            banned_hits = []
+            for rel in PAGES:
+                page.goto(base_url + rel, wait_until="load")
+                text = page.inner_text("body")
+                for w in banned:
+                    if w in text:
+                        banned_hits.append(f"{rel}:{w}")
+            check("금지 표현 없음", not banned_hits, ", ".join(banned_hits[:5]))
 
             browser.close()
     finally:
