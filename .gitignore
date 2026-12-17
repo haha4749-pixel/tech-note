@@ -1,2 +1,4 @@
 .qa-root/
 tool-results/
+qa/
+__pycache__/
