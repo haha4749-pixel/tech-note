@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준 | 테크노트</title>
+<meta name="description" content="엑셀, 구글시트, 노션 중 무엇에 정산·재고를 두어야 할까요. 기능 목록이 아니라 누가 어디서 무엇을 고치는지로 비교하고, 정산·재고·거래처 관리별 선택 기준과 이관할 때 깨지는 지점을 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준">
+<meta property="og:description" content="정산·재고·거래처 관리를 어디에 둘지, 실제 업무 흐름으로 비교한 선택 기준.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:section" content="엑셀·시트·노션">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엑셀 vs 구글시트 vs 노션 — 정산·재고 관리 선택 기준">
+<meta name="twitter:description" content="누가 어디서 무엇을 고치는지로 비교하는 세 도구 선택법.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준",
+  "description": "엑셀, 구글시트, 노션을 기능이 아니라 업무 흐름으로 비교하고 정산·재고·거래처 관리별 선택 기준과 이관 시 깨지는 지점을 정리한 가이드.",
+  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "articleSection": "엑셀·시트·노션",
+  "keywords": "엑셀 구글시트 차이, 노션 재고 관리, 소상공인 정산, 1인사업자 장부, 스프레드시트 비교",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
+    {"@type": "ListItem", "position": 2, "name": "엑셀·시트·노션", "item": "https://haha4749-pixel.github.io/tech-note/?cat=office"},
+    {"@type": "ListItem", "position": 3, "name": "엑셀 vs 구글시트 vs 노션 선택 기준"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office" aria-current="page">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=office">엑셀·시트·노션</a><span>/</span>
+        <span>도구 선택 기준</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=office">엑셀·시트·노션</a>
+        <h1>엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준</h1>
+        <p class="dek">세 도구는 잘하는 일이 다릅니다. 정산은 계산이니까 스프레드시트, 거래처는 맥락이니까 노션 — 이 정도로 갈리는데, 막상 옮기면 파일이 깨집니다. 무엇을 어디에 둘지, 옮길 때 뭐가 깨지는지 적었습니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li><b>계산이 많으면 엑셀</b>, <b>여럿이 동시에 고치면 구글시트</b>, <b>글과 데이터를 같이 관리하면 노션</b>입니다.</li>
+          <li>정산·재고는 <b>스프레드시트</b>가 안전합니다. 노션은 계산보다 기록·추적에 강합니다.</li>
+          <li>도구를 바꾸는 비용보다 <b>한 달 마감이 맞는지</b>가 먼저입니다. 합계가 안 맞으면 도구를 바꿔도 안 맞습니다.</li>
+          <li>이관할 때 깨지는 것은 대부분 <b>날짜·품목코드·병합 셀</b> 세 가지입니다.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>“엑셀과 구글시트 중 뭐가 좋아요?”라는 질문에 정답은 없습니다. 대신 <strong>누가, 몇 명이, 어떤 기기에서 고치는지</strong>를 알면 답이 거의 정해집니다. 여기서는 세 도구를 기능 목록으로 나열하지 않고, 작은 회사에서 실제로 마주치는 일(정산, 재고, 거래처)을 기준으로 비교합니다.</p>
+
+        <h2 id="identity"><span class="h2n">1</span>세 도구는 같은 것이 아니다</h2>
+
+        <p>먼저 오해 하나. 엑셀과 구글시트는 <strong>계산 도구</strong>고, 노션은 <strong>기록 도구</strong>입니다. 노션에도 표가 있고 수식이 있지만, 몇 만 행을 집계하라고 만든 제품은 아닙니다. 반대로 스프레드시트에 매뉴얼이나 회의록을 넣으면, 나중에 그 파일을 여는 사람이 없어집니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>세 도구의 성격 차이</caption>
+            <thead><tr><th>구분</th><th>엑셀</th><th>구글시트</th><th>노션</th></tr></thead>
+            <tbody>
+              <tr><td>기본 성격</td><td>설치형 계산 도구</td><td>웹 기반 계산 도구</td><td>문서 + 데이터베이스</td></tr>
+              <tr><td>강한 일</td><td>대량 계산, 피벗, 매크로, 외부 파일 병합</td><td>동시 편집, 공유, 버전 기록, 자동화 연동</td><td>글·표·체크리스트·일정을 한 화면에</td></tr>
+              <tr><td>약한 일</td><td>여럿이 동시에 고치기, 모바일 입력</td><td>아주 무거운 계산, 복잡한 매크로</td><td>대량 집계, 복잡한 수식, 피벗</td></tr>
+              <tr><td>행 한계(참고)</td><td>시트당 1,048,576행</td><td>스프레드시트당 1,000만 셀</td><td>행 수보다 뷰·필터 성능이 먼저 걸림</td></tr>
+              <tr><td>오프라인</td><td>기본 동작</td><td>설정 시 제한적 동작</td><td>제한적</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>행 한계는 참고값입니다. 실제로는 그 한계에 닿기 전에 <strong>사람이 표를 읽기 어려워지는 지점</strong>에서 문제가 생깁니다. 1인사업자의 1년치 거래가 수만 행을 넘는 경우는 드물고, 대부분은 월 단위로 나누는 편이 안전합니다.</p>
+
+        <h2 id="criteria"><span class="h2n">2</span>판단 기준 다섯 가지</h2>
+
+        <h3>① 누가 고치나</h3>
+        <p>혼자 고치면 엑셀이든 구글시트든 상관없습니다. 직원·배우자·외주 회계사와 <strong>같은 파일을 동시에</strong> 고쳐야 한다면 구글시트가 압도적으로 편합니다. 엑셀도 공동 작성이 되지만, 파일을 메일로 주고받는 습관이 남아 있으면 “최종본_진짜최종.xlsx”가 생깁니다. 한 번 생기면 그 뒤로는 어느 게 진짜인지 아무도 모릅니다.</p>
+
+        <h3>② 계산이 얼마나 복잡한가</h3>
+        <p>부가세 신고용 집계, 원가 계산, 재고 회전처럼 <strong>여러 시트를 참조하는 계산</strong>이 많으면 엑셀이 유리합니다. 피벗테이블, 파워쿼리, 조건부 서식이 성숙해 있고, 파일을 열어 두고 작업하는 속도도 빠릅니다. 구글시트도 배열 수식과 QUERY 함수로 충분히 처리되지만, 시트가 커지면 체감 속도가 떨어집니다.</p>
+
+        <h3>③ 어디서 입력하나</h3>
+        <p>매장·현장에서 휴대폰으로 재고를 세거나 사진을 붙여야 한다면 구글시트가 낫습니다. 앱이 가볍고, 링크만 있으면 접근됩니다. 노션도 모바일 앱이 좋지만, 표에 숫자를 빠르게 넣는 작업은 스프레드시트보다 느립니다.</p>
+
+        <h3>④ 밖에 보여 줘야 하나</h3>
+        <p>거래처에 견적서·거래명세서를 보낼 때는 <strong>PDF로 출력했을 때 어떻게 보이는지</strong>가 걸립니다. 엑셀은 인쇄 영역·페이지 나누기를 세밀하게 잡을 수 있고, 구글시트는 링크 공유와 PDF 내보내기가 간편합니다. 노션은 견적서 출력용으로는 불편합니다.</p>
+
+        <h3>⑤ 자동화와 연결</h3>
+        <p>메일·폼·메신저와 연결해 자동으로 기록하려면 구글시트가 가장 무난합니다. 대부분의 노코드 도구가 구글시트를 기본으로 지원하고, Apps Script로 직접 처리할 수도 있습니다. 엑셀은 파워 오토메이트(윈도우 환경 중심)나 데스크톱 스크립트가 필요해 진입 장벽이 있습니다. 이 부분은 <a href="nocode-automation-n8n-make.html">n8n·Make 입문 글</a>에서 더 다룹니다.</p>
+
+        <h2 id="settlement"><span class="h2n">3</span>정산: 어디에 두면 덜 틀리나</h2>
+
+        <p>정산은 <strong>한 달에 한 번, 정해진 순서로, 합계가 맞아야 하는</strong> 업무입니다. 이런 일에는 스프레드시트가 맞습니다. 갈리는 건 도구가 아니라 <strong>표 구조</strong>입니다.</p>
+
+        <p>월말에 맞춰 놓고 보면 틀리는 자리는 늘 비슷합니다. 단가가 중간에 바뀐 품목, 부가세 포함과 별도가 섞인 행, 반품이 빠진 합계. 구조가 잡혀 있으면 이 세 군데만 봐도 대부분 걸립니다.</p>
+
+        <ul>
+          <li><b>한 행에 한 거래.</b> 한 셀에 “삼겹살 3kg 외 2건”처럼 여러 건을 넣지 않습니다.</li>
+          <li><b>열은 고정.</b> 날짜, 거래처, 품목코드, 수량, 단가, 공급가액, 부가세, 합계, 비고 — 순서를 바꾸지 않습니다.</li>
+          <li><b>월마다 파일을 복사.</b> 같은 시트에 계속 쌓으면 수식 범위가 어긋나고, 작년 값을 실수로 고칩니다. `2026-12_정산.xlsx`처럼 월 단위로 복사해 쓰고, 연간 요약만 따로 둡니다.</li>
+          <li><b>합계는 마지막 행이 아니라 별도 칸에.</b> 행을 추가해도 합계가 따라오도록 표 전체를 범위로 잡습니다.</li>
+        </ul>
+
+        <div class="callout">
+          <p><b>부가세 계산은 도구를 따로 쓰는 편이 빠릅니다.</b> 공급가액과 부가세를 오가며 계산하거나, 간이과세·일반과세를 비교할 때는 계산기에 넣고 결과만 장부에 옮기는 방법이 실수를 줄입니다. (운영자가 만든 무료 계산기 <a href="https://haha4749-pixel.github.io/segeumsem/" target="_blank" rel="noopener">세금셈</a>에서 3.3% 실수령, 간이과세, 종합소득세 추정을 계산할 수 있습니다. 직접 만든 도구임을 밝힙니다.)</p>
+        </div>
+
+        <p>정산 표를 처음부터 만들기 어렵다면 <strong>미리 만든 템플릿</strong>에서 시작하는 편이 낫습니다. (같은 운영자가 만든 <b>오토킷</b>은 거래명세서 발행대장, 입금·미수금 추적, 월매출·마진 대시보드를 엑셀 시트로 묶어 둔 키트입니다. 직접 만든 도구입니다.) 다만 템플릿을 쓸 때도 <strong>자기 업종의 계정 과목과 세율</strong>이 맞는지 첫 달에 반드시 확인하세요.</p>
+
+        <h2 id="inventory"><span class="h2n">4</span>재고: 스프레드시트로 시작하고, 필요하면 앱으로</h2>
+
+        <p>재고는 정산보다 어렵습니다. 같은 품목이 입고·출고·반품·폐기로 계속 변하기 때문입니다. 처음부터 재고관리 앱을 도입하면 편하지만, 품목이 30개 이하이고 거래처가 한정적이라면 스프레드시트로 충분합니다.</p>
+
+        <p>스프레드시트로 재고를 관리할 때 최소 구조는 세 개의 시트입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>재고 관리 최소 구조</caption>
+            <thead><tr><th>시트</th><th>들어갈 것</th><th>지켜야 할 규칙</th></tr></thead>
+            <tbody>
+              <tr><td>품목</td><td>품목코드, 품명, 규격, 단위, 안전재고</td><td>품목코드는 절대 바꾸지 않음</td></tr>
+              <tr><td>입출고</td><td>날짜, 품목코드, 구분(입고/출고/조정), 수량, 사유</td><td>한 행에 한 품목, 수정 대신 조정 행 추가</td></tr>
+              <tr><td>현황</td><td>품목별 현재고, 최근 입고일, 부족 여부</td><td>수식으로만 계산, 직접 입력 금지</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>가장 흔한 실패는 <strong>현황 시트에 숫자를 직접 고치는 것</strong>입니다. 그러면 입출고 기록과 현황이 어긋나고, 어느 쪽이 맞는지 알 수 없게 됩니다. 수량이 틀렸을 때는 고치지 말고 <strong>‘조정’ 행을 하나 더 넣으세요</strong>. 기록이 남으면 나중에 원인을 찾을 수 있습니다. 이 습관이 없으면 재고는 몇 달 안에 못 믿는 숫자가 됩니다.</p>
+
+        <div class="callout warn">
+          <p><b>재고를 노션에 두려면.</b> 품목 데이터베이스와 입출고 데이터베이스를 만들고 <b>관계형(Relation)</b>으로 연결하면 품목별 이력이 한눈에 보입니다. 다만 현재고를 자동으로 내는 <b>롤업(Rollup)</b>은 행이 쌓일수록 느려지고, 원가 계산처럼 조건이 얽히면 수식이 금방 복잡해집니다. 기록은 노션, 집계는 스프레드시트 — 이렇게 나누는 게 오래 갑니다.</p>
+        </div>
+
+        <h2 id="crm"><span class="h2n">5</span>거래처·문의 관리: 노션이 잘 맞는 영역</h2>
+
+        <p>거래처 관리는 숫자보다 <strong>맥락</strong>입니다. “이 업체는 결제일이 늦고, 담당자가 바뀌었고, 지난번에 라벨 규격을 문의했다” 같은 정보는 표의 칸에 넣기 어렵습니다. 노션은 업체별 페이지를 만들고 그 안에 메모·파일·미팅 기록을 쌓을 수 있어 이 용도에 강합니다.</p>
+
+        <p>구성은 단순하게 시작하세요.</p>
+        <ul>
+          <li><b>거래처 DB</b> — 업체명, 담당자, 연락처, 거래 상태, 최근 연락일</li>
+          <li><b>문의 DB</b> — 문의일, 거래처(관계형), 내용, 상태(접수/답변/종결), 담당</li>
+          <li><b>제품·단가 DB</b> — 품목, 규격, 단가, 적용 시작일</li>
+        </ul>
+        <p>이 세 개를 관계형으로 연결하면 “이 업체에 어떤 문의가 있었고 어떤 단가로 거래 중인지”를 한 화면에서 볼 수 있습니다. 단, <strong>금액 합계·마진 계산은 노션에서 하지 마세요.</strong> 스프레드시트로 내보내 계산하는 편이 정확합니다.</p>
+
+        <h2 id="migration"><span class="h2n">6</span>옮길 때 깨지는 세 가지</h2>
+
+        <p>도구를 바꾸면 데이터가 깨집니다. 예외 없이. 대부분 아래 세 군데서 생기니, 옮기기 전에 이것만 확인해도 반은 막을 수 있습니다.</p>
+
+        <ol>
+          <li><b>날짜가 글자로 바뀐다.</b> <code>2026.12.17</code>, <code>12/17/2026</code>처럼 형식이 섞이면 정렬과 기간 계산이 안 됩니다. 이관 전에 <b>모든 날짜를 <code>YYYY-MM-DD</code> 한 형식</b>으로 맞추세요.</li>
+          <li><b>품목코드 앞자리 0이 사라진다.</b> <code>00123</code>이 <code>123</code>이 되면 다른 품목과 겹칩니다. 코드 열은 <b>텍스트 형식</b>으로 지정하고, 이관 후 앞자리 0을 확인하세요.</li>
+          <li><b>병합 셀이 행을 밀어낸다.</b> 화면에서는 예뻐도, CSV로 내보내면 첫 행에만 값이 남고 나머지는 빈칸이 됩니다. 거래처 목록처럼 눈에 잘 띄지 않는 표에서 특히 많이 생깁니다. 이관 전에 병합을 다 풀고 같은 값을 아래 행에 채워 넣으세요.</li>
+        </ol>
+
+        <h3>이관 후 첫 달에 할 일</h3>
+        <ul class="checklist">
+          <li>지난달 합계와 이관 후 합계가 <b>같은지</b> 대조했습니다.</li>
+          <li>행 수가 원본과 같은지 셌습니다(합계 행·빈 행 제외).</li>
+          <li>날짜 열이 모두 날짜 형식인지, 정렬이 되는지 확인했습니다.</li>
+          <li>품목코드·전화번호의 앞자리 0이 살아 있습니다.</li>
+          <li>수식이 참조하는 범위가 이관 후에도 유효합니다.</li>
+        </ul>
+
+        <h2 id="cost"><span class="h2n">7</span>비용과 백업: 숫자보다 습관</h2>
+
+        <p>세 도구 모두 무료로 시작할 수 있고, 유료 요금제의 조건은 시점마다 바뀝니다. 정확한 금액은 각 서비스의 요금제 페이지에서 확인하는 편이 안전합니다. 비용보다 중요한 것은 <strong>백업과 버전</strong>입니다.</p>
+
+        <ul>
+          <li>구글시트는 <b>버전 기록</b>이 자동으로 남습니다. 실수로 지웠을 때 되돌리기 쉽습니다.</li>
+          <li>엑셀은 파일 자체가 원본이라, <b>어디에 저장하는지</b>가 곧 백업입니다. PC 한 대에만 두면 그 PC가 고장 났을 때 끝입니다.</li>
+          <li>노션은 페이지 단위로 복구되지만, 대량 이관·삭제에는 취약합니다. 월 1회 <b>CSV 내보내기</b>를 권합니다.</li>
+        </ul>
+        <p>백업 원칙은 <a href="it-security-checklist.html">IT 보안 체크리스트</a>의 3-2-1 규칙을 그대로 적용하면 됩니다. 복사본 3개, 다른 매체 2개, 그중 1개는 다른 장소에.</p>
+
+        <h2 id="choice"><span class="h2n">8</span>그래서 무엇부터 시작할까</h2>
+
+        <div class="table-wrap">
+          <table>
+            <caption>상황별 추천</caption>
+            <thead><tr><th>상황</th><th>추천</th><th>이유</th></tr></thead>
+            <tbody>
+              <tr><td>혼자, 정산·부가세만</td><td>엑셀 또는 구글시트</td><td>계산이 중심. 익숙한 쪽을 그대로</td></tr>
+              <tr><td>직원·세무사와 함께</td><td>구글시트</td><td>동시 편집과 버전 기록이 사고를 줄임</td></tr>
+              <tr><td>매장에서 휴대폰 입력</td><td>구글시트 + 폼</td><td>앱이 가볍고 자동 기록이 쉬움</td></tr>
+              <tr><td>풀이 많고 계산이 무거움</td><td>엑셀</td><td>피벗·파워쿼리·매크로</td></tr>
+              <tr><td>거래처·문의·매뉴얼</td><td>노션</td><td>글과 데이터를 함께 관리</td></tr>
+              <tr><td>자동화와 연결</td><td>구글시트</td><td>대부분의 노코드 도구가 기본 지원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>하나만 고르라면 <strong>정산과 재고는 스프레드시트, 기록과 문서는 노션</strong>입니다. 세 도구를 모두 잘 쓰려 하지 말고, 하나를 정해 <strong>한 달 마감을 끝까지 해 보는 것</strong>이 먼저입니다. 한 달이 돌아가면 그다음에 옮겨도 늦지 않습니다.</p>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>구글시트로 부가세 신고 자료를 만들어도 되나요?</summary>
+          <div class="a"><p>가능합니다. 다만 신고는 홈택스 전자신고로 이루어지므로, 시트는 <b>집계와 검산용</b>으로 쓰는 것이 일반적입니다. 세금계산서 발행 내역과 시트 합계가 일치하는지 매달 확인하고, 신고 직전에는 세무 담당자에게 한 번 검토받으세요.</p></div>
+        </details>
+        <details>
+          <summary>노션에 재고를 넣으면 수량 계산이 안 되나요?</summary>
+          <div class="a"><p>됩니다. 숫자 속성과 롤업으로 합계를 낼 수 있습니다. 다만 행이 수천 개를 넘어가면 느려지고, 원가·마진처럼 여러 조건이 얽힌 계산은 수식이 복잡해집니다. 기록은 노션, 집계는 스프레드시트로 나누는 편이 유지하기 쉽습니다.</p></div>
+        </details>
+        <details>
+          <summary>엑셀 파일을 여러 명이 쓰면 깨지나요?</summary>
+          <div class="a"><p>파일을 메일로 주고받으면 거의 반드시 버전이 갈립니다. Microsoft 365의 공동 작성 기능을 쓰거나, 공유 드라이브에 두고 <b>한 파일만</b> 쓰는 규칙을 정하면 해결됩니다. 규칙을 못 지키는 구성원이 있다면 구글시트로 옮기는 편이 낫습니다.</p></div>
+        </details>
+        <details>
+          <summary>무료로만 쓰려면 어디까지 가능한가요?</summary>
+          <div class="a"><p>세 도구 모두 무료 범위가 있지만 조건이 자주 바뀝니다. 정확한 한도는 각 요금제 페이지에서 확인하세요. 실무에서는 <b>정산 파일 1개, 재고 파일 1개, 노션 페이지 몇 개</b> 정도면 무료 범위로 충분한 경우가 많습니다. 유료 결제는 협업 인원이 늘거나 자동화 실행 횟수가 부족해질 때 검토하면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>회계 프로그램과는 어떻게 나누나요?</summary>
+          <div class="a"><p>세금계산서 발행·신고·증빙 보관은 회계 프로그램이나 홈택스가 맡고, 스프레드시트는 <b>내부 관리용</b>(미수금, 마진, 재고)으로 쓰는 구성이 흔합니다. 같은 숫자를 두 곳에서 관리하면 반드시 어긋나므로, “공식 숫자는 어디”인지 한 곳을 정해 두세요.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="ai-work-prompt-patterns.html"><span class="dir">함께 읽기</span>ChatGPT·Claude 업무용 프롬프트 6가지 패턴</a>
+        <a href="nocode-automation-n8n-make.html"><span class="dir">다음 글</span>노코드 자동화 입문 — n8n·Make 첫 3개 워크플로</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>엑셀 · 구글시트 · 노션 · 세금셈 · 오토킷</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

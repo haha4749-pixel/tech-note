@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테크노트 — 일하는 사람의 IT·AI 실무 노트</title>
+<meta name="description" content="ChatGPT·Claude 활용법, 엑셀·구글시트·노션 선택, n8n·Make 노코드 자동화, PDF 데이터 정리, 중소기업 IT 보안까지. 단계별로 정리한 한국어 실무 가이드.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="테크노트 — 일하는 사람의 IT·AI 실무 노트">
+<meta property="og:description" content="ChatGPT·Claude 활용법, 엑셀·구글시트·노션 선택, n8n·Make 노코드 자동화, PDF 데이터 정리, IT 보안까지. 단계별 한국어 실무 가이드.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="테크노트 — 일하는 사람의 IT·AI 실무 노트">
+<meta name="twitter:description" content="ChatGPT·엑셀·노코드 자동화·데이터 정리·보안. 단계별 한국어 실무 가이드.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "테크노트",
+  "url": "https://haha4749-pixel.github.io/tech-note/",
+  "description": "일하는 사람을 위한 IT·테크·AI·업무 자동화 실무 가이드",
+  "inLanguage": "ko-KR",
+  "publisher": {
+    "@type": "Organization",
+    "name": "테크노트",
+    "url": "https://haha4749-pixel.github.io/tech-note/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "테크노트 최신 글",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "url": "https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html"},
+    {"@type": "ListItem", "position": 2, "url": "https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html"},
+    {"@type": "ListItem", "position": 3, "url": "https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html"},
+    {"@type": "ListItem", "position": 4, "url": "https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html"},
+    {"@type": "ListItem", "position": 5, "url": "https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">홈</a>
+      <a href="index.html?cat=ai">AI·자동화</a>
+      <a href="index.html?cat=office">엑셀·시트</a>
+      <a href="index.html?cat=data">데이터 정리</a>
+      <a href="index.html?cat=security">보안</a>
+      <a href="about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <span class="kicker"><span class="dot"></span>IT · AI · 업무 자동화</span>
+      <h1>일하는 사람의<br><em>IT·AI 실무 노트</em></h1>
+      <p class="lead">AI를 어디에 써야 하는지, 엑셀과 노션 중 뭐를 골라야 하는지, 반복 업무를 어디서부터 줄여야 하는지. 회사에서 부딪히고 직접 고쳐 쓴 것들을 적습니다. 길게 쓰지 않고, 화면 순서 그대로.</p>
+      <form class="searchbar" id="home-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">글 검색</label>
+        <input id="q" name="q" type="search" placeholder="예: 프롬프트, 재고, n8n, 백업" autocomplete="off">
+        <button type="submit">찾기</button>
+      </form>
+      <div class="quicktags">
+        <span>많이 찾는 주제</span>
+        <a href="#" data-quick="프롬프트">프롬프트</a>
+        <a href="#" data-quick="재고">재고</a>
+        <a href="#" data-quick="자동화">자동화</a>
+        <a href="#" data-quick="백업">백업</a>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div>
+        <div class="section-head" id="post-list-top">
+          <h2>최근 글</h2>
+          <span class="count" id="result-count">5편</span>
+        </div>
+        <div class="filters" role="group" aria-label="카테고리 필터">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">5</span></button>
+          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI·업무 자동화 <span class="n">2</span></button>
+          <button class="chip" type="button" data-filter="office" aria-pressed="false">엑셀·시트·노션 <span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="data" aria-pressed="false">데이터·문서 정리 <span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="security" aria-pressed="false">IT 보안 <span class="n">1</span></button>
+        </div>
+
+        <div class="posts" id="post-list" aria-live="polite">
+          <article class="post-card featured" data-post data-cat="ai"
+                   data-search="ChatGPT Claude 업무용 프롬프트 6가지 패턴 반복 문서 작업 실무 가이드 ai 업무 자동화 프롬프트 문서 자동화 메일 회의록 견적">
+            <span class="cat">AI·업무 자동화</span>
+            <h3><a href="posts/ai-work-prompt-patterns.html">ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드</a></h3>
+            <p class="excerpt">매번 새로 프롬프트를 짜고 있다면. 여섯 개 골격과, 회사 자료를 넣기 전에 가려야 할 것들.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>읽는 시간 약 11분</span>
+              <span class="tags"><span>ChatGPT</span><span>Claude</span><span>프롬프트</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="office"
+                   data-search="엑셀 vs 구글시트 vs 노션 1인사업자 소상공인 정산 재고 관리 선택 기준 office 엑셀 구글시트 노션 재고 관리 부가세 정산">
+            <span class="cat">엑셀·시트·노션</span>
+            <h3><a href="posts/excel-sheets-notion.html">엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준</a></h3>
+            <p class="excerpt">정산은 스프레드시트, 거래처는 노션. 그런데 막상 옮기면 파일이 깨집니다. 무엇을 어디에 두고, 옮길 때 뭐가 깨지는지.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 10분</span>
+              <span class="tags"><span>엑셀</span><span>구글시트</span><span>노션</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="ai"
+                   data-search="노코드 자동화 입문 n8n Make 반복 업무 줄이기 첫 3개 워크플로 ai 업무 자동화 워크플로 알림 견적">
+            <span class="cat">AI·업무 자동화</span>
+            <h3><a href="posts/nocode-automation-n8n-make.html">노코드 자동화 입문 — n8n·Make로 반복 업무 줄이기, 첫 3개 워크플로</a></h3>
+            <p class="excerpt">도구부터 고르면 대개 접힙니다. 자동화해도 되는 일의 기준, n8n과 Make의 실제 차이, 첫 워크플로 세 개, 멈췄을 때 알아차리는 법.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 12분</span>
+              <span class="tags"><span>n8n</span><span>Make</span><span>워크플로</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="data"
+                   data-search="PDF 스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법 data 데이터 정리 스펙 검증 표 추출 견적서 성적서">
+            <span class="cat">데이터·문서 정리</span>
+            <h3><a href="posts/pdf-data-extraction.html">PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법</a></h3>
+            <p class="excerpt">스캔 PDF와 텍스트 PDF는 방법부터 다릅니다. 병합 셀·줄바꿈이 만드는 오류, 합계로 검산하는 법, 안 해 본 백업 같은 실수들.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 10분</span>
+              <span class="tags"><span>PDF</span><span>데이터 정리</span><span>검증</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="security"
+                   data-search="중소기업 개인사업자 IT 보안 기본 체크리스트 비밀번호 2단계 인증 클라우드 백업 security 2단계 인증 비밀번호 관리 백업 보안 피싱">
+            <span class="cat">IT 보안</span>
+            <h3><a href="posts/it-security-checklist.html">중소기업·개인사업자 IT 보안 기본 체크리스트 — 비밀번호·2단계 인증·클라우드 백업</a></h3>
+            <p class="excerpt">직원 3명 규모에도 필요한 최소선. 일주일 안에 끝낼 5가지와, 계정이 뚫렸을 때 첫 30분에 해야 할 일을 순서대로.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 11분</span>
+              <span class="tags"><span>2단계 인증</span><span>백업</span><span>보안</span></span>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty" id="empty-state">
+          <b>검색 결과가 없습니다.</b>
+          다른 단어로 찾아보시거나 <a href="index.html">전체 글</a>을 확인해 보세요.
+        </div>
+
+        <div class="editor-note">
+          <p><b>이 블로그는 이렇게 씁니다.</b> 한 편에 한 가지 일만 다룹니다. 요금제나 기능처럼 자주 바뀌는 건 확인한 날짜를 적고, 추측은 추측이라고 씁니다. 틀린 데가 보이면 <a href="contact.html">알려 주세요</a>. 고쳐서 다시 올립니다.</p>
+        </div>
+
+        <div class="ad-slot" aria-hidden="true">광고 영역 · 애드센스 승인 후 게재 예정 (현재 광고 없음)</div>
+      </div>
+
+      <aside class="aside" aria-label="보조 정보">
+        <div class="aside-card">
+          <h3>카테고리</h3>
+          <ul>
+            <li><a href="index.html?cat=ai">AI·업무 자동화 <span class="n">2</span></a></li>
+            <li><a href="index.html?cat=office">엑셀·시트·노션 <span class="n">1</span></a></li>
+            <li><a href="index.html?cat=data">데이터·문서 정리 <span class="n">1</span></a></li>
+            <li><a href="index.html?cat=security">IT 보안 <span class="n">1</span></a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>최근 글</h3>
+          <ul>
+            <li><a href="posts/ai-work-prompt-patterns.html">ChatGPT·Claude 업무용 프롬프트 6가지 패턴</a></li>
+            <li><a href="posts/excel-sheets-notion.html">엑셀 vs 구글시트 vs 노션 선택 기준</a></li>
+            <li><a href="posts/nocode-automation-n8n-make.html">n8n·Make 노코드 자동화 입문</a></li>
+            <li><a href="posts/pdf-data-extraction.html">PDF 데이터 추출 실수 줄이기</a></li>
+            <li><a href="posts/it-security-checklist.html">IT 보안 기본 체크리스트</a></li>
+          </ul>
+        </div>
+        <div class="aside-card tools">
+          <h3>같이 만든 도구</h3>
+          <ul>
+            <li><a href="https://haha4749-pixel.github.io/segeumsem/" target="_blank" rel="noopener"><b>세금셈 <span class="ext">↗</span></b><span>3.3%·부가세·종합소득세 계산기</span></a></li>
+            <li><a href="https://haha4749-pixel.github.io/allergen-ledger/" target="_blank" rel="noopener"><b>AllergenLedger <span class="ext">↗</span></b><span>식품 알레르겐·스펙 등록부</span></a></li>
+            <li><a href="posts/excel-sheets-notion.html"><b>오토킷</b><span>소상공인 정산·재고 자동화 키트 (소개)</span></a></li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <h3>이 블로그</h3>
+          <p>광고와 제휴로 운영합니다. 글에 나오는 도구 중 몇 개는 제가 만든 것이라, 그때는 글 안에 적어 둡니다.</p>
+          <p><a href="about.html">소개 보기 →</a></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="index.html?cat=security">IT 보안</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="about.html">소개</a></li>
+          <li><a href="contact.html">문의</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="terms.html">이용약관</a></li>
+          <li><a href="feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

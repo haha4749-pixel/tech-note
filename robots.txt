@@ -1,0 +1,10 @@
+# 테크노트 (TechNote)
+# https://haha4749-pixel.github.io/tech-note/
+User-agent: *
+Allow: /
+
+# 애드센스 크롤러(승인 후 사용)
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://haha4749-pixel.github.io/tech-note/sitemap.xml
