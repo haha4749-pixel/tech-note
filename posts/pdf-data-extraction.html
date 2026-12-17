@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법 | 테크노트</title>
+<meta name="description" content="스캔 PDF와 텍스트 PDF의 차이, 병합 셀·줄바꿈이 만드는 오류, 합계로 검산하는 법까지. 견적서·성적서·공급 스펙을 표로 옮길 때 반드시 거쳐야 할 7단계를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법">
+<meta property="og:description" content="원본 확인부터 합계 검산, 표본 검수, 버전 관리까지. PDF 표를 데이터로 옮기는 순서.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:section" content="데이터·문서 정리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PDF 데이터 추출 실수를 줄이는 7가지 방법">
+<meta name="twitter:description" content="원본 확인부터 합계 검산, 표본 검수까지.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법",
+  "description": "스캔 PDF와 텍스트 PDF의 차이, 병합 셀·줄바꿈 오류, 합계 검산, 표본 검수, 버전 관리까지. PDF 표를 데이터로 옮기는 7단계.",
+  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "articleSection": "데이터·문서 정리",
+  "keywords": "PDF 엑셀 변환, PDF 표 추출, 스캔 PDF OCR, 데이터 검증, 공급 스펙",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
+    {"@type": "ListItem", "position": 2, "name": "데이터·문서 정리", "item": "https://haha4749-pixel.github.io/tech-note/?cat=data"},
+    {"@type": "ListItem", "position": 3, "name": "PDF 데이터 추출 실수 줄이기"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office">엑셀·시트</a>
+      <a href="../index.html?cat=data" aria-current="page">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=data">데이터·문서 정리</a><span>/</span>
+        <span>PDF 데이터 추출</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=data">데이터·문서 정리</a>
+        <h1>PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법</h1>
+        <p class="dek">PDF는 종이를 그대로 옮긴 파일이라, 표가 데이터 구조로 들어 있지 않습니다. 그래서 복사만 하면 조용히 틀립니다. 견적서·성적서·공급 스펙을 표로 옮길 때 지키는 순서입니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>PDF 표는 <b>보이는 구조와 실제 데이터 구조가 다릅니다.</b> 옮기기 전에 열을 글로 정의하세요.</li>
+          <li>스캔 PDF(이미지)인지, 텍스트가 살아 있는 PDF인지에 따라 <b>방법이 완전히 다릅니다.</b></li>
+          <li>추출의 품질은 <b>합계 검산</b>과 <b>10% 표본 검수</b>로 확인합니다.</li>
+          <li>원문 <b>페이지 번호</b>를 함께 저장하면 나중에 틀린 값을 찾을 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>거래처에서 받은 견적서 세 장을 비교표로 만들었는데 합계가 안 맞아 본 적이 있을 겁니다. 대개는 표를 잘못 읽은 게 아니라, <strong>PDF를 데이터처럼 다룬 것</strong>이 원인입니다. PDF 안의 표는 셀과 행의 집합이 아니라 글자 조각을 좌표에 붙여 놓은 그림에 가깝습니다. 이걸 모르고 복사하면 화면과 똑같아 보이는 표가 나오고, 숫자는 한 칸씩 어긋나 있습니다.</p>
+
+        <h2 id="why"><span class="h2n">1</span>왜 조용히 틀리는가</h2>
+        <p>PDF에서 생기는 오류는 대부분 다섯 가지입니다. 공통점은 <strong>화면에서는 멀쩡해 보인다</strong>는 것입니다.</p>
+        <ul>
+          <li><b>줄바꿈이 행을 나눈다.</b> 긴 품명이 두 줄로 표시되면, 추출 결과에서는 같은 품목이 두 행이 됩니다.</li>
+          <li><b>병합 셀이 값을 숨긴다.</b> “공급가액”이 세 행에 걸쳐 병합돼 있으면, 첫 행에만 값이 남고 나머지는 빈칸이 됩니다.</li>
+          <li><b>머리글이 페이지마다 반복된다.</b> 2페이지의 머리글 행이 데이터 행으로 섞여 들어갑니다.</li>
+          <li><b>단위와 숫자가 붙어 있다.</b> <code>1,200원</code>, <code>3.5kg</code>을 숫자로 바꾸면 원·kg이 사라지거나 오류가 납니다.</li>
+          <li><b>비슷한 글자가 바뀐다.</b> OCR을 거치면 <code>O</code>와 <code>0</code>, <code>l</code>과 <code>1</code>, 한글 받침이 어긋납니다.</li>
+        </ul>
+
+        <div class="callout">
+          <p><b>가장 먼저 할 일.</b> PDF를 열고 표의 글자를 <b>드래그해 선택</b>해 보세요. 글자가 선택되면 텍스트 PDF, 선택되지 않고 이미지처럼 통째로 잡히면 스캔 PDF입니다. 전자는 표 추출이 비교적 정확하고, 후자는 OCR을 거쳐야 하므로 검수 비중을 훨씬 높여야 합니다.</p>
+        </div>
+
+        <h2 id="step1"><span class="h2n">2</span>1단계 — 원본 상태를 먼저 기록한다</h2>
+        <p>추출을 시작하기 전에 원본에 대해 네 가지만 적어 둡니다. 나중에 문제가 생겼을 때 되돌아갈 기준이 됩니다.</p>
+        <ul class="checklist">
+          <li>파일명과 <b>받은 날짜</b></li>
+          <li>페이지 수와 <b>표가 있는 페이지</b></li>
+          <li><b>텍스트 PDF인지 스캔 PDF인지</b></li>
+          <li>문서에 적힌 <b>개정 번호·적용일</b> (스펙 문서라면 필수)</li>
+        </ul>
+
+        <h2 id="step2"><span class="h2n">3</span>2단계 — 표 구조를 글로 먼저 적는다</h2>
+        <p>추출 도구를 켜기 전에, 표를 보면서 <strong>“한 행이 무엇인지”</strong>를 문장으로 적습니다. 예를 들어 견적서라면 “한 행 = 한 품목”이고, 공급 스펙이라면 “한 행 = 한 원료”입니다. 이 정의가 흔들리면 뒤에서 아무리 검수해도 맞출 수 없습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>표를 읽기 전에 정할 것</caption>
+            <thead><tr><th>정할 것</th><th>예시</th><th>왜 중요한가</th></tr></thead>
+            <tbody>
+              <tr><td>한 행의 단위</td><td>품목 1개 / 원료 1개 / 거래 1건</td><td>행이 중복되는지 판단하는 기준</td></tr>
+              <tr><td>열 이름</td><td>품명, 규격, 수량, 단가, 금액</td><td>나중에 자동화·수식이 참조하는 이름</td></tr>
+              <tr><td>빈칸의 뜻</td><td>“없음”인지 “위와 같음”인지</td><td>빈칸을 0으로 채우면 합계가 틀어짐</td></tr>
+              <tr><td>단위 처리</td><td>숫자와 단위를 분리</td><td>계산과 정렬이 가능해짐</td></tr>
+              <tr><td>합계 행</td><td>문서 맨 아래 ‘합계’</td><td>검산 기준으로 사용</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="step3"><span class="h2n">4</span>3단계 — 문서 성격에 맞는 방법을 고른다</h2>
+        <p>모든 PDF에 같은 방법을 쓰면 안 됩니다. 아래 네 가지 중에서 고르세요.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>추출 방법별 적합한 상황</caption>
+            <thead><tr><th>방법</th><th>맞는 문서</th><th>한계</th></tr></thead>
+            <tbody>
+              <tr><td>표 영역 복사 → 스프레드시트에 붙여넣기</td><td>표가 단순하고 1~5쪽</td><td>병합 셀·줄바꿈에서 깨짐</td></tr>
+              <tr><td>PDF → 엑셀 변환 도구</td><td>표가 규칙적이고 페이지가 많음</td><td>변환 후 구조를 반드시 확인해야 함</td></tr>
+              <tr><td>AI에 파일을 올려 표로 요청</td><td>형식이 제각각인 소량 문서, 요약·분류</td><td>값을 만들어 넣을 수 있어 검산 필수</td></tr>
+              <tr><td>스크립트(Python 등)</td><td>매달 같은 형식, 수십~수백 쪽</td><td>초기 작성 비용, 형식 변경에 취약</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>AI를 쓸 때는 <a href="ai-work-prompt-patterns.html">프롬프트 글</a>의 표 패턴을 그대로 적용하세요. 열 이름을 지정하고, <strong>“원문에 없는 값은 추측하지 말고 ‘확인 필요’로 비워 둘 것”</strong>, <strong>“원문 페이지를 함께 적을 것”</strong>을 반드시 넣습니다.</p>
+
+        <h2 id="step4"><span class="h2n">5</span>4단계 — 숫자와 단위, 코드를 분리한다</h2>
+        <p>표를 옮길 때 가장 많이 깨지는 부분입니다. 원칙은 세 줄입니다.</p>
+        <ul>
+          <li><b>숫자 열에는 숫자만.</b> <code>1,200원</code>은 <code>1200</code>으로 넣고, 단위는 별도 열이나 표 제목에 적습니다.</li>
+          <li><b>코드 열은 텍스트로.</b> 품목코드·전화번호·사업자번호는 앞자리 0이 사라질 수 있으니 텍스트 형식으로 지정합니다.</li>
+          <li><b>괄호·마이너스·‘△’를 통일.</b> 회계 문서의 <code>(1,200)</code>, <code>-1,200</code>, <code>△1,200</code>은 모두 같은 뜻일 수도, 아닐 수도 있습니다. 원문 표기 규칙을 확인하고 한 가지로 통일합니다.</li>
+        </ul>
+
+        <h2 id="step5"><span class="h2n">6</span>5단계 — 합계로 검산한다</h2>
+        <p>검산은 가장 빠르고 확실한 품질 확인입니다. 세 방향으로 확인하세요.</p>
+        <ol>
+          <li><b>행 검산</b> — 수량 × 단가 = 금액이 맞는지. 맞지 않는 행만 모아 봅니다.</li>
+          <li><b>열 검산</b> — 금액 열의 합계가 문서의 총액과 같은지.</li>
+          <li><b>건수 검산</b> — 표의 행 수가 원문과 같은지. 줄바꿈으로 늘어난 행이 없는지 확인합니다.</li>
+        </ol>
+
+        <pre><code># 스프레드시트에서 하는 검산 예시 (구글시트/엑셀 공통 개념)
+행 검산:  =IF(ROUND(수량*단가,0)&lt;&gt;금액, "확인", "")
+열 검산:  =SUM(금액열) - 문서총액
+건수 검산: =COUNTA(품명열) - 원문행수</code></pre>
+
+        <p>합계가 맞아도 안심은 이릅니다. 두 행의 값이 서로 뒤바뀌면 합계는 그대로 맞습니다. 그래서 다음 단계가 필요합니다.</p>
+
+        <h2 id="step6"><span class="h2n">7</span>6단계 — 10%는 원문과 눈으로 대조한다</h2>
+        <p>표를 옮기다 보면 “이 정도면 맞겠지” 싶은 순간이 옵니다. 그 지점에서 대개 틀립니다. 눈으로 훑어서 맞아 보이는 것과 값이 맞는 것은 다른 일입니다.</p>
+
+        <p>무작위로 10%를 골라 원문과 대조합니다. 100행이면 10행, 30행이면 3~5행이면 충분합니다. 대조할 때는 <strong>페이지 번호가 다른 행</strong>과 <strong>표의 첫 행·마지막 행</strong>을 반드시 포함하세요. 오류는 경계에서 자주 생깁니다.</p>
+
+        <p>대조 결과 틀린 행이 하나라도 나오면, 나머지도 같은 원인일 가능성이 높습니다. 그때는 그 행만 고치지 말고 <strong>같은 유형의 행을 모두 찾아</strong> 고칩니다. 예를 들어 한 행의 품명이 두 줄로 나뉘어 있었다면, 전체에서 두 줄짜리 품명을 모두 찾아야 합니다.</p>
+
+        <h2 id="step7"><span class="h2n">8</span>7단계 — 원본과 버전을 함께 남긴다</h2>
+        <p>스펙 문서는 개정됩니다. 추출한 표만 남기면, 어느 판본에서 나온 값인지 알 수 없게 됩니다. 데이터 옆에 다음 네 개를 남기세요.</p>
+        <ul>
+          <li><b>원본 파일명</b>과 <b>개정 번호</b></li>
+          <li><b>적용일</b>(또는 발행일)</li>
+          <li><b>추출일</b>과 <b>추출한 사람</b></li>
+          <li><b>원문 페이지</b></li>
+        </ul>
+
+        <div class="callout ok">
+          <p><b>식품 공급 스펙이라면.</b> 원료·첨가물·알레르겐 표시는 개정이 잦고, “may contain(교차접촉 가능성)”처럼 <b>빈칸의 의미가 중요한</b> 항목이 많습니다. 이런 문서는 표만 옮기지 말고 <b>원료별로 알레르겐 포함/미포함/확인 필요를 구분해 등록부</b>로 관리하는 편이 안전합니다. (운영자가 만든 <a href="https://haha4749-pixel.github.io/allergen-ledger/" target="_blank" rel="noopener">AllergenLedger</a>가 이 방식의 도구입니다. 직접 만든 도구임을 밝힙니다.)</p>
+        </div>
+
+        <h2 id="mistakes"><span class="h2n">9</span>자주 하는 실수와 그 대응</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>실수 유형과 대응</caption>
+            <thead><tr><th>실수</th><th>결과</th><th>대응</th></tr></thead>
+            <tbody>
+              <tr><td>빈칸을 0으로 채움</td><td>평균·합계 왜곡</td><td>빈칸은 빈칸으로 두고, 필요하면 “확인 필요” 표시</td></tr>
+              <tr><td>머리글 행을 데이터로 포함</td><td>건수·합계 오류</td><td>추출 후 첫 행과 페이지 넘김 행 확인</td></tr>
+              <tr><td>날짜를 글자로 저장</td><td>정렬·기간 계산 불가</td><td><code>YYYY-MM-DD</code> 날짜 형식으로 통일</td></tr>
+              <tr><td>같은 품목을 여러 행으로 둠</td><td>재고·발주 중복</td><td>품목코드 기준으로 합치고 수량 합산</td></tr>
+              <tr><td>개정 전 문서를 사용</td><td>단가·규격 불일치</td><td>개정 번호와 적용일을 데이터에 함께 기록</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="check"><span class="h2n">10</span>옮기기 전 최종 체크리스트</h2>
+        <ul class="checklist">
+          <li>텍스트 PDF인지 스캔 PDF인지 확인했습니다.</li>
+          <li>“한 행 = 무엇”인지 문장으로 적었습니다.</li>
+          <li>숫자 열에 단위가 섞여 있지 않습니다.</li>
+          <li>코드·전화번호의 앞자리 0이 살아 있습니다.</li>
+          <li>행·열·건수 검산이 모두 맞습니다.</li>
+          <li>10%를 원문과 대조했고, 경계 행을 포함했습니다.</li>
+          <li>원본 파일명·개정 번호·페이지를 함께 남겼습니다.</li>
+        </ul>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>스캔 PDF는 어떻게 옮기는 게 좋나요?</summary>
+          <div class="a"><p>먼저 OCR(글자 인식)을 거쳐 텍스트로 바꾼 뒤 표를 추출하세요. OCR 결과는 오탈자가 섞이므로, 숫자 열은 특히 원문과 대조해야 합니다. 표가 복잡하거나 손글씨가 섞여 있으면 <b>사람이 직접 입력하는 편이 더 빠르고 정확</b>할 때도 많습니다.</p></div>
+        </details>
+        <details>
+          <summary>AI에 PDF를 올려 표로 만들면 안 되나요?</summary>
+          <div class="a"><p>됩니다. 형식이 제각각인 소량 문서에서는 특히 편합니다. 다만 AI는 표 구조를 놓치거나 없는 값을 채울 수 있으므로, <b>페이지 번호를 함께 받고</b>, 합계 검산과 10% 대조를 반드시 하세요. 금액·수량이 걸린 문서는 AI 결과를 그대로 저장하지 마세요.</p></div>
+        </details>
+        <details>
+          <summary>매달 같은 형식의 PDF를 받는데 자동화할 수 있나요?</summary>
+          <div class="a"><p>형식이 정말 고정되어 있다면 스크립트나 자동화 도구로 처리할 수 있습니다. 다만 거래처가 양식을 바꾸면 조용히 깨지므로, <b>건수와 합계를 매번 검사해 다르면 알림</b>이 오도록 만드는 것이 핵심입니다. 이 부분은 <a href="nocode-automation-n8n-make.html">n8n·Make 입문 글</a>의 오류 처리 항목을 참고하세요.</p></div>
+        </details>
+        <details>
+          <summary>표의 빈칸은 어떻게 처리해야 하나요?</summary>
+          <div class="a"><p>원문에서 빈칸이 뜻하는 바를 먼저 확인하세요. “없음”, “위와 같음”, “해당 없음”이 모두 빈칸으로 표시되는 경우가 많습니다. 뜻이 다르면 각각 다르게 표시하고, 확인되지 않으면 <b>“확인 필요”</b>로 남깁니다. 0으로 채우는 것은 마지막 선택입니다.</p></div>
+        </details>
+        <details>
+          <summary>추출한 데이터를 원본과 대조할 시간이 없을 때는요?</summary>
+          <div class="a"><p>그럴 때일수록 <b>합계 검산만이라도</b> 하세요. 5분이면 끝나고, 큰 오류는 대부분 여기서 걸립니다. 합계가 맞지 않으면 대조를 하지 않아도 “쓸 수 없는 데이터”라는 것을 알 수 있습니다.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="nocode-automation-n8n-make.html"><span class="dir">함께 읽기</span>노코드 자동화 입문 — n8n·Make 첫 3개 워크플로</a>
+        <a href="it-security-checklist.html"><span class="dir">다음 글</span>중소기업·개인사업자 IT 보안 기본 체크리스트</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>엑셀·구글시트 · AI 문서 도구 · AllergenLedger</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

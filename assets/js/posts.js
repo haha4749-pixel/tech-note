@@ -1,0 +1,51 @@
+/* 테크노트 글 목록 — 홈 검색·필터가 참조하는 단일 목록.
+   새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
+window.TN_POSTS = [
+  {
+    slug: "ai-work-prompt-patterns",
+    title: "ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드",
+    cat: "ai",
+    date: "2026-12-17",
+    read: "11분",
+    tags: ["ChatGPT", "Claude", "프롬프트", "문서 자동화"]
+  },
+  {
+    slug: "excel-sheets-notion",
+    title: "엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준",
+    cat: "office",
+    date: "2026-12-17",
+    read: "10분",
+    tags: ["엑셀", "구글시트", "노션", "재고 관리"]
+  },
+  {
+    slug: "nocode-automation-n8n-make",
+    title: "노코드 자동화 입문 — n8n·Make로 반복 업무 줄이기, 첫 3개 워크플로",
+    cat: "ai",
+    date: "2026-12-17",
+    read: "12분",
+    tags: ["n8n", "Make", "업무 자동화", "워크플로"]
+  },
+  {
+    slug: "pdf-data-extraction",
+    title: "PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법",
+    cat: "data",
+    date: "2026-12-17",
+    read: "10분",
+    tags: ["PDF", "데이터 정리", "스펙", "검증"]
+  },
+  {
+    slug: "it-security-checklist",
+    title: "중소기업·개인사업자 IT 보안 기본 체크리스트 — 비밀번호·2단계 인증·클라우드 백업",
+    cat: "security",
+    date: "2026-12-17",
+    read: "11분",
+    tags: ["2단계 인증", "비밀번호 관리", "백업", "보안"]
+  }
+];
+
+window.TN_CATS = {
+  ai: "AI·업무 자동화",
+  office: "엑셀·시트·노션",
+  data: "데이터·문서 정리",
+  security: "IT 보안"
+};

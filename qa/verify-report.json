@@ -1,0 +1,605 @@
+{
+  "checked_at": "2026-12-17 20:50:08",
+  "base_url": "/tech-note/",
+  "total": 119,
+  "passed": 119,
+  "failed": 0,
+  "errors": [],
+  "results": [
+    {
+      "check": "index.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "index.html title",
+      "ok": true,
+      "detail": "테크노트 — 일하는 사람의 IT·AI 실무 노트"
+    },
+    {
+      "check": "index.html meta description",
+      "ok": true,
+      "detail": "ChatGPT·Claude 활용법, 엑셀·구글시트·노션 선택, n8n·M"
+    },
+    {
+      "check": "index.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/"
+    },
+    {
+      "check": "index.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "index.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "index.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "index.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "index.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "index.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html title",
+      "ok": true,
+      "detail": "ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업 줄이는 법 | 테크노트"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html meta description",
+      "ok": true,
+      "detail": "같은 AI인데 결과가 매번 달라지는 이유는 프롬프트에 있습니다. 역할·독"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/ai-work-prompt-patterns.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html title",
+      "ok": true,
+      "detail": "엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준 | 테크노트"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html meta description",
+      "ok": true,
+      "detail": "엑셀, 구글시트, 노션 중 무엇에 정산·재고를 두어야 할까요. 기능 목록"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/excel-sheets-notion.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/excel-sheets-notion.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/excel-sheets-notion.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html title",
+      "ok": true,
+      "detail": "노코드 자동화 입문 — n8n·Make로 반복 업무 줄이기, 첫 3개 워크플로 | 테크노트"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html meta description",
+      "ok": true,
+      "detail": "무엇을 자동화해도 되는지 판단하는 기준, n8n과 Make의 실제 차이,"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/nocode-automation-n8n-make.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html title",
+      "ok": true,
+      "detail": "PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법 | 테크노트"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html meta description",
+      "ok": true,
+      "detail": "스캔 PDF와 텍스트 PDF의 차이, 병합 셀·줄바꿈이 만드는 오류, 합"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/pdf-data-extraction.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/pdf-data-extraction.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/pdf-data-extraction.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/it-security-checklist.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "posts/it-security-checklist.html title",
+      "ok": true,
+      "detail": "중소기업·개인사업자 IT 보안 기본 체크리스트 — 비밀번호·2단계 인증·백업 | 테크노트"
+    },
+    {
+      "check": "posts/it-security-checklist.html meta description",
+      "ok": true,
+      "detail": "직원 셋짜리 회사도 거래처 메일과 세금계산서, 계좌가 걸려 있습니다. 일"
+    },
+    {
+      "check": "posts/it-security-checklist.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html"
+    },
+    {
+      "check": "posts/it-security-checklist.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "posts/it-security-checklist.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "2개"
+    },
+    {
+      "check": "posts/it-security-checklist.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "posts/it-security-checklist.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/it-security-checklist.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "posts/it-security-checklist.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "about.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "about.html title",
+      "ok": true,
+      "detail": "소개 — 테크노트"
+    },
+    {
+      "check": "about.html meta description",
+      "ok": true,
+      "detail": "테크노트는 식품회사에서 영업·마케팅을 하는 이지영이 회사에서 실제로 쓰는"
+    },
+    {
+      "check": "about.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/about.html"
+    },
+    {
+      "check": "about.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "about.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "check": "about.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "about.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "about.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "about.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "contact.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "contact.html title",
+      "ok": true,
+      "detail": "문의 — 테크노트"
+    },
+    {
+      "check": "contact.html meta description",
+      "ok": true,
+      "detail": "테크노트 글의 오류 제보, 다뤘으면 하는 주제, 제휴 문의 안내. Git"
+    },
+    {
+      "check": "contact.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/contact.html"
+    },
+    {
+      "check": "contact.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "contact.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "check": "contact.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "contact.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "contact.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "privacy.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "privacy.html title",
+      "ok": true,
+      "detail": "개인정보처리방침 — 테크노트"
+    },
+    {
+      "check": "privacy.html meta description",
+      "ok": true,
+      "detail": "테크노트는 서버 없이 동작하는 정적 사이트입니다. 수집하는 정보, 브라우"
+    },
+    {
+      "check": "privacy.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/privacy.html"
+    },
+    {
+      "check": "privacy.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "privacy.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "check": "privacy.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "privacy.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "privacy.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "privacy.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "terms.html 상태 200",
+      "ok": true,
+      "detail": "status=200"
+    },
+    {
+      "check": "terms.html title",
+      "ok": true,
+      "detail": "이용약관 — 테크노트"
+    },
+    {
+      "check": "terms.html meta description",
+      "ok": true,
+      "detail": "테크노트 콘텐츠 이용 조건, 저작권, 정보의 정확성과 보증의 한계, 제휴"
+    },
+    {
+      "check": "terms.html canonical",
+      "ok": true,
+      "detail": "https://haha4749-pixel.github.io/tech-note/terms.html"
+    },
+    {
+      "check": "terms.html h1 1개",
+      "ok": true,
+      "detail": "h1=1"
+    },
+    {
+      "check": "terms.html JSON-LD 파싱",
+      "ok": true,
+      "detail": "1개"
+    },
+    {
+      "check": "terms.html 이미지 로드",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "terms.html 콘솔 오류 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "terms.html 실패 요청 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "terms.html 외부 리소스 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "check": "내부 링크 15개 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "홈 카드 5개 표시",
+      "ok": true,
+      "detail": "5"
+    },
+    {
+      "check": "보안 필터 1개",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "검색 'n8n' 1개",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "빈 결과 안내 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "?cat=ai 링크 2개",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "check": "?cat=ai 칩 활성",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "목차 링크 생성",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "check": "모바일 목차 생성",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "check": "읽기 진행률 갱신",
+      "ok": true,
+      "detail": "70.3526%"
+    },
+    {
+      "check": "코드 복사 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "다크 모드 전환",
+      "ok": true,
+      "detail": "dark"
+    },
+    {
+      "check": "테마 새로고침 유지",
+      "ok": true,
+      "detail": "dark"
+    },
+    {
+      "check": "라이트 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "모바일 가로 넘침 없음 (index.html)",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "check": "모바일 예외 없음 (index.html)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "모바일 가로 넘침 없음 (posts/it-security-checklist.html)",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "check": "모바일 예외 없음 (posts/it-security-checklist.html)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "교체용 표시 문구 없음",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
