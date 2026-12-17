@@ -5,8 +5,40 @@
     <link>https://haha4749-pixel.github.io/tech-note/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 20:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:40:00 +0900</lastBuildDate>
     <atom:link href="https://haha4749-pixel.github.io/tech-note/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</guid>
+      <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>열 전체 계산을 한 수식으로 묶는 ARRAYFORMULA, 조건에 맞는 행만 뽑는 QUERY. 둘 다 #REF!로 막히는 자리와 엑셀 이관 시 주의점.</description>
+    </item>
+    <item>
+      <title>ChatGPT로 회의록·견적 정리할 때, 숫자가 틀어지는 지점</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html</guid>
+      <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
+      <category>AI·업무 자동화</category>
+      <description>금액·날짜·담당자를 원문과 대조하는 세 줄 검산, 프롬프트에 고정할 문장, 견적 표에서 계산을 분리하는 순서.</description>
+    </item>
+    <item>
+      <title>업무 파일 클라우드 백업, 요금보다 복원과 공유 권한부터 보세요</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/cloud-backup-comparison-office.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/cloud-backup-comparison-office.html</guid>
+      <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
+      <category>IT 보안</category>
+      <description>동기화는 백업이 아닙니다. 드라이브·OneDrive·Dropbox의 버전 보관과 삭제 복원 기본값, 공유 권한 기준과 복원 테스트 순서.</description>
+    </item>
+    <item>
+      <title>사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html</guid>
+      <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
+      <category>IT·업무환경</category>
+      <description>범위 나누기부터 케이블·ipconfig·DNS 확인, 공유기 재부팅 순서, 인쇄 대기열과 프린터 IP, 통신사에 알려 줄 정보까지.</description>
+    </item>
     <item>
       <title>ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드</title>
       <link>https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html</link>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT로 회의록·견적 정리할 때 숫자가 틀어지는 지점 | 테크노트</title>
+<meta name="description" content="회의 메모를 넣으면 그럴듯한 회의록이 나오지만, 금액·날짜·담당자가 슬쩍 바뀌어 있는 경우가 많습니다. 어디를 원문과 대조해야 하는지, 프롬프트에 무엇을 고정해야 하는지, 견적 표를 받을 때 계산을 왜 AI에게 맡기면 안 되는지 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="ChatGPT로 회의록·견적 정리할 때 숫자가 틀어지는 지점">
+<meta property="og:description" content="AI 정리는 문장에 강하고 숫자에 약합니다. 검산 지점과 프롬프트에 고정할 문장.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:section" content="AI·업무 자동화">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ChatGPT 회의록·견적, 숫자가 틀어지는 지점">
+<meta name="twitter:description" content="금액·날짜·담당자만 원문과 대조하면 대부분 걸립니다.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "ChatGPT로 회의록·견적 정리할 때 숫자가 틀어지는 지점",
+  "description": "AI로 회의록과 견적 표를 정리할 때 금액·날짜·담당자를 원문과 대조하는 방법과, 프롬프트에 고정해 둘 문장, 계산을 분리하는 순서를 정리한 실무 가이드.",
+  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "articleSection": "AI·업무 자동화",
+  "keywords": "ChatGPT 회의록, AI 견적 정리, 프롬프트 검산, 업무 자동화, AI 할루시네이션 대응",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
+    {"@type": "ListItem", "position": 2, "name": "AI·업무 자동화", "item": "https://haha4749-pixel.github.io/tech-note/?cat=ai"},
+    {"@type": "ListItem", "position": 3, "name": "ChatGPT 회의록·견적 정리"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai" aria-current="page">AI·자동화</a>
+      <a href="../index.html?cat=office">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../index.html?cat=it">IT 환경</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=ai">AI·업무 자동화</a><span>/</span>
+        <span>회의록·견적 정리</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=ai">AI·업무 자동화</a>
+        <h1>ChatGPT로 회의록·견적 정리할 때, 숫자가 틀어지는 지점</h1>
+        <p class="dek">회의 메모를 던져 넣으면 형식은 금방 갖춰집니다. 문제는 그 뒤입니다. 1,200만 원이 1,020만 원으로 옮겨져 있어도 문장이 매끄러워서 넘어갑니다. 어디를 원문과 대조해야 하는지 적었습니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span class="sep">·</span><span>읽는 시간 약 9분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>AI는 <b>문장 다듬기</b>에 강하고 <b>숫자 옮기기</b>에 약합니다. 금액·수량·날짜는 원문과 대조하지 않으면 그대로 나갑니다.</li>
+          <li>“원문에 없는 내용은 쓰지 말 것”, “불명확하면 [확인 필요]로 표시”를 템플릿에 고정해 두면 지어내는 빈도가 줄어듭니다.</li>
+          <li>견적은 <b>표 뽑기와 계산을 나눕니다.</b> 합계·부가세는 시트 수식으로 계산하고 원본 총액과 대조합니다.</li>
+          <li>거래처명·단가·개인정보를 넣기 전에 <b>회사 기준</b>을 먼저 확인하세요. 기준이 없으면 마스킹한 사본으로 작업합니다.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>회의 메모를 붙여 넣고 “회의록으로 정리해 줘”라고 하면 형식은 금방 갖춰집니다. 안건이 나뉘고, 결정 사항이 따로 모이고, 할 일이 표로 정리됩니다. 사람이 30분 걸릴 일이 1분이 됩니다. 그런데 그 1분짜리 결과를 그대로 공유하면, 나중에 회의록을 근거로 이야기가 오갈 때 문제가 생깁니다.</p>
+
+        <h2 id="what-breaks"><span class="h2n">1</span>형식은 맞는데 숫자가 바뀐다</h2>
+
+        <p>가장 흔한 것은 숫자입니다. “다음 주 화요일까지”가 구체적인 날짜로 바뀌었는데 그 날짜가 틀렸거나, 1,200만 원이 1,020만 원으로 옮겨져 있거나, 0이 하나 빠진 채로 표에 들어가 있습니다. 문장이 매끄러워서 읽는 사람은 의심하지 않습니다.</p>
+
+        <p>담당자도 비슷합니다. 회의에서 “품질 쪽에서 확인하기로 했는데 담당자는 아직”이라고 했는데, 정리본에는 그럴듯한 이름이 붙어 있는 경우가 있습니다. 원문에 이름이 없으면 비워 두거나 [미정]으로 적게 해야 하는데, 빈칸을 채우는 쪽이 자연스러워 보이기 때문에 그냥 채워집니다.</p>
+
+        <p>그래서 정리본을 받으면 <b>세 줄만</b> 원문과 대조합니다. 금액과 수량, 날짜와 기한, 담당자와 결정 사항. 분쟁이 되는 지점이 대개 이 셋입니다. 나머지 표현이 조금 달라도 업무가 망가지지는 않습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>검산 대상과 확인 방법</caption>
+            <thead><tr><th>볼 곳</th><th>생기는 오류</th><th>확인 방법</th></tr></thead>
+            <tbody>
+              <tr><td>금액·수량</td><td>0 하나 빠짐, 만원/원 단위 혼동</td><td>숫자만 따로 모아 원문과 나란히 놓고 본다</td></tr>
+              <tr><td>날짜·기한</td><td>요일과 날짜 불일치, 해가 바뀜</td><td>달력에서 요일까지 확인</td></tr>
+              <tr><td>담당자</td><td>정해지지 않은 이름이 붙음</td><td>원문에 이름이 있는지 검색</td></tr>
+              <tr><td>결정 사항</td><td>논의 중인 안건이 결정으로 바뀜</td><td>“하기로 했다”는 문장이 원문에 있는지</td></tr>
+              <tr><td>할 일 기한</td><td>없던 기한이 생김</td><td>[미정]이 [확인 필요]로 남아 있는지</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>금액은 눈으로 대조하는 것보다 <b>숫자만 따로 모아 보는 편</b>이 정확합니다. 표에서 금액 열만 복사해 시트에 붙이고 원문 금액과 나란히 두면, 자릿수가 다른 행이 바로 보입니다.</p>
+
+        <h2 id="prompt"><span class="h2n">2</span>프롬프트에 고정해 둘 네 줄</h2>
+
+        <p>매번 프롬프트를 새로 쓰지 말고, 아래 조건을 템플릿으로 저장해 두고 메모만 갈아 끼우는 방식이 낫습니다.</p>
+
+        <pre><code>아래 회의 메모를 회의록으로 정리해라.
+
+규칙:
+- 원문에 없는 내용은 추가하지 않는다. 추측이 필요하면 [확인 필요]로 표시한다.
+- 금액·수량·날짜는 원문 표기 그대로 옮긴다. 만 원/원 단위 변환을 하지 않는다.
+- 결정 사항과 논의 중 사항을 나눠서 적는다.
+- 담당자·기한이 없는 할 일은 빈칸으로 두고 [미정]으로 표시한다.
+
+형식: 안건별 소제목, 결정 사항, 할 일 표(항목 | 담당 | 기한 | 근거 문장)
+표 아래에 [확인 필요] 항목 수를 적어라.</code></pre>
+
+        <p>“단위 변환을 하지 말 것”이 의외로 중요합니다. 만 원 단위로 적힌 메모를 원 단위로 바꾸는 과정에서 0이 하나 빠지는 일이 생깁니다. 변환이 필요하면 사람이 표에서 하는 편이 검산하기 쉽습니다.</p>
+
+        <p>“근거 문장” 열을 넣으라고 하는 것도 효과가 있습니다. 정리된 항목 옆에 원문의 어느 문장에서 나왔는지 적게 하면, 나중에 대조할 때 원문 전체를 다시 읽지 않아도 됩니다. 근거 문장이 비어 있는 항목은 그 자체로 검산 대상입니다.</p>
+
+        <p>이런 식으로 역할·제약을 고정하는 방법은 <a href="ai-work-prompt-patterns.html">업무용 프롬프트 패턴 글</a>에서 더 자세히 다룹니다.</p>
+
+        <h2 id="quote"><span class="h2n">3</span>견적은 표 뽑기와 계산을 나눈다</h2>
+
+        <p>거래처에서 받은 견적 메일이나 PDF를 표로 정리시키는 일은 AI가 잘합니다. 항목명, 규격, 수량, 단가를 열로 뽑는 작업입니다. 다만 <b>합계·부가세·할인 적용까지 한 번에 맡기면</b> 중간 계산이 틀려도 어디서 틀렸는지 찾기 어렵습니다.</p>
+
+        <pre><code>아래 견적서 내용을 표로 정리해라.
+
+열: 품목명 | 규격 | 수량 | 단가(원, 숫자만) | 금액(원, 숫자만) | 원문 페이지
+규칙:
+- 원문에 없는 항목을 만들지 않는다.
+- 읽히지 않는 숫자는 추정하지 말고 [판독 불가]로 표시한다.
+- 같은 품목이 여러 번 나오면 합치지 말고 그대로 나열한다.
+- 합계·부가세는 계산하지 말고 비워 둔다.</code></pre>
+
+        <p>표를 받으면 시트에 붙이고, 합계는 수식으로 계산합니다. <code>수량×단가</code>가 금액과 맞는지, 항목 합계가 원본 총액과 맞는지 보면 틀린 자리가 바로 드러납니다. 항목이 빠진 건지, 단가를 잘못 읽은 건지, 수량을 한 번 더 더한 건지가 그때 갈립니다.</p>
+
+        <p>“합치지 말고 그대로 나열한다”도 일부러 넣은 규칙입니다. 같은 품목을 합쳐 버리면 원본과 행 수가 달라져서 대조가 안 됩니다. 합치는 일은 검산이 끝난 뒤에 사람이 합니다. 표를 옮기는 방법 자체는 <a href="pdf-data-extraction.html">PDF에서 데이터 뽑는 글</a>에 단계별로 정리해 두었습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>무엇을 맡기고 무엇을 사람이 볼 것인가</caption>
+            <thead><tr><th>작업</th><th>AI에게 맡길 것</th><th>사람이 검산할 것</th></tr></thead>
+            <tbody>
+              <tr><td>회의록 정리</td><td>형식, 항목 분류, 문장 다듬기</td><td>금액·날짜·담당자 원문 대조</td></tr>
+              <tr><td>견적 표 추출</td><td>항목·규격·수량·단가 열 정리</td><td>합계·세액 계산, 원본 총액 대조</td></tr>
+              <tr><td>메일 초안</td><td>인사말, 구조, 문단 순서</td><td>단가·납기·조건 문구 확정</td></tr>
+              <tr><td>번역</td><td>초벌 번역, 용어 통일</td><td>숫자, 고유명사, 부정 표현</td></tr>
+              <tr><td>요약</td><td>긴 문서의 항목 뽑기</td><td>빠진 항목이 없는지 목차와 대조</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="email"><span class="h2n">4</span>메일 초안에서 생기는 약속</h2>
+
+        <p>메일 초안도 구조는 맡길 만합니다. 다만 단가와 납기가 들어간 문장은 보내기 전에 사람이 확정해야 합니다. 특히 마지막에 자동으로 붙는 문장을 봐야 합니다. “확인되는 대로 다시 말씀드리겠습니다”, “검토 후 회신드리겠습니다” 같은 문구가 습관처럼 붙으면, 그 순간 하지 않아도 될 약속이 하나 생깁니다.</p>
+
+        <p>거래처에 보내는 답장이라면 재회신을 약속하는 문장은 빼는 편이 낫습니다. 확인 결과를 전달하겠다는 말은 상대에게 기한을 기대하게 만들고, 그 기한을 놓치면 원래 문제보다 그 지연이 더 크게 남습니다. 초안을 받을 때 프롬프트에 “후속 조치를 약속하는 문장은 넣지 말 것”을 한 줄 넣어 두면 이 습관이 줄어듭니다.</p>
+
+        <h2 id="safety"><span class="h2n">5</span>넣기 전에 확인할 것</h2>
+
+        <p>거래처 단가, 계약 조건, 개인정보가 들어간 내용을 외부 AI에 넣는 것은 회사마다 기준이 다릅니다. 기준이 정해져 있지 않다면, 최소한 <b>거래처명과 단가를 지운 사본</b>으로 작업하는 습관이 안전합니다. 회의록도 참석자 실명 대신 직장명·직책으로 바꿔 넣으면 정리 품질은 거의 달라지지 않습니다.</p>
+
+        <ul>
+          <li>회사에 AI 사용 규정이 있는지, 있다면 어떤 자료가 금지인지 먼저 확인합니다.</li>
+          <li>거래처명·담당자 이름·연락처는 지우고, 필요하면 A사·B사로 바꿔 넣습니다.</li>
+          <li>단가는 금액 대신 비율이나 임의의 숫자로 바꿔도 표 구조를 뽑는 데는 문제가 없습니다.</li>
+          <li>넣은 내용을 학습에 쓰지 않는 설정인지 확인합니다. 설정 이름과 위치는 서비스마다 다르고 바뀝니다.</li>
+        </ul>
+
+        <h2 id="checklist"><span class="h2n">6</span>공유 전에 보는 목록</h2>
+
+        <ul class="checklist">
+          <li>금액·수량을 원문과 대조했습니다(특히 0의 개수).</li>
+          <li>날짜를 원문과 대조했습니다(요일과 날짜가 맞는지 포함).</li>
+          <li>담당자가 원문에 있던 이름인지 확인했습니다.</li>
+          <li>[확인 필요]·[미정] 표시가 남아 있지 않은지 봤습니다.</li>
+          <li>후속 회신을 약속하는 문장이 없는지 확인했습니다.</li>
+          <li>거래처에 보내는 자료라면 회사 기준에 맞는 사본인지 확인했습니다.</li>
+        </ul>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>녹음 파일을 그대로 넣으면 회의록이 되나요?</summary>
+          <div class="a"><p>음성을 글로 바꾸는 단계가 먼저 필요합니다. 그 변환에서 숫자와 고유명사가 틀어지는 경우가 많으므로, 변환본을 한 번 훑고 정리시키는 편이 낫습니다. 특히 금액과 날짜는 변환 단계에서 이미 어긋나 있을 수 있어, 원문 대조를 녹음으로 해야 하는 경우도 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>같은 메모를 넣었는데 결과가 매번 다릅니다.</summary>
+          <div class="a"><p>원래 그런 도구입니다. 그래서 출력 형식을 템플릿으로 고정하고, 검산 지점을 정해 두는 쪽이 현실적입니다. 같은 결과를 강제하려고 프롬프트를 길게 늘리면 오히려 규칙 일부가 무시됩니다.</p></div>
+        </details>
+        <details>
+          <summary>표가 깨져서 복사됩니다.</summary>
+          <div class="a"><p>“마크다운 표로 출력” 또는 “탭으로 구분해 출력”이라고 지정하면 붙이기 쉬워집니다. 붙인 뒤에 숫자 열이 텍스트로 들어갔는지 확인하세요. 텍스트로 들어간 숫자는 정렬도 합계도 되지 않습니다.</p></div>
+        </details>
+        <details>
+          <summary>긴 회의 메모는 한 번에 넣어도 되나요?</summary>
+          <div class="a"><p>길면 뒷부분이 요약에서 빠지는 경우가 있습니다. 안건 단위로 나눠 넣고 마지막에 합치는 편이 누락이 적습니다. 나눠 넣을 때는 앞서 정한 형식 문장을 매번 같이 붙여야 결과가 일관됩니다.</p></div>
+        </details>
+        <details>
+          <summary>AI가 만든 회의록을 그대로 사내에 올려도 되나요?</summary>
+          <div class="a"><p>금액·날짜·담당자 대조를 마친 뒤에 올리세요. 특히 [확인 필요] 표시가 남아 있으면 그 부분은 확정된 내용이 아닙니다. 누가 봐도 “AI가 정리한 초안”임을 알 수 있게 표시해 두면, 나중에 근거를 물을 때 설명하기 쉽습니다.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="ai-work-prompt-patterns.html"><span class="dir">함께 읽기</span>ChatGPT·Claude 업무용 프롬프트 6가지 패턴</a>
+        <a href="cloud-backup-comparison-office.html"><span class="dir">다음 글</span>업무 파일 클라우드 백업 — 요금보다 복원과 공유 권한부터</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>ChatGPT · 구글시트 · PDF 추출</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+          <li><a href="../index.html?cat=it">IT·업무환경</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

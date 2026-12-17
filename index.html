@@ -45,11 +45,15 @@
   "@type": "ItemList",
   "name": "테크노트 최신 글",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "url": "https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html"},
-    {"@type": "ListItem", "position": 2, "url": "https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html"},
-    {"@type": "ListItem", "position": 3, "url": "https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html"},
-    {"@type": "ListItem", "position": 4, "url": "https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html"},
-    {"@type": "ListItem", "position": 5, "url": "https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html"}
+    {"@type": "ListItem", "position": 1, "url": "https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html"},
+    {"@type": "ListItem", "position": 2, "url": "https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html"},
+    {"@type": "ListItem", "position": 3, "url": "https://haha4749-pixel.github.io/tech-note/posts/cloud-backup-comparison-office.html"},
+    {"@type": "ListItem", "position": 4, "url": "https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html"},
+    {"@type": "ListItem", "position": 5, "url": "https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html"},
+    {"@type": "ListItem", "position": 6, "url": "https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html"},
+    {"@type": "ListItem", "position": 7, "url": "https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html"},
+    {"@type": "ListItem", "position": 8, "url": "https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html"},
+    {"@type": "ListItem", "position": 9, "url": "https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html"}
   ]
 }
 </script>
@@ -69,6 +73,7 @@
       <a href="index.html?cat=office">엑셀·시트</a>
       <a href="index.html?cat=data">데이터 정리</a>
       <a href="index.html?cat=security">보안</a>
+      <a href="index.html?cat=it">IT 환경</a>
       <a href="about.html">소개</a>
     </nav>
     <div class="header-tools">
@@ -110,18 +115,63 @@
       <div>
         <div class="section-head" id="post-list-top">
           <h2>최근 글</h2>
-          <span class="count" id="result-count">5편</span>
+          <span class="count" id="result-count">9편</span>
         </div>
         <div class="filters" role="group" aria-label="카테고리 필터">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">5</span></button>
-          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI·업무 자동화 <span class="n">2</span></button>
-          <button class="chip" type="button" data-filter="office" aria-pressed="false">엑셀·시트·노션 <span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">9</span></button>
+          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI·업무 자동화 <span class="n">3</span></button>
+          <button class="chip" type="button" data-filter="office" aria-pressed="false">엑셀·시트·노션 <span class="n">2</span></button>
           <button class="chip" type="button" data-filter="data" aria-pressed="false">데이터·문서 정리 <span class="n">1</span></button>
-          <button class="chip" type="button" data-filter="security" aria-pressed="false">IT 보안 <span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="security" aria-pressed="false">IT 보안 <span class="n">2</span></button>
+          <button class="chip" type="button" data-filter="it" aria-pressed="false">IT·업무환경 <span class="n">1</span></button>
         </div>
 
         <div class="posts" id="post-list" aria-live="polite">
-          <article class="post-card featured" data-post data-cat="ai"
+          <article class="post-card featured" data-post data-cat="office"
+                   data-search="구글시트 QUERY ARRAYFORMULA 스프레드시트 수식 열 전체 계산 조건 추출 미수금 표 자동화 office 엑셀 구글시트 수식">
+            <span class="cat">엑셀·시트·노션</span>
+            <h3><a href="posts/google-sheets-query-arrayformula.html">구글시트 QUERY와 ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법</a></h3>
+            <p class="excerpt">수식을 아래로 복사하는 시트는 반드시 한 행에서 틀어집니다. 열 전체 계산을 한 수식에 묶고, 조건에 맞는 행만 표로 뽑는 방법과 #REF!로 막히는 자리.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 9분</span>
+              <span class="tags"><span>구글시트</span><span>QUERY</span><span>ARRAYFORMULA</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="ai"
+                   data-search="ChatGPT 회의록 견적 정리 숫자 검산 프롬프트 템플릿 AI 할루시네이션 업무 자동화 ai 견적서 회의록">
+            <span class="cat">AI·업무 자동화</span>
+            <h3><a href="posts/chatgpt-meeting-notes-quotes.html">ChatGPT로 회의록·견적 정리할 때, 숫자가 틀어지는 지점</a></h3>
+            <p class="excerpt">형식은 1분이면 잡힙니다. 문제는 그 뒤입니다. 금액·날짜·담당자를 어디서 대조하고, 견적 계산을 왜 AI에게 맡기면 안 되는지.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 9분</span>
+              <span class="tags"><span>ChatGPT</span><span>회의록</span><span>견적</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="security"
+                   data-search="클라우드 백업 비교 동기화 버전 기록 복원 기간 공유 권한 퇴사자 계정 구글 드라이브 OneDrive Dropbox security 백업 랜섬웨어 권한">
+            <span class="cat">IT 보안</span>
+            <h3><a href="posts/cloud-backup-comparison-office.html">업무 파일 클라우드 백업, 요금보다 복원과 공유 권한부터 보세요</a></h3>
+            <p class="excerpt">동기화 폴더에 넣어 두면 지운 파일과 암호화된 파일도 그대로 따라옵니다. 버전 보관 기간과 삭제 복원 기간, 공유 권한으로 고르는 순서.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 10분</span>
+              <span class="tags"><span>클라우드</span><span>백업</span><span>권한</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="it"
+                   data-search="사무실 인터넷 프린터 안될 때 점검 순서 ipconfig 169.254 인쇄 대기열 스풀러 공유기 재부팅 it 네트워크 프린터 장애">
+            <span class="cat">IT·업무환경</span>
+            <h3><a href="posts/office-network-printer-troubleshooting.html">사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서</a></h3>
+            <p class="excerpt">나만 안 되는지, 같은 방이 다 안 되는지부터 나누면 절반은 그 자리에서 풀립니다. 케이블·IP·DNS 확인과 인쇄 대기열, 업체에 말할 것.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-17">2026. 12. 17</time><span>약 10분</span>
+              <span class="tags"><span>네트워크</span><span>프린터</span><span>장애 대응</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="ai"
                    data-search="ChatGPT Claude 업무용 프롬프트 6가지 패턴 반복 문서 작업 실무 가이드 ai 업무 자동화 프롬프트 문서 자동화 메일 회의록 견적">
             <span class="cat">AI·업무 자동화</span>
             <h3><a href="posts/ai-work-prompt-patterns.html">ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드</a></h3>
@@ -193,20 +243,21 @@
         <div class="aside-card">
           <h3>카테고리</h3>
           <ul>
-            <li><a href="index.html?cat=ai">AI·업무 자동화 <span class="n">2</span></a></li>
-            <li><a href="index.html?cat=office">엑셀·시트·노션 <span class="n">1</span></a></li>
+            <li><a href="index.html?cat=ai">AI·업무 자동화 <span class="n">3</span></a></li>
+            <li><a href="index.html?cat=office">엑셀·시트·노션 <span class="n">2</span></a></li>
             <li><a href="index.html?cat=data">데이터·문서 정리 <span class="n">1</span></a></li>
-            <li><a href="index.html?cat=security">IT 보안 <span class="n">1</span></a></li>
+            <li><a href="index.html?cat=security">IT 보안 <span class="n">2</span></a></li>
+            <li><a href="index.html?cat=it">IT·업무환경 <span class="n">1</span></a></li>
           </ul>
         </div>
         <div class="aside-card">
           <h3>최근 글</h3>
           <ul>
+            <li><a href="posts/google-sheets-query-arrayformula.html">구글시트 QUERY·ARRAYFORMULA</a></li>
+            <li><a href="posts/chatgpt-meeting-notes-quotes.html">ChatGPT 회의록·견적, 숫자 검산</a></li>
+            <li><a href="posts/cloud-backup-comparison-office.html">업무 파일 클라우드 백업 기준</a></li>
+            <li><a href="posts/office-network-printer-troubleshooting.html">인터넷·프린터 점검 순서</a></li>
             <li><a href="posts/ai-work-prompt-patterns.html">ChatGPT·Claude 업무용 프롬프트 6가지 패턴</a></li>
-            <li><a href="posts/excel-sheets-notion.html">엑셀 vs 구글시트 vs 노션 선택 기준</a></li>
-            <li><a href="posts/nocode-automation-n8n-make.html">n8n·Make 노코드 자동화 입문</a></li>
-            <li><a href="posts/pdf-data-extraction.html">PDF 데이터 추출 실수 줄이기</a></li>
-            <li><a href="posts/it-security-checklist.html">IT 보안 기본 체크리스트</a></li>
           </ul>
         </div>
         <div class="aside-card tools">
@@ -244,6 +295,7 @@
           <li><a href="index.html?cat=office">엑셀·시트·노션</a></li>
           <li><a href="index.html?cat=data">데이터·문서 정리</a></li>
           <li><a href="index.html?cat=security">IT 보안</a></li>
+          <li><a href="index.html?cat=it">IT·업무환경</a></li>
         </ul>
       </div>
       <div>

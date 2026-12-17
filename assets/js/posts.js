@@ -2,6 +2,38 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "google-sheets-query-arrayformula",
+    title: "구글시트 QUERY와 ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법",
+    cat: "office",
+    date: "2026-12-17",
+    read: "9분",
+    tags: ["구글시트", "QUERY", "ARRAYFORMULA", "스프레드시트"]
+  },
+  {
+    slug: "chatgpt-meeting-notes-quotes",
+    title: "ChatGPT로 회의록·견적 정리할 때, 숫자가 틀어지는 지점",
+    cat: "ai",
+    date: "2026-12-17",
+    read: "9분",
+    tags: ["ChatGPT", "회의록", "견적", "검산"]
+  },
+  {
+    slug: "cloud-backup-comparison-office",
+    title: "업무 파일 클라우드 백업, 요금보다 복원과 공유 권한부터 보세요",
+    cat: "security",
+    date: "2026-12-17",
+    read: "10분",
+    tags: ["클라우드", "백업", "버전 기록", "공유 권한"]
+  },
+  {
+    slug: "office-network-printer-troubleshooting",
+    title: "사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서",
+    cat: "it",
+    date: "2026-12-17",
+    read: "10분",
+    tags: ["네트워크", "프린터", "장애 대응", "ipconfig"]
+  },
+  {
     slug: "ai-work-prompt-patterns",
     title: "ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드",
     cat: "ai",
@@ -47,5 +79,6 @@ window.TN_CATS = {
   ai: "AI·업무 자동화",
   office: "엑셀·시트·노션",
   data: "데이터·문서 정리",
-  security: "IT 보안"
+  security: "IT 보안",
+  it: "IT·업무환경"
 };

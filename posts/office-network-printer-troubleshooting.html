@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서 | 테크노트</title>
+<meta name="description" content="인터넷이 끊긴 건지, 내 PC만 문제인지, 프린터 대기열이 막힌 건지 구분하면 업체 전화 한 통으로 끝날 일이 반나절이 되지 않습니다. 랜 케이블·169.254 주소·ping 확인부터 공유기 재부팅 순서, 인쇄 스풀러와 프린터 IP까지 현장에서 보는 순서를 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서">
+<meta property="og:description" content="범위 나누기부터 물리 확인, ipconfig, 공유기 재부팅 순서와 인쇄 대기열까지.">
+<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html">
+<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:section" content="IT·업무환경">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사무실 인터넷·프린터 점검 순서">
+<meta name="twitter:description" content="업체에 전화하기 전에 확인하면 처리 시간이 달라집니다.">
+<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서",
+  "description": "인터넷 장애의 범위를 나누고 케이블·IP·DNS를 확인하는 순서, 공유기와 프린터 재부팅 방법, 인쇄 대기열과 스풀러 점검, 통신사에 알려 줄 정보를 정리한 현장 점검 가이드.",
+  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "datePublished": "2026-12-17",
+  "dateModified": "2026-12-17",
+  "inLanguage": "ko-KR",
+  "articleSection": "IT·업무환경",
+  "keywords": "사무실 인터넷 안됨, 프린터 안됨, 인쇄 대기열, ipconfig, 169.254, 공유기 재부팅, 스풀러",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
+    {"@type": "ListItem", "position": 2, "name": "IT·업무환경", "item": "https://haha4749-pixel.github.io/tech-note/?cat=it"},
+    {"@type": "ListItem", "position": 3, "name": "사무실 인터넷·프린터 점검 순서"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../index.html?cat=it" aria-current="page">IT 환경</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=it">IT·업무환경</a><span>/</span>
+        <span>인터넷·프린터 점검</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=it">IT·업무환경</a>
+        <h1>사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서</h1>
+        <p class="dek">“인터넷이 안 돼요”는 원인을 하나도 알려 주지 않습니다. 나만 안 되는지, 같은 방이 다 안 되는지, 프린터만 안 되는지부터 나누면 절반은 그 자리에서 풀립니다. 업체에 전화할 때 무엇을 말할지까지 적었습니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-17">2026년 12월 17일</time>
+          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>먼저 <b>범위</b>를 나눕니다. 나만 안 되는지, 같은 방 전체인지, 회사 전체인지에 따라 원인이 달라집니다.</li>
+          <li><b>케이블·전원·포트 램프</b> 같은 물리 확인이 설정보다 먼저입니다. 청소나 자리 이동 다음 날 특히 그렇습니다.</li>
+          <li>프린터는 <b>인쇄 대기열에 걸린 문서 하나</b>가 뒤의 모든 인쇄를 막는 경우가 흔합니다.</li>
+          <li>재부팅은 회선 장비 → 공유기 → 허브 순서로, 전원을 뽑고 10초 뒤에 켭니다. <b>초기화 버튼</b>과는 다릅니다.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>장애를 만나면 대개 두 가지로 갈립니다. 바로 업체에 전화하거나, 아무것도 안 하고 기다리거나. 둘 다 시간을 씁니다. 확인할 것을 순서대로 훑으면 그 자리에서 끝나는 경우가 생각보다 많고, 안 끝나더라도 전화할 때 할 말이 정리됩니다.</p>
+
+        <h2 id="scope"><span class="h2n">1</span>범위부터 나눕니다</h2>
+
+        <p>아래 세 가지만 확인해도 점검 방향이 정해집니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>증상별로 원인이 있는 곳</caption>
+            <thead><tr><th>확인</th><th>결과 해석</th></tr></thead>
+            <tbody>
+              <tr><td>옆자리 PC도 안 되는가</td><td>나만 안 되면 내 PC·케이블, 여럿이면 공유기·회선 쪽</td></tr>
+              <tr><td>유선은 되는데 와이파이만 안 되는가</td><td>무선 공유기(AP) 문제일 가능성이 큼</td></tr>
+              <tr><td>특정 사이트만 안 열리는가</td><td>회선이 아니라 그 사이트나 DNS 문제일 수 있음</td></tr>
+              <tr><td>특정 프로그램만 안 되는가</td><td>방화벽·보안 프로그램·VPN이 막고 있을 수 있음</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>휴대폰을 와이파이에 붙여 보는 것도 빠른 구분법입니다. 휴대폰도 안 붙으면 공유기 쪽, 휴대폰은 되는데 PC만 안 되면 PC 쪽입니다. 다만 휴대폰이 모바일 데이터로 자동 전환되면 “되는 것처럼” 보이므로, 연결 표시를 확인하고 모바일 데이터를 잠시 꺼 두고 보는 편이 정확합니다.</p>
+
+        <h2 id="physical"><span class="h2n">2</span>물리 확인 — 눈으로 볼 것부터</h2>
+
+        <p>설정 화면을 열기 전에 볼 것들입니다.</p>
+
+        <ul>
+          <li>랜 케이블이 PC와 벽면 포트, 허브에 끝까지 꽂혔는지. 살짝 흔들 때 끊겼다 붙었다 하면 케이블 단선입니다.</li>
+          <li>허브·공유기 포트 램프가 켜져 있는지, 평소와 다른 색으로 바뀌지 않았는지.</li>
+          <li>책상 아래 멀티탭 스위치가 발에 차여 꺼지지 않았는지. 청소 후 케이블이 뽑혀 있는 경우도 흔합니다.</li>
+          <li>프린터 전원, 용지, 토너 경고, 용지 걸림 표시.</li>
+        </ul>
+
+        <p>자리를 옮기거나 청소한 다음 날, 새 직원이 들어온 날에 이 단계에서 끝나는 장애가 많습니다. 케이블이 반쯤 뽑힌 상태로도 램프는 켜져 있어서 화면만 보면 정상으로 보입니다.</p>
+
+        <h2 id="pc"><span class="h2n">3</span>PC에서 확인할 것</h2>
+
+        <p>물리가 정상이면 PC 쪽입니다. 윈도우 기준으로 이 순서가 빠릅니다.</p>
+
+        <ol>
+          <li>작업 표시줄 네트워크 아이콘 상태 — 연결됨 / 제한된 액세스 / 연결 안 됨</li>
+          <li>비행기 모드나 노트북의 무선 스위치가 켜져 있지 않은지</li>
+          <li>명령 프롬프트에서 <code>ipconfig</code> — IPv4 주소 확인</li>
+          <li><code>ping 8.8.8.8</code> — 인터넷까지 닿는지(이름 해석 없이)</li>
+          <li><code>ping google.com</code> — 이름 해석이 되는지</li>
+        </ol>
+
+        <p>해석은 이렇게 합니다. IP 주소가 <b>169.254로 시작</b>하면 공유기에서 주소를 받지 못한 상태입니다(윈도우가 스스로 붙이는 임시 주소). 이때는 <code>ipconfig /release</code> 후 <code>ipconfig /renew</code>를 해 보고, 그래도 그대로면 공유기 재부팅이 다음 순서입니다.</p>
+
+        <p><code>ping 8.8.8.8</code>은 되는데 <code>ping google.com</code>이 안 되면 회선은 살아 있고 <b>DNS만</b> 문제입니다. 이 경우 브라우저에서 IP 주소로는 열리는지 확인해 보면 확실합니다. DNS 서버를 임시로 바꿔 보는 방법도 있지만, 회사에서 임의로 바꾸면 내부 시스템 이름이 안 잡히는 경우가 있으니 담당자에게 먼저 물어보세요.</p>
+
+        <p>최근에 설치한 보안 프로그램이나 VPN도 의심 대상입니다. VPN을 끄고 다시 확인하고, 보안 프로그램이 네트워크를 막는 기능을 켰는지 봅니다. 프로그램을 지웠는데도 안 되면 네트워크 설정이 남아 있는 경우가 있어 재부팅이 필요합니다.</p>
+
+        <h2 id="reboot"><span class="h2n">4</span>공유기·회선 장비 재부팅 순서</h2>
+
+        <p>재부팅은 전원 케이블을 뽑고 <b>10초 이상</b> 기다렸다가 다시 꽂는 방식이 확실합니다. 껐다 켜는 순서는 회선 장비(모뎀·ONU) → 공유기 → 허브·AP 순입니다. 각 장비의 램프가 안정될 때까지 1~2분씩 기다립니다. 전부 한꺼번에 켜면 주소 배분이 꼬여 다시 안 되는 경우가 있습니다.</p>
+
+        <div class="callout warn">
+          <p><b>리셋 버튼은 누르지 마세요.</b> 공유기 뒷면의 작은 구멍(Reset)은 설정을 공장 초기화합니다. 인터넷 접속 정보(PPPoE 계정, 고정 IP 설정)가 지워지면 통신사에 다시 물어봐야 하고, 복구가 오히려 오래 걸립니다. 전원 버튼이 없으면 <b>전원 케이블을 뽑는 것</b>이 재부팅입니다.</p>
+        </div>
+
+        <h2 id="printer"><span class="h2n">5</span>프린터는 따로 봅니다</h2>
+
+        <div class="table-wrap">
+          <table>
+            <caption>프린터 증상별로 먼저 볼 것</caption>
+            <thead><tr><th>증상</th><th>먼저 볼 것</th></tr></thead>
+            <tbody>
+              <tr><td>인쇄를 눌러도 반응 없음</td><td>기본 프린터가 다른 기기로 바뀌어 있지 않은지, 오프라인 표시 여부</td></tr>
+              <tr><td>한 문서에서 멈춰 뒤가 전부 대기</td><td>인쇄 대기열에서 걸린 문서 취소 후 다시 인쇄</td></tr>
+              <tr><td>대기열 문서가 취소되지 않음</td><td>인쇄 스풀러 서비스 재시작, 그래도 남으면 대기열 폴더 정리</td></tr>
+              <tr><td>특정 PC에서만 안 됨</td><td>그 PC의 프린터 드라이버 재설치, 프린터 IP 변경 여부</td></tr>
+              <tr><td>전원은 켜졌는데 네트워크에서 안 보임</td><td>프린터 IP가 바뀌었는지, 고정 IP·주소 예약 설정 여부</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>대기열 문서가 취소되지 않을 때는 인쇄 스풀러를 재시작합니다. 실행 창(<code>Win + R</code>)에서 <code>services.msc</code> → <b>Print Spooler</b> → 다시 시작. 그래도 남아 있으면 스풀 폴더(<code>C:\Windows\System32\spool\PRINTERS</code>)의 파일을 지우고 다시 시도합니다. 관리자 권한이 필요하니 회사 PC라면 권한이 있는 사람에게 한 번에 맡기는 편이 빠릅니다.</p>
+
+        <p>프린터 IP가 공유기 재부팅 때마다 바뀌면, PC들이 옛 주소로 인쇄를 보내 실패합니다. 이때는 프린터 설정에서 고정 IP를 잡거나 공유기에서 <b>주소 예약(DHCP reservation)</b>을 걸어 둡니다. 예약이 더 안전합니다. 프린터 쪽 고정 IP를 사람이 잘못 입력하면 같은 주소를 쓰는 기기와 충돌하는데, 예약은 공유기가 관리하므로 그런 사고가 적습니다.</p>
+
+        <h2 id="call"><span class="h2n">6</span>업체에 전화할 때 알려 줄 것</h2>
+
+        <p>여기까지 해도 안 되면 전화합니다. 이때 “안 돼요”만 말하면 상대도 같은 확인을 처음부터 다시 시킵니다. 아래를 정리해서 전달하면 통화가 짧아집니다.</p>
+
+        <ul class="checklist">
+          <li>언제부터인지, 그 전에 무엇을 했는지(공사·이사·장비 교체·정전)</li>
+          <li>어디까지 안 되는지 — 내 PC만 / 같은 방 / 사무실 전체</li>
+          <li>유선·무선 중 어느 쪽이 안 되는지</li>
+          <li>공유기·모뎀의 램프 상태(전원·인터넷 표시가 켜졌는지, 깜빡이는지)</li>
+          <li>재부팅을 했는지, 했다면 순서와 시각</li>
+          <li><code>ipconfig</code> 결과의 IP 대역(예: 192.168.0.x, 169.254.x.x)</li>
+          <li>회선 번호나 계약자 이름(통신사 장애 접수에 필요)</li>
+        </ul>
+
+        <p>전화할 때는 가능하면 장비 앞에서 거는 게 좋습니다. 상대가 “지금 램프가 어떤 색이냐”고 물으면 바로 답할 수 있고, 안내에 따라 바로 조작할 수 있습니다.</p>
+
+        <h2 id="log"><span class="h2n">7</span>끝나면 한 줄 남깁니다</h2>
+
+        <p>같은 장애가 반복되는지 알아야 장비를 바꿀지 판단할 수 있습니다. 날짜, 증상, 원인, 조치만 적어 두면 됩니다. 노션 표나 시트 한 장이면 충분하고, 3개월치가 쌓이면 “이 공유기는 한 달에 한 번씩 재부팅해야 한다” 같은 패턴이 보입니다. 그때가 교체를 검토할 시점입니다.</p>
+
+        <p>장비를 새로 들일 때는 <a href="it-security-checklist.html">IT 보안 체크리스트</a>의 기본 설정(관리자 비밀번호 변경, 펌웨어 업데이트)을 같이 해 두세요. 공유기 초기 비밀번호를 그대로 두는 곳이 아직 많습니다. 백업 장비를 함께 점검할 생각이라면 <a href="cloud-backup-comparison-office.html">클라우드 백업 선택 기준</a>도 같이 보시면 됩니다.</p>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>공유기를 자주 재부팅해야 인터넷이 됩니다. 정상인가요?</summary>
+          <div class="a"><p>정상 신호는 아닙니다. 발열, 노후, 접속 기기 수 초과가 원인일 수 있습니다. 반복되면 펌웨어를 먼저 확인하고, 그래도 같으면 장비 교체를 검토하세요.</p></div>
+        </details>
+        <details>
+          <summary>와이파이는 되는데 유선만 안 됩니다.</summary>
+          <div class="a"><p>케이블과 허브 포트를 먼저 바꿔 꽂아 보세요. 허브 포트 하나만 죽는 경우가 있고, 케이블 단선도 흔합니다. 바꿔 꽂아서 되면 케이블이나 포트 문제로 좁혀집니다.</p></div>
+        </details>
+        <details>
+          <summary>프린터 대기열 문서를 취소했는데도 안 지워집니다.</summary>
+          <div class="a"><p>인쇄 스풀러 서비스를 재시작하면 대개 풀립니다. 그래도 남으면 스풀 폴더의 파일을 지우고 PC를 재부팅한 뒤 대기열을 다시 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>인터넷 속도가 특정 시간에만 느려집니다.</summary>
+          <div class="a"><p>점심시간 영상 시청, 클라우드 백업·업데이트 예약 시간과 겹치는지 확인하세요. 백업과 업데이트 시간을 업무 외 시간으로 옮기는 것만으로 해결되는 경우가 많습니다. 공용 와이파이에 접속 기기가 몰리는 시간대인지도 같이 보세요.</p></div>
+        </details>
+        <details>
+          <summary>재부팅하면 공유기 설정이 날아가나요?</summary>
+          <div class="a"><p>전원을 뽑았다 꽂는 것만으로는 설정이 지워지지 않습니다. 리셋 버튼을 길게 누르는 초기화와 구분하세요. 초기화하면 인터넷 접속 정보가 필요해져서, 통신사 확인 없이 하면 복구가 길어집니다.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="cloud-backup-comparison-office.html"><span class="dir">함께 읽기</span>업무 파일 클라우드 백업 — 복원과 공유 권한 기준</a>
+        <a href="it-security-checklist.html"><span class="dir">다음 글</span>중소기업·개인사업자 IT 보안 기본 체크리스트</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>윈도우 네트워크 설정 · 인쇄 스풀러 · 공유기 관리 화면</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+          <li><a href="../index.html?cat=it">IT·업무환경</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
