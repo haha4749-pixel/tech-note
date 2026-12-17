@@ -5,72 +5,8 @@
     <link>https://haha4749-pixel.github.io/tech-note/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 21:50:00 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:40:00 +0900</lastBuildDate>
     <atom:link href="https://haha4749-pixel.github.io/tech-note/feed.xml" rel="self" type="application/rss+xml"/>
-    <item>
-      <title>엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>엑셀·시트·노션</category>
-      <description>VLOOKUP의 열 번호 문제와 #N/A 처리, 왼쪽 방향 조회. 구버전 엑셀·구글시트 호환과 갈아타는 순서.</description>
-    </item>
-    <item>
-      <title>엑셀 파일이 갑자기 느려졌을 때, 순서대로 확인하는 것들</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>엑셀·시트·노션</category>
-      <description>사용 범위, 휘발성 함수, 외부 통합 문서 링크, 조건부 서식, 피벗 캐시. 증상별 확인 순서와 단축키.</description>
-    </item>
-    <item>
-      <title>전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/hometax-e-tax-invoice-automation.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/hometax-e-tax-invoice-automation.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>AI·업무 자동화</category>
-      <description>홈택스 조회 경로와 전송·합계표 반영 시점, 승인번호 24자리 구성, 사람이 확인할 건.</description>
-    </item>
-    <item>
-      <title>SaaS 요금 비교, 월 요금표만 보면 비싸게 계약합니다</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/saas-pricing-comparison-checklist.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/saas-pricing-comparison-checklist.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>IT·업무환경</category>
-      <description>과금 단위, 연간 결제 조건, 기능 티어, 요금표 밖 추가 비용. 계약 전 확인 순서.</description>
-    </item>
-    <item>
-      <title>노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/notion-database-task-management.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/notion-database-task-management.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>엑셀·시트·노션</category>
-      <description>상태·담당·마감일 네 속성과 용도별 뷰, 무료 플랜 제한(2026-12-17 확인), 운영 규칙.</description>
-    </item>
-    <item>
-      <title>PDF 병합·분할·텍스트 추출, OCR까지 실무에서 막히는 지점</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/pdf-edit-ocr-practical-guide.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/pdf-edit-ocr-practical-guide.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>데이터·문서 정리</category>
-      <description>텍스트 PDF와 스캔 PDF 구분, 작업별 주의점, OCR 검증 항목과 개인정보 문서 처리.</description>
-    </item>
-    <item>
-      <title>엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/excel-pivot-table-practical-guide.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/excel-pivot-table-practical-guide.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>엑셀·시트·노션</category>
-      <description>병합 셀·문자 숫자·소계 행 점검, 새로고침과 범위, 합계 대조, 값으로 보내기.</description>
-    </item>
-    <item>
-      <title>업무 계정 비밀번호 관리와 2단계 인증, 공유 계정부터 정리하기</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/work-account-password-2fa-guide.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/work-account-password-2fa-guide.html</guid>
-      <pubDate>Thu, 17 Dec 2026 21:45:00 +0900</pubDate>
-      <category>IT 보안</category>
-      <description>계정 목록, 공유 계정 정리, 비밀번호 관리자 기준, 인증 수단 우선순위와 담당 변경 절차.</description>
-    </item>
     <item>
       <title>구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법</title>
       <link>https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</link>
