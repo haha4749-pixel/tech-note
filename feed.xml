@@ -5,8 +5,24 @@
     <link>https://haha4749-pixel.github.io/tech-note/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Thu, 17 Dec 2026 21:40:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://haha4749-pixel.github.io/tech-note/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>VLOOKUP의 열 번호 문제와 #N/A 처리, 왼쪽 방향 조회. 구버전 엑셀·구글시트 호환과 갈아타는 순서.</description>
+    </item>
+    <item>
+      <title>엑셀 파일이 갑자기 느려졌을 때, 순서대로 확인하는 것들</title>
+      <link>https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</link>
+      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>사용 범위, 휘발성 함수, 외부 통합 문서 링크, 조건부 서식, 피벗 캐시. 증상별 확인 순서와 단축키.</description>
+    </item>
     <item>
       <title>구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법</title>
       <link>https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</link>
