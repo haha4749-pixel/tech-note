@@ -1,7 +1,7 @@
 # 테크노트 (TechNote)
 
 일하는 사람을 위한 IT·테크·AI·업무 자동화 블로그. 서버·DB·외부 요청이 없는 정적 사이트입니다.
-배포 예정 주소: `https://haha4749-pixel.github.io/tech-note/` (저장소 `tech-note`, GitHub Pages)
+배포 예정 주소: `https://technotehq.com/` (저장소 `tech-note`, GitHub Pages)
 
 ## 구조
 
