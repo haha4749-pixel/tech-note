@@ -43,6 +43,8 @@ PAGES = [
     "posts/chatgpt-meeting-notes-quotes.html",
     "posts/cloud-backup-comparison-office.html",
     "posts/office-network-printer-troubleshooting.html",
+    "posts/excel-xlookup-vs-vlookup.html",
+    "posts/spreadsheet-slow-checklist.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -173,7 +175,11 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 9개 표시", total == 9, f"{total}")
+            check("홈 카드 11개 표시", total == 11, f"{total}")
+            page.click('[data-filter="office"]')
+            page.wait_for_timeout(120)
+            office_cat = page.locator("[data-post]:visible").count()
+            check("엑셀·시트·노션 필터 4개", office_cat == 4, f"{office_cat}")
             page.click('[data-filter="security"]')
             page.wait_for_timeout(120)
             sec = page.locator("[data-post]:visible").count()
@@ -196,6 +202,10 @@ def main() -> int:
             ai = page.locator("[data-post]:visible").count()
             check("?cat=ai 링크 3개", ai == 3, f"{ai}")
             check("?cat=ai 칩 활성", page.get_attribute('[data-filter="ai"]', "aria-pressed") == "true")
+            page.goto(base_url + "index.html?cat=office", wait_until="load")
+            page.wait_for_timeout(150)
+            office_url = page.locator("[data-post]:visible").count()
+            check("?cat=office 링크 4개", office_url == 4, f"{office_url}")
 
             # ---------- 글 페이지 기능 ----------
             post = base_url + "posts/pdf-data-extraction.html"

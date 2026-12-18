@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-xlookup-vs-vlookup",
+    title: "엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것",
+    cat: "office",
+    date: "2026-12-18",
+    read: "9분",
+    tags: ["엑셀", "XLOOKUP", "조회 수식"]
+  },
+  {
+    slug: "spreadsheet-slow-checklist",
+    title: "엑셀 파일이 갑자기 느려졌을 때, 순서대로 확인하는 것들",
+    cat: "office",
+    date: "2026-12-18",
+    read: "9분",
+    tags: ["엑셀", "속도", "점검 순서"]
+  },
+  {
     slug: "google-sheets-query-arrayformula",
     title: "구글시트 QUERY와 ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법",
     cat: "office",
