@@ -1,5 +1,5 @@
 # 테크노트 (TechNote)
-# https://haha4749-pixel.github.io/tech-note/
+# https://technotehq.com/
 User-agent: *
 Allow: /
 
@@ -7,4 +7,4 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-Sitemap: https://haha4749-pixel.github.io/tech-note/sitemap.xml
+Sitemap: https://technotehq.com/sitemap.xml

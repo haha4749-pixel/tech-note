@@ -6,13 +6,13 @@
 <title>구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법 | 테크노트</title>
 <meta name="description" content="행이 늘 때마다 수식을 아래로 복사하는 시트는 빈 행 하나, 정렬 한 번에 합계가 틀어집니다. ARRAYFORMULA로 열 전체를 한 수식으로 계산하고 QUERY로 조건에 맞는 행만 뽑는 방법, 둘 다 #REF!로 깨지는 자리와 엑셀 이관 시 주의점을 정리했습니다.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html">
+<link rel="canonical" href="https://technotehq.com/posts/google-sheets-query-arrayformula.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="테크노트">
 <meta property="og:title" content="구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법">
 <meta property="og:description" content="ARRAYFORMULA로 열 전체 계산을 한 수식에 묶고, QUERY로 조건에 맞는 행만 실시간으로 뽑는 실무 정리.">
-<meta property="og:url" content="https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html">
-<meta property="og:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta property="og:url" content="https://technotehq.com/posts/google-sheets-query-arrayformula.html">
+<meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
 <meta property="article:modified_time" content="2026-12-17">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법">
 <meta name="twitter:description" content="수식 한 칸으로 열 전체를 계산하고, 조건에 맞는 행만 표로 뽑는 방법.">
-<meta name="twitter:image" content="https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png">
+<meta name="twitter:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -33,15 +33,15 @@
   "@type": "Article",
   "headline": "구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법",
   "description": "ARRAYFORMULA로 열 전체 계산을 한 수식으로 묶고, QUERY로 조건에 맞는 행을 실시간으로 뽑는 방법과 두 함수가 깨지는 자리를 정리한 실무 가이드.",
-  "image": "https://haha4749-pixel.github.io/tech-note/assets/img/og-default.png",
+  "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
   "dateModified": "2026-12-17",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "구글시트 QUERY, ARRAYFORMULA, 스프레드시트 수식, 미수금 관리, 구글시트 자동화",
   "author": {"@type": "Person", "name": "이지영"},
-  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://haha4749-pixel.github.io/tech-note/"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html"}
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://technotehq.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://technotehq.com/posts/google-sheets-query-arrayformula.html"}
 }
 </script>
 <script type="application/ld+json">
@@ -49,8 +49,8 @@
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://haha4749-pixel.github.io/tech-note/"},
-    {"@type": "ListItem", "position": 2, "name": "엑셀·시트·노션", "item": "https://haha4749-pixel.github.io/tech-note/?cat=office"},
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://technotehq.com/"},
+    {"@type": "ListItem", "position": 2, "name": "엑셀·시트·노션", "item": "https://technotehq.com/?cat=office"},
     {"@type": "ListItem", "position": 3, "name": "구글시트 QUERY·ARRAYFORMULA"}
   ]
 }

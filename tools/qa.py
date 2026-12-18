@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent          # work/tech-blog
 WORK = ROOT.parent                                     # work
-BASE = "/tech-note/"
+BASE = "/"
 QA = ROOT / "qa"
 
 PAGES = [
@@ -69,12 +69,16 @@ def free_port() -> int:
 
 
 def prepare_root() -> Path:
-    """work/ 아래에 /tech-note/ 서브패스로 서빙할 임시 트리를 만든다."""
+    """커스텀 도메인 루트(/)와 같은 레이아웃: ROOT의 공개 파일을 .qa-root에 심볼릭 링크한다."""
     root = WORK / ".qa-root"
     if root.exists():
         shutil.rmtree(root)
     root.mkdir()
-    (root / "tech-note").symlink_to(ROOT, target_is_directory=True)
+    skip = {".git", "qa", "queued", "tools"}
+    for p in ROOT.iterdir():
+        if p.name in skip:
+            continue
+        (root / p.name).symlink_to(p, target_is_directory=p.is_dir())
     return root
 
 
@@ -122,7 +126,7 @@ def main() -> int:
                 desc = page.get_attribute('meta[name="description"]', "content")
                 check(f"{rel} meta description", bool(desc) and len(desc) > 40, str(desc)[:40])
                 canon = page.get_attribute('link[rel="canonical"]', "href")
-                check(f"{rel} canonical", bool(canon) and canon.startswith("https://haha4749-pixel.github.io/tech-note/"), str(canon))
+                check(f"{rel} canonical", bool(canon) and canon.startswith("https://technotehq.com/"), str(canon))
                 check(f"{rel} h1 1개", page.locator("h1").count() == 1,
                       f"h1={page.locator('h1').count()}")
                 # JSON-LD

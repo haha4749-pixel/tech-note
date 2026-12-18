@@ -2,95 +2,95 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>테크노트 — 일하는 사람의 IT·AI 실무 노트</title>
-    <link>https://haha4749-pixel.github.io/tech-note/</link>
+    <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
     <lastBuildDate>Fri, 18 Dec 2026 09:35:00 +0900</lastBuildDate>
-    <atom:link href="https://haha4749-pixel.github.io/tech-note/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/excel-xlookup-vs-vlookup.html</guid>
+      <link>https://technotehq.com/posts/excel-xlookup-vs-vlookup.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-xlookup-vs-vlookup.html</guid>
       <pubDate>Fri, 18 Dec 2026 09:35:00 +0900</pubDate>
       <category>엑셀·시트·노션</category>
       <description>VLOOKUP의 열 번호 문제와 #N/A 처리, 왼쪽 방향 조회. 구버전 엑셀·구글시트 호환과 갈아타는 순서.</description>
     </item>
     <item>
       <title>엑셀 파일이 갑자기 느려졌을 때, 순서대로 확인하는 것들</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/spreadsheet-slow-checklist.html</guid>
+      <link>https://technotehq.com/posts/spreadsheet-slow-checklist.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/spreadsheet-slow-checklist.html</guid>
       <pubDate>Fri, 18 Dec 2026 09:35:00 +0900</pubDate>
       <category>엑셀·시트·노션</category>
       <description>사용 범위, 휘발성 함수, 외부 통합 문서 링크, 조건부 서식, 피벗 캐시. 증상별 확인 순서와 단축키.</description>
     </item>
     <item>
       <title>구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/google-sheets-query-arrayformula.html</guid>
+      <link>https://technotehq.com/posts/google-sheets-query-arrayformula.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/google-sheets-query-arrayformula.html</guid>
       <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
       <category>엑셀·시트·노션</category>
       <description>열 전체 계산을 한 수식으로 묶는 ARRAYFORMULA, 조건에 맞는 행만 뽑는 QUERY. 둘 다 #REF!로 막히는 자리와 엑셀 이관 시 주의점.</description>
     </item>
     <item>
       <title>ChatGPT로 회의록·견적 정리할 때, 숫자가 틀어지는 지점</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/chatgpt-meeting-notes-quotes.html</guid>
+      <link>https://technotehq.com/posts/chatgpt-meeting-notes-quotes.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/chatgpt-meeting-notes-quotes.html</guid>
       <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
       <category>AI·업무 자동화</category>
       <description>금액·날짜·담당자를 원문과 대조하는 세 줄 검산, 프롬프트에 고정할 문장, 견적 표에서 계산을 분리하는 순서.</description>
     </item>
     <item>
       <title>업무 파일 클라우드 백업, 요금보다 복원과 공유 권한부터 보세요</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/cloud-backup-comparison-office.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/cloud-backup-comparison-office.html</guid>
+      <link>https://technotehq.com/posts/cloud-backup-comparison-office.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/cloud-backup-comparison-office.html</guid>
       <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
       <category>IT 보안</category>
       <description>동기화는 백업이 아닙니다. 드라이브·OneDrive·Dropbox의 버전 보관과 삭제 복원 기본값, 공유 권한 기준과 복원 테스트 순서.</description>
     </item>
     <item>
       <title>사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/office-network-printer-troubleshooting.html</guid>
+      <link>https://technotehq.com/posts/office-network-printer-troubleshooting.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/office-network-printer-troubleshooting.html</guid>
       <pubDate>Thu, 17 Dec 2026 21:30:00 +0900</pubDate>
       <category>IT·업무환경</category>
       <description>범위 나누기부터 케이블·ipconfig·DNS 확인, 공유기 재부팅 순서, 인쇄 대기열과 프린터 IP, 통신사에 알려 줄 정보까지.</description>
     </item>
     <item>
       <title>ChatGPT·Claude 업무용 프롬프트 6가지 패턴 — 반복 문서 작업을 줄이는 실무 가이드</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/ai-work-prompt-patterns.html</guid>
+      <link>https://technotehq.com/posts/ai-work-prompt-patterns.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/ai-work-prompt-patterns.html</guid>
       <pubDate>Thu, 17 Dec 2026 20:40:00 +0900</pubDate>
       <category>AI·업무 자동화</category>
       <description>역할·독자·목표·제약 4줄 골격부터 예시 주기, 비평 요청, 표로 받기, 말투 고정, 변수 템플릿까지. 메일·회의록·견적 요약에 바로 쓰는 프롬프트 패턴.</description>
     </item>
     <item>
       <title>엑셀 vs 구글시트 vs 노션 — 1인사업자·소상공인 정산·재고 관리 선택 기준</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/excel-sheets-notion.html</guid>
+      <link>https://technotehq.com/posts/excel-sheets-notion.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-sheets-notion.html</guid>
       <pubDate>Thu, 17 Dec 2026 20:40:00 +0900</pubDate>
       <category>엑셀·시트·노션</category>
       <description>정산은 스프레드시트, 거래처는 노션. 옮길 때 날짜·품목코드·병합 셀에서 깨지는 것들까지.</description>
     </item>
     <item>
       <title>노코드 자동화 입문 — n8n·Make로 반복 업무 줄이기, 첫 3개 워크플로</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/nocode-automation-n8n-make.html</guid>
+      <link>https://technotehq.com/posts/nocode-automation-n8n-make.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/nocode-automation-n8n-make.html</guid>
       <pubDate>Thu, 17 Dec 2026 20:40:00 +0900</pubDate>
       <category>AI·업무 자동화</category>
       <description>자동화해도 되는 일의 판단 기준, n8n과 Make의 실제 차이, 첫 워크플로 세 개와 오류 처리.</description>
     </item>
     <item>
       <title>PDF·스펙 문서에서 데이터 뽑을 때 실수를 줄이는 7가지 방법</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/pdf-data-extraction.html</guid>
+      <link>https://technotehq.com/posts/pdf-data-extraction.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/pdf-data-extraction.html</guid>
       <pubDate>Thu, 17 Dec 2026 20:40:00 +0900</pubDate>
       <category>데이터·문서 정리</category>
       <description>스캔 PDF와 텍스트 PDF의 차이, 병합 셀·줄바꿈 오류, 합계 검산과 10% 표본 검수.</description>
     </item>
     <item>
       <title>중소기업·개인사업자 IT 보안 기본 체크리스트 — 비밀번호·2단계 인증·클라우드 백업</title>
-      <link>https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html</link>
-      <guid isPermaLink="true">https://haha4749-pixel.github.io/tech-note/posts/it-security-checklist.html</guid>
+      <link>https://technotehq.com/posts/it-security-checklist.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/it-security-checklist.html</guid>
       <pubDate>Thu, 17 Dec 2026 20:40:00 +0900</pubDate>
       <category>IT 보안</category>
       <description>일주일 안에 끝낼 다섯 가지와 계정이 뚫렸을 때 첫 30분에 할 일.</description>
