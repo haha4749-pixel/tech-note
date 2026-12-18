@@ -32,6 +32,19 @@ WORK = ROOT.parent                                     # work
 BASE = "/"
 QA = ROOT / "qa"
 
+# AdSense 스니펫이 스스로 불러오는 보조 스크립트(광고 트래픽 품질 측정) 호스트.
+# 페이지를 빠르게 넘길 때 생기는 ERR_ABORTED는 실패가 아니므로 실패 요청에서 제외한다.
+ADSENSE_AUX_PREFIXES = (
+    "https://pagead2.googlesyndication.com/",
+    "https://ep1.adtrafficquality.google/",
+    "https://ep2.adtrafficquality.google/",
+    "https://www.google.com/recaptcha/",
+)
+
+
+def is_adsense_aux(url: str) -> bool:
+    return any(url.startswith(p) for p in ADSENSE_AUX_PREFIXES)
+
 PAGES = [
     "index.html",
     "posts/ai-work-prompt-patterns.html",
@@ -111,7 +124,13 @@ def main() -> int:
             page = ctx.new_page()
             page.on("console", lambda m: console_errors.append(f"{m.type}: {m.text}") if m.type == "error" else None)
             page.on("pageerror", lambda e: console_errors.append(f"pageerror: {e}"))
-            page.on("requestfailed", lambda r: failed_requests.append(f"{r.url} ({r.failure})"))
+
+            def on_request_failed(r):
+                if is_adsense_aux(r.url) and "ERR_ABORTED" in str(r.failure):
+                    return
+                failed_requests.append(f"{r.url} ({r.failure})")
+
+            page.on("requestfailed", on_request_failed)
 
             # ---------- 페이지별 기본 검사 ----------
             for rel in PAGES:
@@ -147,10 +166,15 @@ def main() -> int:
                 # 콘솔
                 check(f"{rel} 콘솔 오류 0", not console_errors, "; ".join(console_errors[:3]))
                 check(f"{rel} 실패 요청 0", not failed_requests, "; ".join(failed_requests[:3]))
-                # 외부 스크립트/폰트 요청이 없는지(자체 호스트만)
+                # 외부 스크립트/폰트 요청이 없는지(자체 호스트 + 승인된 AdSense 스니펫만)
                 ext = page.eval_on_selector_all(
-                    "script[src], link[rel=\"stylesheet\"], link[rel=\"icon\"], link[rel=\"preload\"], img[src]", "els => els.map(e => e.src || e.href).filter(u => u && !u.startsWith(location.origin))")
+                    "script[src], link[rel=\"stylesheet\"], link[rel=\"icon\"], link[rel=\"preload\"], img[src]", "els => els.map(e => e.src || e.href).filter(u => u && !u.startsWith(location.origin) && !u.startsWith('https://pagead2.googlesyndication.com/') && !u.includes('adtrafficquality.google/'))")
                 check(f"{rel} 외부 리소스 없음", not ext, str(ext))
+                # AdSense 사이트 소유권 확인용 메타 태그·코드 스니펫
+                ads_meta = page.get_attribute('meta[name="google-adsense-account"]', "content")
+                check(f"{rel} AdSense 메타 태그", ads_meta == "ca-pub-3835490034758177", str(ads_meta))
+                ads_src = page.get_attribute('script[src*="adsbygoogle.js"]', "src")
+                check(f"{rel} AdSense 코드 스니펫", bool(ads_src) and "client=ca-pub-3835490034758177" in str(ads_src), str(ads_src))
 
             # ---------- 내부 링크 전부 확인 ----------
             links: set[str] = set()
@@ -175,6 +199,8 @@ def main() -> int:
                 except Exception as e:  # noqa: BLE001
                     bad.append(f"{u} → {e}")
             check(f"내부 링크 {len(links)}개 200", not bad, "; ".join(bad[:5]))
+            ads_txt = (ROOT / "ads.txt").read_text(encoding="utf-8")
+            check("ads.txt AdSense 레코드", "google.com, pub-3835490034758177, DIRECT, f08c47fec0942fa0" in ads_txt)
 
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
