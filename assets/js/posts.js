@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-pivot-table-practical-guide",
+    title: "엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기",
+    cat: "office",
+    date: "2026-12-19",
+    read: "9분",
+    tags: ["엑셀", "피벗테이블", "집계"]
+  },
+  {
+    slug: "pdf-edit-ocr-practical-guide",
+    title: "PDF 병합·분할·텍스트 추출, OCR까지 실무에서 막히는 지점",
+    cat: "data",
+    date: "2026-12-19",
+    read: "10분",
+    tags: ["PDF", "OCR", "문서 정리"]
+  },
+  {
     slug: "excel-xlookup-vs-vlookup",
     title: "엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것",
     cat: "office",

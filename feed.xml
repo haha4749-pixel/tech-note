@@ -5,8 +5,24 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기</title>
+      <link>https://technotehq.com/posts/excel-pivot-table-practical-guide.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-pivot-table-practical-guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>원본은 한 행에 한 건. 새로고침과 범위, 합계 대조까지 순서대로.</description>
+    </item>
+    <item>
+      <title>PDF 병합·분할·텍스트 추출, OCR까지 실무에서 막히는 지점</title>
+      <link>https://technotehq.com/posts/pdf-edit-ocr-practical-guide.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/pdf-edit-ocr-practical-guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:35:00 +0900</pubDate>
+      <category>데이터·문서 정리</category>
+      <description>텍스트 PDF와 스캔 PDF는 방법부터 다릅니다. OCR 검증과 원본 보존까지.</description>
+    </item>
     <item>
       <title>엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것</title>
       <link>https://technotehq.com/posts/excel-xlookup-vs-vlookup.html</link>
