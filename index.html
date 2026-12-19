@@ -47,17 +47,19 @@
   "@type": "ItemList",
   "name": "테크노트 최신 글",
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "url": "https://technotehq.com/posts/excel-xlookup-vs-vlookup.html"},
-    {"@type": "ListItem", "position": 2, "url": "https://technotehq.com/posts/spreadsheet-slow-checklist.html"},
-    {"@type": "ListItem", "position": 3, "url": "https://technotehq.com/posts/google-sheets-query-arrayformula.html"},
-    {"@type": "ListItem", "position": 4, "url": "https://technotehq.com/posts/chatgpt-meeting-notes-quotes.html"},
-    {"@type": "ListItem", "position": 5, "url": "https://technotehq.com/posts/cloud-backup-comparison-office.html"},
-    {"@type": "ListItem", "position": 6, "url": "https://technotehq.com/posts/office-network-printer-troubleshooting.html"},
-    {"@type": "ListItem", "position": 7, "url": "https://technotehq.com/posts/ai-work-prompt-patterns.html"},
-    {"@type": "ListItem", "position": 8, "url": "https://technotehq.com/posts/excel-sheets-notion.html"},
-    {"@type": "ListItem", "position": 9, "url": "https://technotehq.com/posts/nocode-automation-n8n-make.html"},
-    {"@type": "ListItem", "position": 10, "url": "https://technotehq.com/posts/pdf-data-extraction.html"},
-    {"@type": "ListItem", "position": 11, "url": "https://technotehq.com/posts/it-security-checklist.html"}
+    {"@type": "ListItem", "position": 1, "url": "https://technotehq.com/posts/excel-pivot-table-practical-guide.html"},
+    {"@type": "ListItem", "position": 2, "url": "https://technotehq.com/posts/pdf-edit-ocr-practical-guide.html"},
+    {"@type": "ListItem", "position": 3, "url": "https://technotehq.com/posts/excel-xlookup-vs-vlookup.html"},
+    {"@type": "ListItem", "position": 4, "url": "https://technotehq.com/posts/spreadsheet-slow-checklist.html"},
+    {"@type": "ListItem", "position": 5, "url": "https://technotehq.com/posts/google-sheets-query-arrayformula.html"},
+    {"@type": "ListItem", "position": 6, "url": "https://technotehq.com/posts/chatgpt-meeting-notes-quotes.html"},
+    {"@type": "ListItem", "position": 7, "url": "https://technotehq.com/posts/cloud-backup-comparison-office.html"},
+    {"@type": "ListItem", "position": 8, "url": "https://technotehq.com/posts/office-network-printer-troubleshooting.html"},
+    {"@type": "ListItem", "position": 9, "url": "https://technotehq.com/posts/ai-work-prompt-patterns.html"},
+    {"@type": "ListItem", "position": 10, "url": "https://technotehq.com/posts/excel-sheets-notion.html"},
+    {"@type": "ListItem", "position": 11, "url": "https://technotehq.com/posts/nocode-automation-n8n-make.html"},
+    {"@type": "ListItem", "position": 12, "url": "https://technotehq.com/posts/pdf-data-extraction.html"},
+    {"@type": "ListItem", "position": 13, "url": "https://technotehq.com/posts/it-security-checklist.html"}
   ]
 }
 </script>
@@ -119,19 +121,41 @@
       <div>
         <div class="section-head" id="post-list-top">
           <h2>최근 글</h2>
-          <span class="count" id="result-count">11편</span>
+          <span class="count" id="result-count">13편</span>
         </div>
         <div class="filters" role="group" aria-label="카테고리 필터">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">11</span></button>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">13</span></button>
           <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI·업무 자동화 <span class="n">3</span></button>
-          <button class="chip" type="button" data-filter="office" aria-pressed="false">엑셀·시트·노션 <span class="n">4</span></button>
-          <button class="chip" type="button" data-filter="data" aria-pressed="false">데이터·문서 정리 <span class="n">1</span></button>
+          <button class="chip" type="button" data-filter="office" aria-pressed="false">엑셀·시트·노션 <span class="n">5</span></button>
+          <button class="chip" type="button" data-filter="data" aria-pressed="false">데이터·문서 정리 <span class="n">2</span></button>
           <button class="chip" type="button" data-filter="security" aria-pressed="false">IT 보안 <span class="n">2</span></button>
           <button class="chip" type="button" data-filter="it" aria-pressed="false">IT·업무환경 <span class="n">1</span></button>
         </div>
 
         <div class="posts" id="post-list" aria-live="polite">
           <article class="post-card featured" data-post data-cat="office"
+                   data-search="엑셀 피벗테이블 집계 오류 새로고침 원본 범위 합계 대조 표 Table office 엑셀 피벗 집계">
+            <span class="cat">엑셀·시트·노션</span>
+            <h3><a href="posts/excel-pivot-table-practical-guide.html">엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기</a></h3>
+            <p class="excerpt">피벗 합계가 안 맞을 때는 설정보다 원본 데이터 형태가 먼저입니다. 병합된 제목, 문자로 저장된 금액, 중간 소계를 걷어내고 새로고침·범위·합계 대조까지 순서대로.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-19">2026. 12. 19</time><span>약 9분</span>
+              <span class="tags"><span>엑셀</span><span>피벗테이블</span><span>집계</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="data"
+                   data-search="PDF 병합 분할 텍스트 추출 OCR 스캔 이미지 개인정보 문서 data PDF OCR 문서 정리">
+            <span class="cat">데이터·문서 정리</span>
+            <h3><a href="posts/pdf-edit-ocr-practical-guide.html">PDF 병합·분할·텍스트 추출, OCR까지 실무에서 막히는 지점</a></h3>
+            <p class="excerpt">글자가 선택되는 PDF와 스캔 이미지 PDF는 방법부터 다릅니다. 병합·분할·텍스트 추출·OCR 작업별로 막히는 지점과 OCR 결과에서 금액·날짜·사업자번호를 대조하는 순서.</p>
+            <div class="meta-row">
+              <time datetime="2026-12-19">2026. 12. 19</time><span>약 10분</span>
+              <span class="tags"><span>PDF</span><span>OCR</span><span>문서 정리</span></span>
+            </div>
+          </article>
+
+          <article class="post-card" data-post data-cat="office"
                    data-search="엑셀 XLOOKUP VLOOKUP 열 번호 #N/A 조회 수식 단가표 구글시트 호환 office 엑셀 조회 자동화">
             <span class="cat">엑셀·시트·노션</span>
             <h3><a href="posts/excel-xlookup-vs-vlookup.html">엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것</a></h3>
@@ -270,8 +294,8 @@
           <h3>카테고리</h3>
           <ul>
             <li><a href="index.html?cat=ai">AI·업무 자동화 <span class="n">3</span></a></li>
-            <li><a href="index.html?cat=office">엑셀·시트·노션 <span class="n">4</span></a></li>
-            <li><a href="index.html?cat=data">데이터·문서 정리 <span class="n">1</span></a></li>
+            <li><a href="index.html?cat=office">엑셀·시트·노션 <span class="n">5</span></a></li>
+            <li><a href="index.html?cat=data">데이터·문서 정리 <span class="n">2</span></a></li>
             <li><a href="index.html?cat=security">IT 보안 <span class="n">2</span></a></li>
             <li><a href="index.html?cat=it">IT·업무환경 <span class="n">1</span></a></li>
           </ul>
@@ -279,11 +303,11 @@
         <div class="aside-card">
           <h3>최근 글</h3>
           <ul>
+            <li><a href="posts/excel-pivot-table-practical-guide.html">엑셀 피벗테이블 집계가 틀어지는 이유</a></li>
+            <li><a href="posts/pdf-edit-ocr-practical-guide.html">PDF 병합·분할·OCR, 막히는 지점</a></li>
             <li><a href="posts/excel-xlookup-vs-vlookup.html">엑셀 XLOOKUP, VLOOKUP에서 갈아타기</a></li>
             <li><a href="posts/spreadsheet-slow-checklist.html">엑셀이 느려졌을 때 점검 순서</a></li>
             <li><a href="posts/google-sheets-query-arrayformula.html">구글시트 QUERY·ARRAYFORMULA</a></li>
-            <li><a href="posts/chatgpt-meeting-notes-quotes.html">ChatGPT 회의록·견적, 숫자 검산</a></li>
-            <li><a href="posts/cloud-backup-comparison-office.html">업무 파일 클라우드 백업 기준</a></li>
           </ul>
         </div>
         <div class="aside-card tools">
