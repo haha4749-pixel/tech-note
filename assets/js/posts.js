@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "work-account-password-2fa-guide",
+    title: "업무 계정 비밀번호 관리와 2단계 인증, 공유 계정부터 정리하기",
+    cat: "security",
+    date: "2026-12-20",
+    read: "10분",
+    tags: ["업무 계정", "2단계 인증", "비밀번호"]
+  },
+  {
+    slug: "hometax-e-tax-invoice-automation",
+    title: "전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나",
+    cat: "ai",
+    date: "2026-12-20",
+    read: "11분",
+    tags: ["전자세금계산서", "홈택스", "업무 자동화"]
+  },
+  {
     slug: "excel-pivot-table-practical-guide",
     title: "엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기",
     cat: "office",

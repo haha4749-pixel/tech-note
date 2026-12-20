@@ -5,8 +5,24 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>업무 계정 비밀번호 관리와 2단계 인증, 공유 계정부터 정리하기</title>
+      <link>https://technotehq.com/posts/work-account-password-2fa-guide.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/work-account-password-2fa-guide.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:35:00 +0900</pubDate>
+      <category>IT 보안</category>
+      <description>계정 목록, 공유 계정 정리, 비밀번호 관리자, 2단계 인증 우선순위와 담당 변경 절차.</description>
+    </item>
+    <item>
+      <title>전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나</title>
+      <link>https://technotehq.com/posts/hometax-e-tax-invoice-automation.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/hometax-e-tax-invoice-automation.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:35:00 +0900</pubDate>
+      <category>AI·업무 자동화</category>
+      <description>홈택스 조회 경로, 승인번호 24자리 구성, 대조 기준과 사람이 확인할 건.</description>
+    </item>
     <item>
       <title>엑셀 피벗테이블 집계가 틀어지는 이유, 원본 데이터부터 점검하기</title>
       <link>https://technotehq.com/posts/excel-pivot-table-practical-guide.html</link>
