@@ -62,6 +62,8 @@ PAGES = [
     "posts/pdf-edit-ocr-practical-guide.html",
     "posts/work-account-password-2fa-guide.html",
     "posts/hometax-e-tax-invoice-automation.html",
+    "posts/notion-database-task-management.html",
+    "posts/saas-pricing-comparison-checklist.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -209,11 +211,11 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 15개 표시", total == 15, f"{total}")
+            check("홈 카드 17개 표시", total == 17, f"{total}")
             page.click('[data-filter="office"]')
             page.wait_for_timeout(120)
             office_cat = page.locator("[data-post]:visible").count()
-            check("엑셀·시트·노션 필터 5개", office_cat == 5, f"{office_cat}")
+            check("엑셀·시트·노션 필터 6개", office_cat == 6, f"{office_cat}")
             page.click('[data-filter="data"]')
             page.wait_for_timeout(120)
             data_cat = page.locator("[data-post]:visible").count()
@@ -225,7 +227,7 @@ def main() -> int:
             page.click('[data-filter="it"]')
             page.wait_for_timeout(120)
             itcat = page.locator("[data-post]:visible").count()
-            check("IT·업무환경 필터 1개", itcat == 1, f"{itcat}")
+            check("IT·업무환경 필터 2개", itcat == 2, f"{itcat}")
             page.click('[data-filter="all"]')
             page.fill("#q", "n8n")
             page.wait_for_timeout(150)
@@ -243,7 +245,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=office", wait_until="load")
             page.wait_for_timeout(150)
             office_url = page.locator("[data-post]:visible").count()
-            check("?cat=office 링크 5개", office_url == 5, f"{office_url}")
+            check("?cat=office 링크 6개", office_url == 6, f"{office_url}")
             page.goto(base_url + "index.html?cat=data", wait_until="load")
             page.wait_for_timeout(150)
             data_url = page.locator("[data-post]:visible").count()
@@ -252,6 +254,10 @@ def main() -> int:
             page.wait_for_timeout(150)
             sec_url = page.locator("[data-post]:visible").count()
             check("?cat=security 링크 3개", sec_url == 3, f"{sec_url}")
+            page.goto(base_url + "index.html?cat=it", wait_until="load")
+            page.wait_for_timeout(150)
+            it_url = page.locator("[data-post]:visible").count()
+            check("?cat=it 링크 2개", it_url == 2, f"{it_url}")
 
             # ---------- 글 페이지 기능 ----------
             post = base_url + "posts/pdf-data-extraction.html"

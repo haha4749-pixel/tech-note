@@ -5,8 +5,24 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법</title>
+      <link>https://technotehq.com/posts/notion-database-task-management.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/notion-database-task-management.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>속성 네 가지와 용도별 뷰, 삭제 사고를 막는 운영 규칙과 무료 플랜 제한.</description>
+    </item>
+    <item>
+      <title>SaaS 요금 비교, 월 요금표만 보면 비싸게 계약합니다</title>
+      <link>https://technotehq.com/posts/saas-pricing-comparison-checklist.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/saas-pricing-comparison-checklist.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:35:00 +0900</pubDate>
+      <category>IT·업무환경</category>
+      <description>과금 단위·연간 결제·기능 티어·요금표 밖 추가 비용과 계약 전 확인 순서.</description>
+    </item>
     <item>
       <title>업무 계정 비밀번호 관리와 2단계 인증, 공유 계정부터 정리하기</title>
       <link>https://technotehq.com/posts/work-account-password-2fa-guide.html</link>

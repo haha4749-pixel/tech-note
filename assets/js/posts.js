@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "notion-database-task-management",
+    title: "노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법",
+    cat: "office",
+    date: "2026-12-21",
+    read: "9분",
+    tags: ["노션", "데이터베이스", "업무 관리"]
+  },
+  {
+    slug: "saas-pricing-comparison-checklist",
+    title: "SaaS 요금 비교, 월 요금표만 보면 비싸게 계약합니다",
+    cat: "it",
+    date: "2026-12-21",
+    read: "9분",
+    tags: ["SaaS", "요금 비교", "구독"]
+  },
+  {
     slug: "work-account-password-2fa-guide",
     title: "업무 계정 비밀번호 관리와 2단계 인증, 공유 계정부터 정리하기",
     cat: "security",
