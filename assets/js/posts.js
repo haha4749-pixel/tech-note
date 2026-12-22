@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "meeting-recording-transcription-guide",
+    title: "회의 녹음·전사 실무, 녹음 전에 정할 것과 전사본에서 걸러야 할 것",
+    cat: "ai",
+    date: "2026-12-22",
+    read: "9분",
+    tags: ["회의 녹음", "전사", "회의록"]
+  },
+  {
+    slug: "excel-conditional-formatting-data-validation",
+    title: "엑셀 조건부 서식과 데이터 유효성 검사, 막는 쪽과 보여 주는 쪽",
+    cat: "office",
+    date: "2026-12-22",
+    read: "9분",
+    tags: ["엑셀", "조건부 서식", "데이터 유효성 검사"]
+  },
+  {
     slug: "notion-database-task-management",
     title: "노션 데이터베이스로 업무 목록 관리하기, 속성부터 제대로 잡는 법",
     cat: "office",

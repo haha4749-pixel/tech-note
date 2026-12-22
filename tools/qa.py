@@ -64,6 +64,8 @@ PAGES = [
     "posts/hometax-e-tax-invoice-automation.html",
     "posts/notion-database-task-management.html",
     "posts/saas-pricing-comparison-checklist.html",
+    "posts/meeting-recording-transcription-guide.html",
+    "posts/excel-conditional-formatting-data-validation.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -211,11 +213,11 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 17개 표시", total == 17, f"{total}")
+            check("홈 카드 19개 표시", total == 19, f"{total}")
             page.click('[data-filter="office"]')
             page.wait_for_timeout(120)
             office_cat = page.locator("[data-post]:visible").count()
-            check("엑셀·시트·노션 필터 6개", office_cat == 6, f"{office_cat}")
+            check("엑셀·시트·노션 필터 7개", office_cat == 7, f"{office_cat}")
             page.click('[data-filter="data"]')
             page.wait_for_timeout(120)
             data_cat = page.locator("[data-post]:visible").count()
@@ -240,12 +242,12 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=ai", wait_until="load")
             page.wait_for_timeout(150)
             ai = page.locator("[data-post]:visible").count()
-            check("?cat=ai 링크 4개", ai == 4, f"{ai}")
+            check("?cat=ai 링크 5개", ai == 5, f"{ai}")
             check("?cat=ai 칩 활성", page.get_attribute('[data-filter="ai"]', "aria-pressed") == "true")
             page.goto(base_url + "index.html?cat=office", wait_until="load")
             page.wait_for_timeout(150)
             office_url = page.locator("[data-post]:visible").count()
-            check("?cat=office 링크 6개", office_url == 6, f"{office_url}")
+            check("?cat=office 링크 7개", office_url == 7, f"{office_url}")
             page.goto(base_url + "index.html?cat=data", wait_until="load")
             page.wait_for_timeout(150)
             data_url = page.locator("[data-post]:visible").count()
