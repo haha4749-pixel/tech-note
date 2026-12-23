@@ -535,3 +535,8 @@ html[data-theme="light"] .icon-btn .moon { display: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* 본문 그림 */
+.shot { margin: 26px 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }

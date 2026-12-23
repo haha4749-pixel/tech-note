@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터 | 테크노트</title>
-<meta name="description" content="중복된 항목 제거를 실행하기 전에 정할 기준 열, 남는 행, 빈칸과 표기 차이 처리, 삭제 후 합계로 검증하는 순서를 정리했습니다. 대소문자는 중복으로 잡히고 앞뒤 공백은 다른 값으로 잡힙니다.">
+<title>엑셀 중복 제거, 같은 12행이 5행도 10행도 되는 이유 (실습 파일) | 테크노트</title>
+<meta name="description" content="엑셀 중복된 항목 제거를 기준 열만 바꿔 실행하면 같은 12행이 5행, 8행, 10행으로 갈립니다. 실제 실행 결과와 중복을 지우지 않고 먼저 표시하는 수식, 실습 파일을 함께 올렸습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://technotehq.com/posts/excel-remove-duplicates-practical-guide.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="테크노트">
-<meta property="og:title" content="엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터">
+<meta property="og:title" content="엑셀 중복 제거, 같은 12행이 5행도 10행도 되는 이유">
 <meta property="og:description" content="고른 열이 같으면 행 전체가 지워집니다. 남는 행과 잡히지 않는 중복을 먼저 확인합니다.">
 <meta property="og:url" content="https://technotehq.com/posts/excel-remove-duplicates-practical-guide.html">
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
@@ -33,7 +33,7 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터",
+  "headline": "엑셀 중복 제거, 같은 12행이 5행도 10행도 되는 이유",
   "description": "엑셀 중복된 항목 제거에서 기준 열 선택, 남는 행, 빈칸과 표기 차이, 삭제 후 검증 순서.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-23",
@@ -102,8 +102,8 @@
 
       <header class="post-head">
         <a class="cat" href="../index.html?cat=office">엑셀·시트·노션</a>
-        <h1>엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터</h1>
-        <p class="dek">두 사람이 관리하던 거래처 명단을 합치면 같은 이름이 두 줄, 세 줄씩 생깁니다. 중복된 항목 제거를 누르면 깔끔해 보이지만, 기준 열을 잘못 고르면 정상 거래까지 함께 사라집니다. 지우기 전에 정할 것과 지운 뒤에 확인할 것을 순서대로 적었습니다.</p>
+        <h1>엑셀 중복 제거, 같은 12행이 5행도 10행도 되는 이유</h1>
+        <p class="dek">주문 12건이 적힌 표로 중복된 항목 제거를 세 번 실행했습니다. 바꾼 것은 기준 열 하나인데 남은 행은 5행, 8행, 10행이었고, 셋 다 틀린 결과였습니다. 왜 갈리는지, 어떻게 하면 맞는 9행이 나오는지 실습 파일로 따라 해 볼 수 있게 적었습니다.</p>
         <div class="post-meta">
           <time datetime="2026-12-23">2026년 12월 23일</time>
           <span class="sep">·</span><span>읽는 시간 약 8분</span>
@@ -116,9 +116,9 @@
         <ul>
           <li>중복 제거는 고른 열이 같으면 <b>행 전체를 지웁니다</b>. 기준 열을 잘못 고르면 정상 거래가 사라집니다.</li>
           <li>같은 값 중에서는 <b>가장 위에 있는 행</b>이 남습니다. 최신 것을 남기려면 정렬을 먼저 합니다.</li>
-          <li>대소문자는 같은 값으로 보지만, <b>앞뒤 공백과 표시 형식</b>이 다르면 다른 값으로 봅니다.</li>
+          <li>대소문자는 같은 값으로 보지만, <b>앞뒤 공백이나 표시 형식</b>이 다르면 다른 값으로 봅니다.</li>
           <li>기준 열이 빈 행이 둘 이상이면 서로 중복으로 잡혀 하나가 지워집니다.</li>
-          <li>실행 전에는 조건부 서식으로 표시하고, 실행 뒤에는 <b>행 수와 합계</b>로 검증합니다.</li>
+          <li>바로 지우지 말고 <b>판정 열</b>을 만들어 표시한 뒤, 행 수와 합계가 맞을 때만 지웁니다.</li>
         </ul>
       </div>
 
@@ -130,13 +130,31 @@
       <div class="prose">
         <p>엑셀의 <b>데이터 &gt; 중복된 항목 제거</b>는 편한 만큼 되돌리기 어렵습니다. 삭제한 직후에는 <b>Ctrl+Z</b>로 돌아오지만, 파일을 저장하고 닫은 뒤에는 남은 사본이 없으면 복구할 방법이 없습니다. 그래서 순서가 늘 같습니다. 사본을 만들고, 기준을 정하고, 지우고, 검증합니다.</p>
 
-        <h2 id="copy"><span class="h2n">1</span>지우기 전에 사본부터</h2>
+        <h2 id="test"><span class="h2n">1</span>같은 표, 기준만 바꿔 세 번 실행한 결과</h2>
+
+        <p>아래 표에는 일부러 함정을 넣었습니다. 4번은 1번과 완전히 같은 주문입니다. 9번은 주문번호가 소문자이고, 10번은 주문번호 뒤에 공백이 하나 있습니다. 7번과 8번은 주문번호가 비어 있지만 서로 다른 거래이고, 12번은 2번과 주문번호가 같은데 수량과 금액이 다릅니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/excel-duplicates-before.webp" width="924" height="429" loading="lazy" decoding="async" alt="주문번호, 주문일, 거래처, 품목, 수량, 금액이 적힌 12행짜리 엑셀 표"><figcaption>실습용으로 지어낸 주문 12건. 합계 1,554,000원입니다.</figcaption></figure>
+
+        <figure class="shot"><svg viewBox="0 0 640 286" role="img" aria-label="기준 열에 따라 남는 행 수. 거래처만 5행, 주문번호만 8행, 번호 뺀 모든 열 10행, 정리 후 판정 9행" style="width:100%;height:auto"><text x="0" y="16" font-size="14" fill="var(--muted)">원본 12행 · 1,554,000원에서 남는 행</text><text x="0" y="52" font-size="16" font-weight="700" fill="currentColor">거래처만</text><rect x="150" y="34" width="160" height="26" rx="5" fill="var(--accent)"/><text x="318" y="52" font-size="15" font-weight="700" fill="currentColor">5행 · 739,000원</text><text x="150" y="77" font-size="13" fill="var(--muted)">정상 거래까지 사라짐</text><text x="0" y="114" font-size="16" font-weight="700" fill="currentColor">주문번호만</text><rect x="150" y="96" width="256" height="26" rx="5" fill="var(--accent)"/><text x="414" y="114" font-size="15" font-weight="700" fill="currentColor">8행 · 1,019,000원</text><text x="150" y="139" font-size="13" fill="var(--muted)">빈칸·수정 주문이 사라짐</text><text x="0" y="176" font-size="16" font-weight="700" fill="currentColor">번호 뺀 모든 열</text><rect x="150" y="158" width="320" height="26" rx="5" fill="var(--accent)"/><text x="478" y="176" font-size="15" font-weight="700" fill="currentColor">10행 · 1,184,000원</text><text x="150" y="201" font-size="13" fill="var(--muted)">공백 붙은 중복 1건 남음</text><text x="0" y="238" font-size="16" font-weight="700" fill="currentColor">정리 후 판정</text><rect x="150" y="220" width="288" height="26" rx="5" fill="var(--ok)"/><text x="446" y="238" font-size="15" font-weight="700" fill="currentColor">9행 · 1,169,000원</text><text x="150" y="263" font-size="13" fill="var(--muted)">진짜 중복 3건만 빠짐</text></svg><figcaption>같은 12행인데 기준에 따라 5행도 되고 10행도 됩니다. 위 세 줄은 엑셀의 중복된 항목 제거를 실제로 실행한 결과입니다.</figcaption></figure>
+
+        <ul>
+          <li><b>거래처만</b> 고르면 거래처별로 한 줄씩만 남습니다. 한빛상사의 서로 다른 주문이 1번 하나로 줄었습니다. '푸른유통'은 뒤에 공백이 붙은 6번이 다른 거래처로 남았습니다.</li>
+          <li><b>주문번호만</b> 고르면 빈칸이던 7번과 8번이 서로 중복으로 잡혀 8번이 사라집니다. 금액이 다른 12번도 확인 없이 사라지고, 공백이 붙은 10번은 중복인데 남습니다.</li>
+          <li><b>번호를 뺀 모든 열</b>을 고르면 정상 거래는 지켜지지만, 공백이 붙은 10번이 그대로 남습니다.</li>
+        </ul>
+
+        <p>진짜 중복은 4번, 9번, 10번 세 건입니다. 이 세 건만 빠지면 9행, 1,169,000원이 됩니다. 기준 열을 아무리 바꿔도 한 번에 이 숫자가 나오지 않는 이유는 표기가 정리되지 않았기 때문입니다.</p>
+
+        <p><a href="../assets/files/excel-duplicates-practice.xlsx" download>실습 파일 내려받기 (xlsx, 13KB)</a>. 매크로는 없습니다. 원본, 판정, 검산 시트 세 장이 들어 있습니다.</p>
+
+        <h2 id="copy"><span class="h2n">2</span>지우기 전에 사본부터</h2>
 
         <p>원본 시트를 그대로 복사해 두고 작업은 사본에서 합니다. 시트 탭을 우클릭해 '이동/복사 &gt; 복사본 만들기'로 하나 더 만들어 두면, 결과가 이상할 때 원본으로 돌아가 다시 시작할 수 있습니다.</p>
 
         <p>거래 내역이나 주문 목록처럼 원본이 근거 자료인 표는 원본 시트를 보존하고, 중복을 제거한 결과 시트를 따로 두는 구조가 안전합니다. 나중에 "왜 이 행이 빠졌나"라는 질문이 나오면 원본과 비교해 설명할 수 있어야 합니다. 결과 시트에는 처리 날짜와 기준 열을 머리글 위나 시트 이름에 남겨 두세요. 두 달 뒤에는 왜 그 열을 기준으로 삼았는지 기억나지 않습니다.</p>
 
-        <h2 id="key"><span class="h2n">2</span>기준 열 정하기</h2>
+        <h2 id="key"><span class="h2n">3</span>기준 열 정하기</h2>
 
         <p>중복 제거에서 가장 중요한 설정은 열 선택입니다. 같은 데이터라도 무엇을 '같다'고 볼지에 따라 결과가 완전히 달라집니다. 대화상자에서 <b>모든 열 선택 취소</b>를 누르고 필요한 열만 체크하면, 열이 많은 표에서도 빠르게 고를 수 있습니다.</p>
 
@@ -157,26 +175,28 @@
 
         <p>예를 들어 거래 내역에서 거래처명만 기준으로 잡으면, 같은 거래처의 정상 거래가 여러 건 있어도 한 건만 남습니다. 거래처별 집계를 정리하려는 목적이라면 중복 제거가 아니라 피벗테이블로 묶어야 합니다. 집계와 정리는 다른 작업입니다.</p>
 
-        <h2 id="which"><span class="h2n">3</span>남는 행은 첫 번째입니다</h2>
+        <h2 id="which"><span class="h2n">4</span>남는 행은 첫 번째입니다</h2>
 
         <p>같은 값이 여러 행에 있으면 가장 위에 있는 행이 남고 아래 행이 지워집니다. 가장 최근에 입력한 행을 남기고 싶다면 중복 제거 전에 날짜 열을 기준으로 최신순 정렬을 해 두세요. 순서를 바꾸지 않고 실행하면 오래된 행이 살아남습니다.</p>
 
         <p>어느 행이 남았는지 확인하려면 원본에 행 번호 열을 하나 만들어 두는 편이 빠릅니다. 1, 2, 3을 채워 넣고 비교하면, 결과 시트에 1, 3, 7처럼 듬성듬성한 번호가 남아 어떤 행이 지워졌는지 바로 보입니다. 이 열은 확인이 끝나면 지웁니다.</p>
 
-        <h2 id="match"><span class="h2n">4</span>잡히는 것과 잡히지 않는 것</h2>
+        <h2 id="match"><span class="h2n">5</span>잡히는 것과 잡히지 않는 것</h2>
 
-        <p>중복 판정은 화면에 보이는 값으로 이뤄집니다. 저장된 실제 값이 아니라 표시된 내용을 비교하기 때문에, 눈으로 같아 보여도 다르게 잡히는 경우가 생깁니다.</p>
+        <p>눈으로 같아 보여도 중복으로 잡히지 않는 경우가 많습니다. 어디서 갈리는지 엑셀 2016에서 두 줄짜리 표를 만들어 하나씩 실행해 봤습니다. 버전에 따라 다를 수 있으니 중요한 표라면 사본에서 먼저 확인하세요.</p>
 
         <div class="table-wrap">
           <table>
             <caption>같아 보이는데 결과가 갈리는 경우</caption>
             <thead><tr><th>차이</th><th>중복으로 잡히나</th><th>처리</th></tr></thead>
             <tbody>
-              <tr><td>대소문자(Kim / kim)</td><td>잡힘</td><td>그대로 실행해도 됨</td></tr>
-              <tr><td>앞뒤 공백</td><td>안 잡힘</td><td>TRIM으로 정리한 뒤 다시 실행</td></tr>
-              <tr><td>비분리 공백, 줄바꿈 같은 보이지 않는 문자</td><td>안 잡힘</td><td>CLEAN과 TRIM을 함께 적용</td></tr>
-              <tr><td>숫자와 문자가 섞인 코드(010-1234 / 101234)</td><td>안 잡힘</td><td>형식을 통일한 뒤 비교</td></tr>
-              <tr><td>같은 날짜의 서로 다른 표시 형식</td><td>안 잡힘</td><td>셀 서식을 하나로 맞춤</td></tr>
+              <tr><td>대소문자(Kim / kim)</td><td>잡힘</td><td>대소문자를 구분하는 코드라면 이 기능을 쓰지 않음</td></tr>
+              <tr><td>숫자 100과 텍스트 100</td><td>잡힘</td><td>그대로 실행해도 됨</td></tr>
+              <tr><td>뒤에 붙은 공백</td><td>안 잡힘</td><td>TRIM으로 정리한 뒤 실행</td></tr>
+              <tr><td>웹에서 붙여 온 비분리 공백</td><td>안 잡힘</td><td>TRIM으로는 안 지워짐. SUBSTITUTE로 CHAR(160)을 바꾼 뒤 TRIM</td></tr>
+              <tr><td>같은 날짜, 다른 표시 형식(2025-12-09 / 2025/12/09)</td><td>안 잡힘</td><td>열 전체의 셀 서식을 하나로 맞춤</td></tr>
+              <tr><td>같은 숫자, 다른 표시 형식(1,000 / 1000.00)</td><td>안 잡힘</td><td>열 전체의 셀 서식을 하나로 맞춤</td></tr>
+              <tr><td>반올림해 같아 보이는 수(1.24와 1.21이 모두 1.2로 표시)</td><td>안 잡힘</td><td>ROUND로 값을 맞출지 먼저 판단</td></tr>
               <tr><td>기준 열이 빈 행</td><td>서로 잡힘</td><td>빈 행을 먼저 분리하거나 다른 열을 함께 기준으로</td></tr>
             </tbody>
           </table>
@@ -184,13 +204,23 @@
 
         <p>가장 위험한 줄은 마지막입니다. 기준 열이 비어 있는 행이 둘 이상이면 빈칸끼리 같은 값으로 취급되어 하나만 남습니다. 연락처 목록에서 전화번호 열을 기준으로 잡았는데 번호가 비어 있는 행이 여러 개였다면, 서로 다른 사람이 한 줄로 합쳐집니다. 실행 전에 기준 열의 빈칸을 필터로 걸러 따로 빼 두세요.</p>
 
-        <p>표기 차이는 지우기 전에 정리합니다. 공백이 붙은 값을 TRIM으로 정리하고, 결과를 값으로 붙여넣은 다음 중복 제거를 실행하는 순서입니다. 정리한 뒤 조건부 서식으로 중복을 다시 표시하면 숨어 있던 중복이 드러납니다.</p>
+        <p>표시 형식이 다르면 같은 값이어도 남고, 표시가 같아도 저장된 값이 다르면 남습니다. 숫자와 날짜 열은 서식과 값이 모두 같아야 중복으로 잡힌다고 생각하면 안전합니다.</p>
 
-        <h2 id="run"><span class="h2n">5</span>실행 전 확인과 실행</h2>
+        <h2 id="run"><span class="h2n">6</span>지우지 말고 먼저 판정 열 만들기</h2>
 
-        <p>바로 지우지 말고 <b>홈 &gt; 조건부 서식 &gt; 셀 강조 규칙 &gt; 중복 값</b>으로 어떤 행이 중복으로 잡히는지 먼저 봅니다. 색이 붙은 행을 훑어보면 지워도 되는 행인지 판단이 됩니다. 기준 열로 정렬해 두면 같은 값이 위아래로 붙어서 비교하기 쉽습니다.</p>
+        <p>권하는 방법은 바로 지우는 대신 옆에 열 두 개를 만드는 것입니다. 첫 번째 열에서 표기를 정리합니다. 주문번호가 B열이라면 H2에 이렇게 넣고 아래로 채웁니다.</p>
 
-        <p>기준 열은 같은데 금액이나 날짜가 다르게 보이는 행이 있다면, 중복이 아니라 별도 거래일 가능성이 큽니다. 그때는 기준 열을 하나 더 추가해 판단해야 합니다. 조건부 서식의 중복 값 규칙은 범위 안에서만 비교하므로, 비교 범위가 표 전체인지 확인하고 걸어야 합니다.</p>
+        <pre><code>=UPPER(TRIM(SUBSTITUTE(B2,CHAR(160)," ")))</code></pre>
+
+        <p>두 번째 열에서 판정합니다. 금액이 G열일 때 I2에 넣는 수식입니다.</p>
+
+        <pre><code>=IF(H2="","빈칸: 따로 확인",IF(COUNTIF(H$2:H2,H2)=1,"남김",IF(COUNTIFS(H$2:H2,H2,G$2:G2,G2)&gt;1,"중복","내용 다름: 확인")))</code></pre>
+
+        <figure class="shot"><img src="../assets/img/posts/excel-duplicates-judged.webp" width="1368" height="429" loading="lazy" decoding="async" alt="정리한 주문번호와 판정 열이 추가되어 중복 3행과 확인할 3행이 색으로 표시된 엑셀 표"><figcaption>수식을 넣은 결과. 중복 3건과 사람이 확인할 3건이 갈라집니다.</figcaption></figure>
+
+        <p>4번, 9번, 10번만 '중복'으로 나오고, 빈칸 두 건과 금액이 다른 12번은 '확인'으로 빠집니다. 12번은 주문이 수정된 것인지 번호를 잘못 적은 것인지 수식으로 알 수 없어서 거래 내용을 보고 사람이 정해야 합니다. 확인이 끝나면 '중복'만 필터로 골라 지웁니다. 이 판정은 주문번호와 금액만 비교하므로, 한 주문에 품목이 여러 줄 있는 표라면 품목 열도 조건에 넣어야 합니다.</p>
+
+        <p>엑셀 메뉴로 처리하겠다면 <b>홈 &gt; 조건부 서식 &gt; 셀 강조 규칙 &gt; 중복 값</b>으로 먼저 색을 입혀 보세요. 정리하지 않은 열에 걸면 공백이 붙은 값은 여기서도 빠지니, 표기를 정리한 열에 거는 편이 낫습니다.</p>
 
         <ul>
           <li>데이터에 <b>윤곽선이나 부분합</b>이 걸려 있으면 중복 제거가 실행되지 않습니다. 먼저 윤곽과 부분합을 해제하세요.</li>
@@ -198,7 +228,7 @@
           <li>실행하면 제거된 중복 값 수와 남은 고유 값 수가 메시지로 나옵니다. 이 숫자를 사본 옆에 적어 둡니다. 이 개수에는 빈 셀이나 공백이 포함될 수 있어서, 행 수와 정확히 일치하지 않을 때가 있습니다.</li>
         </ul>
 
-        <h2 id="verify"><span class="h2n">6</span>삭제 후 검증</h2>
+        <h2 id="verify"><span class="h2n">7</span>삭제 후 검증</h2>
 
         <div class="table-wrap">
           <table>
@@ -213,11 +243,19 @@
           </table>
         </div>
 
-        <p>금액이 있는 데이터라면 삭제 전후 합계를 비교하는 것이 가장 빠릅니다. 중복 행의 금액만큼만 줄어야 정상입니다. 합계가 예상보다 크게 줄었다면 기준 열이 부족했을 가능성이 크니, 원본 사본에서 다시 시작하세요.</p>
+        <p>금액이 있는 데이터라면 삭제 전후 합계를 비교하는 것이 가장 빠릅니다. 실습 표라면 원본 1,554,000원에서 중복 세 건 385,000원이 빠져 1,169,000원이 되어야 맞습니다. 실습 파일의 검산 시트가 이 계산을 합니다. 합계가 예상보다 크게 줄었다면 기준 열이 부족했을 가능성이 크니, 원본 사본에서 다시 시작하세요.</p>
 
         <p>중복 중 하나만 남기고 나머지를 다른 시트로 옮기고 싶을 때는 중복 제거 기능을 쓰지 않습니다. 이 기능은 남길 행을 고를 수 없습니다. 조건부 서식으로 중복을 표시한 뒤 필터로 중복 행만 골라 복사하는 방식이 안전하고, 원본도 그대로 남습니다. 중복을 지우는 대신 표시만 하고 관리하고 싶다면 <a href="excel-conditional-formatting-data-validation.html">조건부 서식과 데이터 유효성 검사</a> 쪽 방법을 쓰면 됩니다.</p>
 
         <p>정리한 표를 집계에 쓰려면 원본 표기와 기준이 맞아야 합니다. 이름 표기가 갈라진 채로 피벗을 돌리면 거래처가 두 줄로 나오고, 그 원인은 대개 이 단계에서 정리하지 않은 공백입니다. 집계 쪽 점검은 <a href="excel-pivot-table-practical-guide.html">피벗테이블 집계가 틀어지는 이유</a>에, 행이 많아 파일이 느려졌을 때는 <a href="spreadsheet-slow-checklist.html">엑셀이 느려졌을 때 보는 순서</a>에 적어 두었습니다.</p>
+
+        <h2 id="source"><span class="h2n">8</span>확인한 방법과 참고 문서</h2>
+
+        <p>실행 결과는 2026년 12월 23일 윈도우용 엑셀 2016에서 실습 파일로 직접 확인했습니다. 기능 설명은 마이크로소프트 안내 문서를 참고했습니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/find-and-remove-duplicates" rel="noopener">Microsoft 지원: 중복 값 찾아 제거하기</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/get-started/filter-for-unique-values-or-remove-duplicate-values" rel="noopener">Microsoft 지원: 고유 값 필터링 또는 중복 값 제거</a></li>
+        </ul>
       </div>
 
       <section class="faq">
@@ -228,7 +266,7 @@
         </details>
         <details>
           <summary>같은 값인데 중복으로 표시되지 않습니다.</summary>
-          <div class="a"><p>앞뒤 공백, 보이지 않는 문자, 숫자와 문자 형식 차이를 확인하세요. 대소문자는 중복으로 잡히므로 여기서 갈리지 않습니다. TRIM과 CLEAN으로 정리한 뒤 값으로 붙여넣고 다시 실행하면 잡히는 경우가 많습니다.</p></div>
+          <div class="a"><p>앞뒤 공백, 웹에서 붙여 온 비분리 공백, 셀 표시 형식 차이를 확인하세요. 비분리 공백은 TRIM만으로 지워지지 않으니 SUBSTITUTE로 CHAR(160)을 먼저 바꿔야 합니다. 대소문자 차이와 숫자·텍스트 차이는 직접 실행했을 때 중복으로 잡혔습니다.</p></div>
         </details>
         <details>
           <summary>어느 행이 남는지 정할 수 있나요?</summary>
