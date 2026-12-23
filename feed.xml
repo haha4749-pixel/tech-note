@@ -5,8 +5,24 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터</title>
+      <link>https://technotehq.com/posts/cloud-file-sharing-permission-check.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/cloud-file-sharing-permission-check.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:35:00 +0900</pubDate>
+      <category>IT 보안</category>
+      <description>링크 범위 이름 비교, 보기와 편집·재공유, 폴더 상속, 담당자 변경 시 소유권 이전과 링크를 닫는 순서.</description>
+    </item>
+    <item>
+      <title>엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터</title>
+      <link>https://technotehq.com/posts/excel-remove-duplicates-practical-guide.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-remove-duplicates-practical-guide.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>기준 열 선택, 남는 행, 빈칸과 표기 차이, 삭제 후 행 수와 합계로 검증하는 순서.</description>
+    </item>
     <item>
       <title>회의 녹음·전사 실무, 녹음 전에 정할 것과 전사본에서 걸러야 할 것</title>
       <link>https://technotehq.com/posts/meeting-recording-transcription-guide.html</link>

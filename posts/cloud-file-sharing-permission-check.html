@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터 | 테크노트</title>
+<meta name="description" content="드라이브·원드라이브·드롭박스 공유 설정에서 링크 범위, 보기와 편집, 폴더 상속, 퇴사자 소유권까지 어떤 순서로 확인하는지 서비스별 메뉴 이름과 제약을 함께 정리했습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://technotehq.com/posts/cloud-file-sharing-permission-check.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터">
+<meta property="og:description" content="링크가 있는 모든 사용자, 조직 내, 특정 사용자. 서비스마다 이름이 다르고 상속 규칙도 다릅니다.">
+<meta property="og:url" content="https://technotehq.com/posts/cloud-file-sharing-permission-check.html">
+<meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:section" content="IT 보안">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="클라우드 공유 권한, 링크 범위부터 봅니다">
+<meta name="twitter:description" content="링크를 닫는 것과 사람별 권한을 지우는 것은 별개입니다. 이미 받은 사본은 돌아오지 않습니다.">
+<meta name="twitter:image" content="https://technotehq.com/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-3835490034758177">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835490034758177" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터",
+  "description": "Google Drive·OneDrive·Dropbox 공유 설정에서 링크 범위, 보기와 편집 권한, 폴더 상속, 담당자 변경 시 회수 순서.",
+  "image": "https://technotehq.com/assets/img/og-default.png",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "ko-KR",
+  "articleSection": "IT 보안",
+  "keywords": "클라우드 공유 권한, 링크 공유, Google Drive, OneDrive, Dropbox, 소유권 이전",
+  "author": {"@type": "Person", "name": "이지영"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://technotehq.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://technotehq.com/posts/cloud-file-sharing-permission-check.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://technotehq.com/"},
+    {"@type": "ListItem", "position": 2, "name": "IT 보안", "item": "https://technotehq.com/?cat=security"},
+    {"@type": "ListItem", "position": 3, "name": "클라우드 공유 권한"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security" aria-current="page">보안</a>
+      <a href="../index.html?cat=it">IT 환경</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=security">IT 보안</a><span>/</span>
+        <span>클라우드 공유 권한</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=security">IT 보안</a>
+        <h1>클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터</h1>
+        <p class="dek">거래처에 견적서를 보내려고 공유 링크를 만들었다가, 그 링크가 폴더 전체를 열고 있던 경우가 흔합니다. 공유 창에서 먼저 볼 것은 파일이 아니라 링크 범위이고, 그다음이 누가 편집할 수 있는지입니다. 담당자가 바뀌었을 때 무엇을 회수해야 하는지까지 순서대로 정리했습니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-23">2026년 12월 23일</time>
+          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><b>이지영</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>공유 사고는 대개 <b>링크 범위를 넓게 연 채 잊은 데서</b> 나옵니다. 링크를 받은 사람이 다시 전달하면 통제가 끝납니다.</li>
+          <li>보기와 편집은 다릅니다. 구글 드라이브의 <b>편집자는 기본적으로 재공유까지</b> 할 수 있습니다.</li>
+          <li>폴더를 공유하면 하위 항목 전체가 같은 권한을 물려받고, <b>폴더보다 낮은 권한을 파일 하나에 줄 수 없는</b> 서비스가 있습니다.</li>
+          <li>링크를 닫는 것과 사람별 권한을 지우는 것은 <b>별개의 작업</b>입니다.</li>
+          <li>이미 내려받아 간 사본은 권한을 지워도 <b>돌아오지 않습니다</b>.</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>파일을 공유하는 방법은 두 갈래입니다. 사람을 지정해 초대하는 방식과 링크를 만들어 보내는 방식입니다. 앞의 방식은 누가 볼 수 있는지 목록에 남지만, 뒤의 방식은 링크가 한 번 대화방에 붙으면 누구에게까지 갔는지 알 수 없습니다. 사고는 이 차이를 잊는 데서 시작합니다.</p>
+
+        <p>점검은 세 가지만 확인해도 절반이 끝납니다. 공유 범위가 어디까지 열려 있는지, 역할이 보기인지 편집인지, 폴더 권한을 물려받고 있는지. 서비스마다 이름이 조금씩 다르므로 자기 회사에서 쓰는 화면 기준으로 바꿔 읽으세요.</p>
+
+        <h2 id="scope"><span class="h2n">1</span>서비스마다 이름이 다릅니다</h2>
+
+        <p>공유 창에서 가장 위험한 상태는 '링크가 있는 모든 사용자'가 켜진 채 아무도 기억하지 못하는 것입니다. 세 서비스 모두 같은 뜻의 옵션을 다른 이름으로 두고 있습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>링크 범위 이름 비교 (OneDrive 칸은 SharePoint도 같습니다)</caption>
+            <thead><tr><th>범위</th><th>Google Drive</th><th>OneDrive</th><th>Dropbox</th></tr></thead>
+            <tbody>
+              <tr><td>지정한 사람만</td><td>제한됨 + 사용자 추가</td><td>특정 사용자</td><td>초대된 사람만</td></tr>
+              <tr><td>조직 안에서만</td><td>조직(직장·학교 계정)</td><td>조직의 사용자</td><td>팀원</td></tr>
+              <tr><td>링크를 아는 누구나</td><td>링크가 있는 모든 사용자</td><td>링크가 있는 모든 사용자</td><td>링크가 있는 모든 사용자</td></tr>
+              <tr><td>권한이 있던 사람에게만</td><td>해당 없음</td><td>기존 액세스 권한이 있는 사용자</td><td>해당 없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>구글 드라이브의 '링크가 있는 모든 사용자'는 구글 계정에 로그인하지 않은 사람도 열 수 있습니다. 로그인하지 않은 방문자는 문서 안에서 익명 동물로 표시되므로, 낯선 동물 아이콘이 보인다면 링크가 공개 상태라는 뜻입니다. 원드라이브의 '기존 액세스 권한이 있는 사용자'는 새 권한을 주지 않고 이미 권한이 있는 사람에게 링크만 다시 보내는 옵션이라, 권한이 없는 사람에게 보내면 계속 열리지 않습니다.</p>
+
+        <p>'링크가 있는 모든 사용자'를 써야 하는 경우는 공개 안내문이나 빈 양식처럼 나가도 되는 자료뿐입니다. 거래처 견적서, 단가표, 인사 문서라면 제한된 공유로 보내고 필요한 사람만 이메일로 추가하는 편이 결국 빠릅니다. 관리자가 외부 공유를 막아 둔 조직이라면 이 옵션 자체가 보이지 않을 수 있습니다.</p>
+
+        <h2 id="role"><span class="h2n">2</span>보기와 편집, 그리고 재공유</h2>
+
+        <p>구글 드라이브의 역할은 뷰어, 댓글 작성자, 편집자 셋입니다. 뷰어는 열어 보기만 하고, 댓글 작성자는 의견과 제안을 남기며, 편집자는 수정·삭제·이동과 새 파일 추가까지 합니다. 여기서 놓치기 쉬운 것이 <b>편집자는 기본적으로 권한을 바꾸고 다른 사람에게 다시 공유할 수 있다</b>는 점입니다.</p>
+
+        <p>재공유를 막으려면 공유 창의 설정에서 '편집자가 권한을 변경하고 공유하도록 허용'을 해제합니다. 다만 파일이 공유 폴더 안에 있으면 폴더 권한이 이 설정을 덮어씁니다. 파일 하나만 손보기 전에 상위 폴더부터 보게 되는 이유입니다.</p>
+
+        <p>원드라이브와 셰어포인트의 권한은 편집 가능, 보기 가능, 다운로드할 수 없음, 검토 가능(지원되는 파일 형식)으로 나뉩니다. 링크를 통해 처음 액세스를 허용할 때 기본값은 '보기 가능'입니다. 드롭박스는 애초에 보기 링크와 편집 링크를 따로 만들어서, 보기 링크를 받은 사람은 원본을 고칠 수 없습니다.</p>
+
+        <p>다운로드와 복사를 막는 옵션도 있습니다. 구글 드라이브는 공유 창 설정에서 역할별로 다운로드·복사·인쇄를 끌 수 있고, 원드라이브는 권한 자체를 '다운로드할 수 없음'으로 줄 수 있습니다. 다만 어느 쪽도 화면 캡처까지 막지는 못합니다. 정말 민감한 자료라면 차단 옵션을 믿지 말고 공유 자체를 하지 않는 판단이 먼저입니다.</p>
+
+        <h2 id="folder"><span class="h2n">3</span>폴더 공유와 권한 상속</h2>
+
+        <p>폴더를 공유하면 그 안의 파일과 하위 폴더가 같은 권한을 물려받습니다. 나중에 그 폴더에 민감한 파일을 넣으면, 넣는 순간 같은 사람들에게 함께 열립니다. 폴더를 공유한 뒤 새 파일이 공유된 것을 모르는 경우가 여기서 나옵니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>상속과 우선순위</caption>
+            <thead><tr><th>서비스</th><th>동작</th><th>실무 대응</th></tr></thead>
+            <tbody>
+              <tr><td>Google Drive</td><td>폴더 권한을 하위가 상속. 상위 폴더보다 낮은 권한을 파일에 줄 수 없음</td><td>낮춰야 하는 파일은 별도 폴더로 옮기고 그 폴더를 따로 공유</td></tr>
+              <tr><td>OneDrive·SharePoint</td><td>직접 권한, 그룹, 폴더·사이트, 링크 중 가장 높은 권한이 실제 권한</td><td>줄이려면 높은 권한을 주는 경로를 모두 손봐야 함</td></tr>
+              <tr><td>Dropbox</td><td>링크 설정은 링크로 접근하는 사람에게만 적용. 직접 추가된 사람은 기존 권한 유지</td><td>링크에 암호를 걸어도 직접 공유한 사람은 그대로 열람</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>그래서 공유용 폴더와 내부용 폴더를 나누는 구조가 안전합니다. 외부에 보낼 자료는 공유용 폴더에만 넣고, 원본과 내부 검토본은 다른 폴더에 둡니다. 이미 폴더를 공유하고 있다면 하위 항목까지 현재 권한을 한 번 확인하세요. 폴더 권한을 풀면 그 안의 파일도 함께 닫히지만, 파일에 직접 부여된 권한은 따로 남습니다.</p>
+
+        <h2 id="leave"><span class="h2n">4</span>담당자 변경과 퇴사 정리</h2>
+
+        <p>권한 정리가 가장 자주 빠지는 시점은 사람이 바뀔 때입니다. 인수인계 문서에는 업무가 적혀 있지만 공유 권한은 아무도 적어 두지 않습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>사람이 바뀔 때 확인할 것</caption>
+            <thead><tr><th>항목</th><th>확인할 내용</th><th>어디서 보나</th></tr></thead>
+            <tbody>
+              <tr><td>소유권</td><td>퇴사자 개인 계정이 소유한 파일이 있는지</td><td>드라이브 공유 창의 소유권 이전, 관리 콘솔의 파일 전송</td></tr>
+              <tr><td>공유 대상</td><td>더 이상 필요 없는 외부 공유가 남았는지</td><td>파일 우클릭 &gt; 파일 정보 &gt; 세부정보 &gt; 액세스 권한 관리</td></tr>
+              <tr><td>링크</td><td>용도가 끝난 링크가 열려 있는지</td><td>일반 액세스가 '제한됨'인지 확인</td></tr>
+              <tr><td>연동 앱</td><td>파일 접근 권한을 받은 외부 앱이 남았는지</td><td>계정의 연결된 앱·타사 앱 목록</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>개인 계정이 소유한 업무 파일은 계정이 정지될 때 함께 접근이 끊길 수 있습니다. 드라이브는 공유 창의 이름 옆 화살표에서 소유권 이전을 할 수 있지만, 퇴사 처리 이후에는 관리자 권한이 없으면 손대기 어렵습니다. 퇴사일 전에 소유권을 팀 계정이나 공유 드라이브로 옮겨 두는 것이 순서입니다.</p>
+
+        <p>업무 파일을 처음부터 조직이 소유하는 공간에 두면 이 문제가 줄어듭니다. 구글의 공유 드라이브나 셰어포인트의 팀 사이트처럼 소유자가 개인이 아닌 저장소를 쓰는 이유입니다. 다만 이런 공간도 링크 공유 설정은 따로 걸리므로, 공간을 옮겼다고 권한 점검이 끝나는 것은 아닙니다.</p>
+
+        <h2 id="close"><span class="h2n">5</span>링크를 닫는 순서</h2>
+
+        <p>공유를 끝낼 때는 두 가지를 따로 처리해야 합니다. 하나는 링크 자체를 닫는 것, 다른 하나는 사람별로 부여된 권한을 지우는 것입니다.</p>
+
+        <ol>
+          <li>공유 창의 일반 액세스를 <b>제한됨</b>으로 바꿉니다. 이것만으로는 이메일로 추가한 사람의 권한이 남습니다.</li>
+          <li>사람별 권한을 지웁니다. 구글 드라이브는 이름 옆 화살표에서 <b>액세스 권한 삭제</b>를 고르고 <b>저장</b>을 눌러야 반영됩니다. 삭제만 누르고 창을 닫으면 그대로 남습니다.</li>
+          <li>공유 폴더 안에 있는 파일이라면 상위 폴더 권한도 확인합니다. 파일에서만 지워도 폴더를 통해 계속 열립니다.</li>
+          <li>용도가 끝난 링크가 다른 곳에 붙어 있지 않은지 확인합니다. 링크를 닫으면 그 주소는 더 이상 열리지 않습니다.</li>
+        </ol>
+
+        <p>이미 내려받은 사본은 회수되지 않습니다. 권한을 지워도 상대가 저장해 둔 파일은 그대로 남으므로, 공유 전에 다운로드 차단과 공개 범위를 함께 보는 편이 낫습니다. 구글 드라이브에서 내가 소유한 파일을 삭제하면 휴지통으로 가고, 영구 삭제하기 전까지는 공동작업자가 계속 열어 보거나 사본을 만들 수 있습니다.</p>
+
+        <h2 id="routine"><span class="h2n">6</span>주기 점검을 절차로 만들기</h2>
+
+        <p>공유 설정은 한 번 정하고 끝나지 않습니다. 프로젝트가 끝나면 공유를 닫고, 분기마다 외부 공유 목록을 훑는 식으로 시점을 정해 두는 편이 실제로 지켜집니다. 점검할 때의 기준은 하나면 충분합니다. <b>이 파일을 이 사람이 지금도 봐야 하는가.</b> 이유를 설명하지 못하는 공유는 닫는 쪽이 맞습니다.</p>
+
+        <p>관리 콘솔에서 외부 공유 현황을 볼 수 있는 요금제라면 그 보고서를 쓰고, 없으면 주요 폴더 몇 개의 공유 창을 직접 여는 점검표를 만들어 둡니다. 파일을 공유할 때 쓰는 계정과 권한을 함께 관리하려면 <a href="work-account-password-2fa-guide.html">업무 계정 비밀번호·2단계 인증 점검</a>을 같이 보세요. 백업과 버전 기록까지 포함해 비교한 글은 <a href="cloud-backup-comparison-office.html">업무 파일 클라우드 백업 비교</a>에 있습니다.</p>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>링크 공유와 특정 사용자 지정, 어느 쪽이 안전한가요?</summary>
+          <div class="a"><p>특정 사용자 지정이 안전합니다. 링크 공유는 링크가 전달되는 경로를 통제할 수 없고, 구글 드라이브의 '링크가 있는 모든 사용자'는 로그인하지 않은 사람도 열 수 있습니다. 링크를 써야 한다면 만료 기한과 역할을 함께 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>편집 권한을 줬는데 파일이 삭제됐습니다.</summary>
+          <div class="a"><p>편집 권한에는 삭제가 포함됩니다. 먼저 휴지통과 버전 기록에서 복구가 가능한지 확인하세요. 이후에는 원본은 보기 권한으로 두고, 함께 고칠 자료는 작업용 사본을 따로 만들어 공유하는 방식으로 바꾸는 편이 안전합니다.</p></div>
+        </details>
+        <details>
+          <summary>폴더를 공유했는데 나중에 넣은 파일도 공유됐습니다.</summary>
+          <div class="a"><p>폴더 공유는 하위 항목 전체에 적용됩니다. 공유용 폴더와 내부용 폴더를 나누고, 민감한 파일은 공유 폴더에 넣지 마세요. 이미 공유 중이라면 폴더 안에서 직접 권한을 받은 파일이 있는지도 함께 봐야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>퇴사자 계정이 소유한 파일은 어떻게 하나요?</summary>
+          <div class="a"><p>계정이 정지되기 전에 소유권을 팀 계정이나 조직 소유 공간으로 옮깁니다. 구글 드라이브는 공유 창에서 이름 옆 화살표 &gt; 소유권 이전으로 처리할 수 있고, 조직 단위로는 관리자가 파일을 전송합니다. 순서를 놓치면 복구가 어려워집니다.</p></div>
+        </details>
+        <details>
+          <summary>권한을 지웠는데 링크가 계속 열립니다.</summary>
+          <div class="a"><p>일반 액세스가 '링크가 있는 모든 사용자'로 남아 있으면 링크는 계속 열립니다. 사람별 권한 삭제와 별개로 일반 액세스를 제한됨으로 바꿔야 닫힙니다. 공유 폴더 안이라면 상위 폴더 권한도 확인하세요.</p></div>
+        </details>
+        <details>
+          <summary>다운로드 제한을 걸면 자료가 안전한가요?</summary>
+          <div class="a"><p>복사와 인쇄를 줄일 수는 있지만 화면 캡처까지 막지는 못합니다. 원드라이브처럼 권한 자체를 '다운로드할 수 없음'으로 줄일 수 있는 경우도 있으나, 결국은 공유 범위를 좁히는 것이 우선입니다.</p></div>
+        </details>
+      </section>
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">지</div>
+        <div>
+          <b>이지영</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="cloud-backup-comparison-office.html"><span class="dir">함께 읽기</span>업무 파일 클라우드 백업, 요금보다 복원과 공유 권한부터 보세요</a>
+        <a href="excel-remove-duplicates-practical-guide.html"><span class="dir">다음 글</span>엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>Google Drive·OneDrive·Dropbox</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+          <li><a href="../index.html?cat=it">IT·업무환경</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

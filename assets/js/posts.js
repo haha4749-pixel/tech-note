@@ -2,6 +2,22 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "cloud-file-sharing-permission-check",
+    title: "클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터",
+    cat: "security",
+    date: "2026-12-23",
+    read: "10분",
+    tags: ["클라우드 공유", "링크 공유", "권한 점검"]
+  },
+  {
+    slug: "excel-remove-duplicates-practical-guide",
+    title: "엑셀 중복 데이터 제거, 지우기 전에 기준 열과 사본부터",
+    cat: "office",
+    date: "2026-12-23",
+    read: "8분",
+    tags: ["엑셀", "중복 제거", "데이터 정리"]
+  },
+  {
     slug: "meeting-recording-transcription-guide",
     title: "회의 녹음·전사 실무, 녹음 전에 정할 것과 전사본에서 걸러야 할 것",
     cat: "ai",
