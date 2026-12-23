@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-split-sheets-by-supplier",
+    title: "엑셀 거래처별 시트 나누기, 공백 하나에 시트가 갈리는 이유",
+    cat: "office",
+    date: "2026-12-23",
+    read: "8분",
+    tags: ["엑셀", "시트 나누기", "피벗테이블"]
+  },
+  {
     slug: "cloud-file-sharing-permission-check",
     title: "클라우드 파일 공유 권한 점검, 링크 범위와 소유권부터",
     cat: "security",
