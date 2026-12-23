@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나 | 테크노트</title>
-<meta name="description" content="발행은 ERP 연동, 수집은 홈택스 조회, 대조는 승인번호 기준으로 나누면 월말 마감이 줄어듭니다. 홈택스 조회 메뉴와 전송·합계표 반영 시점, 승인번호 24자리 구성, 사람이 확인해야 하는 건을 정리했습니다.">
+<meta name="description" content="발행은 ERP 연동, 수집은 홈택스 조회, 대조는 승인번호 기준으로 나누면 월말 마감이 줄어듭니다. 홈택스 조회 메뉴와 전송·합계표 반영 시점, 승인번호 24자리 구성, 사람이 확인해야 하는 건을 정리하고 승인번호 대조 엑셀 양식을 올렸습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://technotehq.com/posts/hometax-e-tax-invoice-automation.html">
 <meta property="og:type" content="article">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-20">
-<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:section" content="AI·업무 자동화">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나">
@@ -37,7 +37,7 @@
   "description": "발행·수집·대조 세 단계로 나눠 자동화 지점과 사람이 확인할 지점을 구분하고, 홈택스 조회 경로와 승인번호 기준 대조 방법을 정리한 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-20",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "inLanguage": "ko-KR",
   "articleSection": "AI·업무 자동화",
   "keywords": "전자세금계산서, 홈택스, 승인번호, 매입매출 대조, 수정세금계산서, 세금계산서 자동화",
@@ -106,7 +106,7 @@
         <p class="dek">세금계산서 업무가 월말에 몰리는 건 일이 많아서가 아니라, 발행할 때 하는 일과 받을 때 하는 일과 마감할 때 하는 일이 섞여 있기 때문입니다. 세 단계로 나누면 어디를 도구에 맡기고 어디를 사람이 봐야 하는지가 보입니다.</p>
         <div class="post-meta">
           <time datetime="2026-12-20">2026년 12월 20일</time>
-          <span class="sep">·</span><span>읽는 시간 약 11분</span>
+          <span class="sep">·</span><span>읽는 시간 약 14분</span>
           <span class="sep">·</span><b>테크노트 운영자</b>
         </div>
       </header>
@@ -117,6 +117,7 @@
           <li>전자세금계산서 업무는 <b>발행·수집·대조</b> 세 단계로 나눠야 자동화할 자리가 보입니다.</li>
           <li>발행에서 시간이 걸리는 건 금액 계산이 아니라 <b>거래처·품목 정보를 매번 다시 입력하는 일</b>입니다.</li>
           <li>매입분은 홈택스에서 조회해 내려받고, <b>승인번호를 키로</b> 장부와 맞추는 방식이 안전합니다.</li>
+          <li><a href="#template">승인번호 대조 양식(xlsx)</a>에 홈택스 목록과 장부를 붙여 넣으면 장부에 없음·금액 다름·홈택스에 없음이 표시됩니다. 승인번호를 조건으로 <b>COUNTIF·SUMIFS를 쓰면 빠진 계산서가 일치로 보이는</b> 것을 엑셀 2016에서 확인했습니다.</li>
           <li>처음 보는 거래처, 금액이 어긋난 건, 수정 발행 건은 자동 처리에서 빼고 사람이 봅니다.</li>
           <li>세무 판단(과세 여부·공제·수정 사유와 기한)은 이 글의 범위가 아닙니다. 세무 대리인 확인이 필요한 영역입니다.</li>
         </ul>
@@ -238,7 +239,49 @@
 
         <p>수정세금계산서가 발행된 건은 원본과 수정본이 함께 조회됩니다. 대조 목록에서 수정 사유와 함께 따로 표시해 두지 않으면, 합계가 두 번 더해진 것처럼 보입니다. 수정 발행이 가능한 사유와 기한은 거래 유형에 따라 다르므로, 해당 건은 국세청 안내나 세무 대리인 확인이 필요합니다.</p>
 
-        <h2 id="manual"><span class="h2n">5</span>자동화에서 빼야 할 것</h2>
+        <h2 id="template"><span class="h2n">5</span>승인번호 대조 양식과 직접 돌려 본 결과</h2>
+
+        <p>위 수식을 매달 새로 짜지 않도록 대조 양식을 만들었습니다. <a href="../assets/files/etax-approval-reconcile.xlsx" download>전자세금계산서 승인번호 대조 양식 내려받기 (xlsx, 16KB)</a>. 매크로 없이 수식만 들어 있고, 엑셀 2016에서 만들었습니다. 시트는 네 장입니다.</p>
+        <ul>
+          <li><b>홈택스목록</b>: 홈택스에서 내려받은 목록 가운데 승인번호, 작성일자, 공급자 사업자번호, 상호, 공급가액, 세액을 붙여 넣는 표입니다. 상태 열이 장부와 맞춰 봅니다.</li>
+          <li><b>장부</b>: 장부나 입고·거래명세서 기록에 적어 둔 승인번호와 금액을 붙여 넣는 표입니다. 확인 열이 홈택스 목록과 거꾸로 맞춰 봅니다.</li>
+          <li><b>거래처합계</b>: 사업자번호별로 두 표의 공급가액 합계와 차이를 봅니다.</li>
+          <li><b>안내</b>: 쓰는 순서와 표시마다 뜻을 적었습니다.</li>
+        </ul>
+
+        <p>지어낸 12월 매입 10건으로 돌려 봤습니다. 장부에는 실수를 일부러 넣었습니다. 같은 날 같은 금액으로 받은 두 건 중 한 건을 빠뜨렸고, 한 건은 금액을 401,000원으로 잘못 적었고, 한 건은 승인번호를 안 적었고, 거래처가 메일로 보냈다는데 국세청 목록에는 없는 한 건을 적었습니다. 번호 하나에는 하이픈을 넣고 또 하나에는 뒤에 공백을 붙였습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-reconcile-hometax-status.webp" width="568" height="270" style="max-width:568px" loading="lazy" decoding="async" alt="홈택스목록 시트. 승인번호 10건 중 3행은 장부에 없음, 9행은 금액 다름, 10행은 장부에 없음으로 노랗게 표시되고, 8행 음수 수정 발급 건은 일치(수정분 확인), 나머지는 일치"><figcaption>엑셀 2016 실제 화면(2026-12-23). 승인번호, 거래처, 금액은 모두 지어낸 예시입니다. 설명에 필요 없는 열은 숨겼습니다.</figcaption></figure>
+
+        <p>홈택스목록의 상태 열은 10건 중 3건을 노랗게 표시했습니다. 3행은 같은 날 같은 금액 두 건 중 장부에 빠진 건이고, 9행은 장부에 401,000원으로 적힌 건, 10행은 장부에 번호 없이 적힌 건입니다. 하이픈과 뒤 공백이 붙은 번호는 번호키 열이 지운 뒤 비교해서 일치로 나왔습니다. 공급가액이 음수인 수정 발급 건은 일치(수정분 확인)로 따로 보입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-reconcile-ledger-check.webp" width="636" height="270" style="max-width:636px" loading="lazy" decoding="async" alt="장부 시트. 8행 401,000원은 금액 다름, 9행은 승인번호 없음, 10행 메일로 받은 건은 홈택스에 없음으로 노랗게 표시되고, 하이픈이 들어간 4행과 뒤에 공백이 있는 3행은 일치"><figcaption>엑셀 2016 실제 화면. 장부 쪽 확인 열은 반대 방향으로 홈택스 목록을 찾습니다. 날짜·사업자번호·세액·번호키 열은 숨겼습니다.</figcaption></figure>
+
+        <p>장부 쪽 확인 열의 <b>홈택스에 없음</b>은 장부에는 있는데 국세청 목록에 없는 건이라, 거래처에 발급·전송 여부와 승인번호를 물어볼 목록이 됩니다. <b>승인번호 없음</b> 줄(라온물류 12월 22일, 150,000원)은 홈택스목록 10행과 같은 건입니다. 장부에 번호를 적어 넣으면 두 줄 모두 일치로 바뀝니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-reconcile-supplier-totals.webp" width="564" height="160" style="max-width:564px" loading="lazy" decoding="async" alt="거래처합계 시트. 가람상사 차이 1,000,000, 나래유통 0, 다온포장 -221,000, 라온물류 0, 합계 차이 779,000"><figcaption>엑셀 2016 실제 화면. 거래처별 홈택스 합계와 장부 합계의 차이입니다.</figcaption></figure>
+
+        <p>거래처합계는 장부에 승인번호를 안 적은 건이 있어도 거래처 단위 누락을 잡습니다. 가람상사는 빠뜨린 한 건만큼 1,000,000원, 다온포장은 금액 오타 9,000원과 목록에 없는 230,000원이 섞여 −221,000원 차이가 났습니다. 라온물류는 번호를 안 적었어도 금액은 맞아서 차이가 0입니다. 합계만 보면 이 건이 안 보이니, 건별 상태 열과 같이 봐야 합니다.</p>
+
+        <h3>SUMIFS로 금액을 불러오면 빠진 계산서가 일치로 보입니다</h3>
+
+        <p>양식의 비교 수식은 모두 <code>SUMPRODUCT</code>로 짰습니다. 장부 금액을 <code>SUMIFS</code>로 불러오는 식이 더 짧지만, 같은 표에 네 가지 함수를 나란히 넣어 보니 결과가 달랐습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-reconcile-sumifs-trap.webp" width="895" height="270" loading="lazy" decoding="async" alt="같은 승인번호로 장부를 찾은 결과 비교. 3행은 장부에 없는 건인데 SUMIFS 금액은 1,000,000, SUMPRODUCT 금액은 0, COUNTIF 개수는 2행과 3행 모두 2, MATCH 위치는 없음"><figcaption>엑셀 2016 실제 화면. 결과가 틀린 칸은 분홍색으로 칠했습니다. 함수 비교용으로 열 몇 개를 숨겼습니다.</figcaption></figure>
+
+        <p>3행은 장부에 없는 계산서인데 <code>SUMIFS</code>는 1,000,000원을 돌려줬습니다. 2행과 3행 번호는 앞 15자리(202612024100001)가 같아서, 2행의 장부 금액이 3행 번호의 금액으로 잡힌 것입니다. 이 값으로 금액을 비교하면 빠진 계산서가 일치로 나옵니다. <code>COUNTIF</code>도 두 번호를 같은 것으로 보고 둘 다 2를 셌습니다. <code>MATCH</code>와 <code>SUMPRODUCT</code>는 24자리를 글자 그대로 비교해서 맞는 값을 냈습니다. 같은 날 같은 발급시스템에서 끊은 계산서는 일련번호만 달라 앞 16자리가 같으니, 승인번호를 조건으로 쓸 때는 <code>COUNTIF</code>와 <code>SUMIFS</code>를 쓰지 마세요.</p>
+
+        <p>양식에 들어간 금액 비교 수식입니다. 장부표에서 번호키가 같은 줄의 공급가액만 더합니다.</p>
+
+        <pre><code>=SUMPRODUCT((장부표[번호키]=[@번호키])*장부표[공급가액])</code></pre>
+
+        <p>번호키 열은 하이픈과 공백을 지운 승인번호입니다. 이 열 없이 원래 번호를 그대로 비교하게 바꿔 보니, 목록에는 하이픈이 있고 장부에는 없는 이 예시에서 장부 10건 중 일치가 0건이었습니다.</p>
+
+        <pre><code>=SUBSTITUTE(SUBSTITUTE(TRIM([@승인번호]),"-","")," ","")</code></pre>
+
+        <p>장부의 승인번호 하나를 숫자 칸에 숫자로 넣어 보기도 했습니다. 칸에는 202612024100001000000000이 보여 뒤 9자리가 0으로 바뀌었고, 이 줄은 확인 열에 24자리 아님으로 걸렸습니다. 그 번호를 찾던 홈택스목록 2행은 장부에 없음으로 바뀌었습니다. 엑셀은 숫자를 15자리까지만 정밀하게 저장하고 나중에 텍스트 형식으로 바꿔도 이미 바뀐 숫자는 돌아오지 않습니다(<a href="https://learn.microsoft.com/ko-kr/office/troubleshoot/excel/last-digits-changed-to-zeros" rel="noopener">Microsoft 문서</a>). 24자리 아님이 뜨면 원본에서 번호를 다시 받아 텍스트 칸에 붙여 넣으세요.</p>
+
+        <h2 id="manual"><span class="h2n">6</span>자동화에서 빼야 할 것</h2>
 
         <p>아래 건은 자동 매칭 결과만 믿지 말고 사람이 한 번 더 봐야 합니다.</p>
 
@@ -253,7 +296,7 @@
 
         <p>정상 건을 자동으로 정리해 두면 담당자는 위 목록만 보면 됩니다. “전부 자동”으로 두면 틀린 건이 장부에 남고, 그것도 오류 표시 없이 남습니다. 나중에 합계가 안 맞을 때 원인을 찾는 시간이 그만큼 길어집니다.</p>
 
-        <h2 id="tax"><span class="h2n">6</span>세무 판단이 필요한 부분</h2>
+        <h2 id="tax"><span class="h2n">7</span>세무 판단이 필요한 부분</h2>
 
         <p>이 글은 업무 흐름과 대조 방법만 다룹니다. 아래 항목은 회계 프로그램이나 자동화 도구가 답을 주는 영역이 아닙니다.</p>
 
@@ -274,11 +317,12 @@
 
         <p>도구를 고를 때는 발행 기능보다 <b>내려받은 목록의 형식</b>을 먼저 보세요. 홈택스에서 내려받은 파일의 열 이름이 매달 같아야 자동 대조가 유지됩니다. 열 이름이 바뀌면 그달부터 자동 대조가 값을 못 넣습니다. 이 문제는 <a href="nocode-automation-n8n-make.html">노코드 자동화 글</a>에서 다룬 “열 이름을 함부로 바꾸지 않는다”는 규칙과 같습니다.</p>
 
-        <h2 id="source"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+        <h2 id="source"><span class="h2n">8</span>확인한 방법과 참고 문서</h2>
 
-        <p>엑셀 화면과 수식 결과는 2026년 12월 23일 윈도우용 엑셀 2016에서 지어낸 번호로 직접 확인했습니다. 발급·전송 기한은 국세청 안내를 기준으로 적었습니다.</p>
+        <p>엑셀 화면과 수식 결과는 2026년 12월 23일 윈도우용 엑셀 2016에서 지어낸 번호로 직접 확인했습니다. 대조 양식은 지어낸 12월 매입 10건과 장부 10건으로 돌렸고, SUMIFS·COUNTIF·MATCH·SUMPRODUCT 비교, 숫자로 넣은 번호, 하이픈을 지우지 않은 비교를 같은 파일에서 따로 시험했습니다. 홈택스에서 실제로 내려받은 파일의 열 구성은 이 글에서 확인하지 않았으니, 필요한 열만 골라 붙여 넣으세요. 발급·전송 기한은 국세청 안내를 기준으로 적었습니다.</p>
         <ul>
           <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2463&amp;cntntsId=7789" rel="noopener">국세청: 전자(세금)계산서 발급시기 및 발급·전송기한</a></li>
+          <li><a href="https://learn.microsoft.com/ko-kr/office/troubleshoot/excel/last-digits-changed-to-zeros" rel="noopener">Microsoft: 긴 숫자를 입력하면 마지막 자리가 0으로 바뀌는 문제(15자리 정밀도)</a></li>
         </ul>
       </div>
 
