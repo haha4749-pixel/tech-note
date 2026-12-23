@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="AI·업무 자동화">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="노코드 자동화 입문 — n8n·Make 첫 3개 워크플로">
@@ -37,7 +37,7 @@
   "description": "자동화해도 되는 일의 판단 기준, n8n과 Make의 차이, 첫 워크플로 3개와 오류 처리·비밀키 관리까지 정리한 입문 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "AI·업무 자동화",
   "keywords": "n8n 사용법, Make 자동화, 노코드 자동화, 업무 자동화 입문, 워크플로",
@@ -162,9 +162,9 @@
             <tbody>
               <tr><td>실행 위치</td><td>클라우드 또는 직접 서버(셀프 호스팅)</td><td>클라우드</td><td>클라우드</td></tr>
               <tr><td>화면 난이도</td><td>중간 — 개발자에게 익숙한 편</td><td>쉬움 — 시각적 시나리오</td><td>가장 쉬움</td></tr>
-              <tr><td>요금 기준</td><td>셀프 호스팅은 서버 비용, 클라우드는 실행 수 기준</td><td>오퍼레이션(모듈 실행) 수 기준</td><td>태스크 수 기준</td></tr>
+              <tr><td>요금 기준</td><td>셀프 호스팅은 서버 비용, 클라우드는 실행 수 기준</td><td>크레딧 사용량 기준(모듈이 실행될 때마다 소모)</td><td>태스크 수 기준</td></tr>
               <tr><td>강점</td><td>데이터가 내 서버에 남음, 복잡한 분기·코드 노드</td><td>모듈이 많고 흐름이 눈에 보임</td><td>연결 가능한 앱이 가장 많고 안정적</td></tr>
-              <tr><td>약점</td><td>셀프 호스팅은 서버·HTTPS·백업을 직접 관리</td><td>오퍼레이션이 빨리 소모됨</td><td>같은 작업 대비 비용이 높은 편</td></tr>
+              <tr><td>약점</td><td>셀프 호스팅은 서버·HTTPS·백업을 직접 관리</td><td>단계가 많으면 크레딧이 빨리 소모됨</td><td>같은 작업 대비 비용이 높은 편</td></tr>
             </tbody>
           </table>
         </div>
@@ -195,6 +195,8 @@
           <li><b>기록</b> — 구글시트에 한 행 추가 (날짜, 보낸 사람, 제목, 요약, 원문 링크)</li>
           <li><b>알림</b> — 슬랙·잔디·카카오워크 채널에 한 줄 알림</li>
         </ol>
+        <figure class="shot"><img src="../assets/img/posts/nocode-automation-mail-flow.webp" width="1400" height="1468" loading="lazy" decoding="async" alt="새 메일이 오면 제목으로 거르고, 시트에 한 줄 기록하고, 메신저로 알린 뒤 답장은 담당자가 직접 하는 네 단계 흐름도"><figcaption>이해를 돕기 위해 그린 그림. 점선 칸은 자동화하지 않고 사람이 하는 단계입니다.</figcaption></figure>
+
         <p><strong>원문 링크를 같이 저장</strong>해 두세요. 나중에 “그때 무슨 내용이었지”를 찾을 때 시트만 보고는 알 수 없습니다. 그리고 필터를 좁게 잡으세요. 모든 메일을 기록하면 시트가 금방 쓸모없어집니다.</p>
 
         <h3>② 폼 제출 → 견적 초안 메일 만들기</h3>
@@ -224,7 +226,7 @@
         <ol>
           <li><b>손으로 한 번 해 본다.</b> 자동화할 업무를 사람이 직접 한 번 수행하며 단계를 적습니다. 이 목록이 곧 워크플로입니다.</li>
           <li><b>테스트 데이터로 만든다.</b> 실제 고객 메일로 바로 시작하지 말고, 본인 메일과 가짜 시트로 먼저 만듭니다.</li>
-          <li><b>수동 실행으로 확인한다.</b> n8n은 ‘Test workflow’, Make는 ‘Run once’로 각 단계 입출력을 눈으로 봅니다.</li>
+          <li><b>수동 실행으로 확인한다.</b> n8n은 ‘Execute workflow’, Make는 ‘Run once’로 각 단계 입출력을 눈으로 봅니다.</li>
           <li><b>오류 처리를 붙인다.</b> 실패 시 알림과 로그를 남깁니다.</li>
           <li><b>2주간 병행한다.</b> 자동 기록과 사람이 하던 기록을 함께 두고, 차이가 없는지 확인한 뒤 사람 쪽을 끕니다.</li>
         </ol>
@@ -242,6 +244,14 @@
           <li><b>중복 방지</b> — 같은 메일이 두 번 처리되지 않도록 <b>메시지 ID</b>나 <b>처리 시각</b>을 키로 기록합니다.</li>
         </ul>
 
+        <figure class="shot"><img src="../assets/img/posts/nocode-automation-error-flow.webp" width="1400" height="887" loading="lazy" decoding="async" alt="워크플로가 성공하면 실행 로그를 남기고, 실패하면 두 번까지 재시도한 뒤 담당자에게 알리는 흐름도"><figcaption>이해를 돕기 위해 그린 그림. 성공한 쪽에도 로그가 있어야 조용히 멈춘 것을 알 수 있습니다.</figcaption></figure>
+
+        <p>중복은 시트에서도 바로 확인됩니다. 메시지 ID가 B열에 있을 때 E2에 아래 수식을 넣고 채우면 두 번째로 들어온 줄부터 “중복”으로 표시됩니다.</p>
+
+        <pre><code>=IF(COUNTIF(B$2:B2,B2)&gt;1,"중복","정상")</code></pre>
+
+        <figure class="shot"><img src="../assets/img/posts/nocode-automation-excel-duplicate-log.webp" width="910" height="318" loading="lazy" decoding="async" alt="문의 기록 다섯 줄 중 같은 메시지 ID msg-1002가 재시도로 두 번 들어와 중복으로 표시된 엑셀 화면"><figcaption>예시 기록으로 확인한 실제 엑셀 화면. 재시도로 다시 들어온 세 번째 줄만 중복으로 잡힙니다.</figcaption></figure>
+
         <h2 id="security"><span class="h2n">6</span>계정과 비밀키 관리</h2>
 
         <p>자동화 도구는 여러 서비스에 접근하는 열쇠를 들고 있습니다. 그래서 <a href="it-security-checklist.html">보안 기본</a>이 자동화의 일부입니다.</p>
@@ -256,7 +266,7 @@
 
         <h2 id="cost"><span class="h2n">7</span>요금에서 놓치기 쉬운 것</h2>
 
-        <p>Make·Zapier는 <strong>실행 횟수(오퍼레이션·태스크)</strong>로 요금이 올라갑니다. 한 번의 자동화가 모듈 5개를 거치면 5회로 계산되는 구조가 많습니다. 다음 세 가지를 조심하세요.</p>
+        <p>Make·Zapier는 <strong>단계가 실행된 만큼(Make는 크레딧, Zapier는 태스크)</strong> 요금이 올라갑니다. 한 번의 자동화가 모듈 5개를 거치면 5회분이 소모되는 식입니다. 메일 다섯 통을 한 모듈이 처리하면 그 모듈만 5회 실행된 것으로 셉니다. 다음 세 가지를 조심하세요.</p>
         <ul>
           <li><b>폴링 간격.</b> “1분마다 확인”은 하루 1,440회를 씁니다. 가능하면 <b>웹훅(이벤트 발생 시 호출)</b>으로 바꾸세요.</li>
           <li><b>루프.</b> 반복 처리 안에서 모듈을 여러 번 호출하면 예상보다 훨씬 많이 소모됩니다.</li>
@@ -281,6 +291,8 @@
           <li>자동화 전용 계정과 최소 권한을 준비했습니다.</li>
           <li>2주 병행 기간을 정했습니다.</li>
         </ul>
+
+        <p><b>참고 문서</b> (2026년 12월 23일 확인): <a href="https://docs.n8n.io/build/flow-logic/handle-errors-gracefully" rel="noopener">n8n 문서: 오류 처리(영문)</a>, <a href="https://docs.n8n.io/build/understand-workflows/understand-executions/types-of-executions" rel="noopener">n8n 문서: 실행 종류(영문)</a>, <a href="https://help.make.com/operations" rel="noopener">Make 도움말: 오퍼레이션과 크레딧(영문)</a></p>
       </div>
 
       <section class="faq">

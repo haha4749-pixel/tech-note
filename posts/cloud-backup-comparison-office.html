@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="IT 보안">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="업무 파일 클라우드 백업, 요금보다 복원과 권한">
@@ -37,7 +37,7 @@
   "description": "구글 드라이브·OneDrive·Dropbox의 버전 보관과 삭제 복원 기간, 공유 권한 기준과 퇴사자 계정 정리, 도입 전 복원 테스트를 정리한 업무용 백업 선택 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "IT 보안",
   "keywords": "클라우드 백업, 구글 드라이브 버전 기록, OneDrive 복원, Dropbox 버전 기록, 랜섬웨어 대비, 공유 권한",
@@ -133,6 +133,12 @@
 
         <p>동기화의 목적은 모든 기기의 상태를 같게 만드는 것입니다. 그래서 한 PC에서 실수로 폴더를 지우면 그 삭제가 클라우드에도, 다른 PC에도 반영됩니다. 랜섬웨어에 걸리면 암호화된 파일이 정상 파일을 덮어씁니다. 동기화는 시키는 대로 정확히 일한 것이고, 백업이 아니었던 것입니다.</p>
 
+        <p>윈도우의 복사 명령으로 직접 확인해 봤습니다. 예시 파일 세 개를 '동기화' 폴더에는 원본과 똑같이 맞추는 방식(/MIR)으로, '백업' 폴더에는 추가만 하는 방식(/E)으로 복사했습니다. 그다음 원본에서 정산표를 지우고 동기화를 한 번 더 실행했습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/cloud-backup-sync-test.webp" width="607" height="476" loading="lazy" decoding="async" alt="원본에서 정산표를 지우고 다시 동기화하자 동기화 폴더에서는 정산표가 사라지고 백업 폴더에는 남은 명령 프롬프트 화면"><figcaption>윈도우 명령 프롬프트 실제 실행 화면. 임시 드라이브(T:)에 만든 예시 파일로 시험했습니다.</figcaption></figure>
+
+        <p>동기화 폴더에는 두 개만 남았고, 백업 폴더에는 정산표까지 세 개가 그대로 있습니다. 클라우드 서비스를 시험한 것은 아니지만 삭제가 따라가는 원리는 같습니다. /MIR은 대상 폴더의 파일을 지우는 옵션이라 실제 업무 폴더에는 바로 쓰지 마세요.</p>
+
         <p>되돌릴 수 있는지는 두 가지에 달려 있습니다. 그 서비스가 <b>이전 버전을 얼마나 오래</b> 보관하는지, 그리고 <b>지운 파일을 언제까지</b> 되살릴 수 있는지. 이 두 숫자가 실제 복구 가능성을 결정합니다. 용량과 요금은 그다음입니다.</p>
 
         <h2 id="retention"><span class="h2n">2</span>실제 보관 기간은 이렇습니다</h2>
@@ -154,6 +160,8 @@
         <div class="callout">
           <p><b>표를 읽는 요령.</b> “30일”은 사고를 알아차리는 데 걸리는 시간보다 길어야 의미가 있습니다. 랜섬웨어는 며칠에 걸쳐 서서히 암호화하는 경우가 있고, 월말 마감 때나 발견되는 경우도 있습니다. 30일짜리 플랜이라면 <b>한 달에 한 번은 복원이 되는지 확인</b>하는 절차가 따로 필요합니다.</p>
         </div>
+
+        <figure class="shot"><svg viewBox="0 0 480 140" role="img" aria-label="휴지통 보관 30일 안에 발견하면 복원되고 45일 뒤에 발견하면 복원할 수 없음을 보여 주는 시간선" style="display:block;width:100%;max-width:620px;height:auto;margin:0 auto"><line x1="30" y1="70" x2="450" y2="70" stroke="var(--line)" stroke-width="4"/><line x1="40" y1="70" x2="290" y2="70" stroke="var(--ok)" stroke-width="6"/><circle cx="40" cy="70" r="8" fill="var(--muted)"/><text x="40" y="104" text-anchor="start" font-size="15" font-weight="700" fill="currentColor">삭제한 날</text><text x="40" y="126" text-anchor="start" font-size="14" font-weight="400" fill="var(--muted)">휴지통으로 이동</text><circle cx="200" cy="70" r="8" fill="var(--ok)"/><text x="200" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">20일 뒤 발견</text><text x="200" y="126" text-anchor="middle" font-size="14" font-weight="400" fill="var(--muted)">복원 가능</text><circle cx="400" cy="70" r="8" fill="var(--danger)"/><text x="400" y="104" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">45일 뒤 발견</text><text x="400" y="126" text-anchor="middle" font-size="14" font-weight="400" fill="var(--muted)">복원 불가</text><line x1="290" y1="44" x2="290" y2="86" stroke="var(--danger)" stroke-width="2" stroke-dasharray="4 4"/><text x="290" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="var(--danger)">30일: 휴지통에서 영구 삭제</text></svg><figcaption>휴지통 보관이 30일인 서비스의 예시. 이해를 돕기 위해 그린 그림입니다.</figcaption></figure>
 
         <p>업그레이드하면 보관 기간이 늘어나지만, <b>지난 기간이 소급되지는 않습니다.</b> Dropbox는 상위 플랜으로 올린 날부터 긴 기간이 시작되고, 그 전에 지운 파일은 여전히 복원되지 않습니다. 이미 지운 것이 있다면 업그레이드로 살릴 수 없다는 뜻입니다.</p>
 
@@ -215,6 +223,8 @@
         <div class="callout ok">
           <p><b>같은 파일을 두 곳에 두는 기준.</b> 클라우드와 외장하드 중 하나를 고르는 문제가 아닙니다. 중요한 파일은 <b>서로 다른 위치 두 곳</b>에 두고, 그중 하나는 랜섬웨어가 닿지 않는 곳이어야 합니다. 외장하드를 늘 연결해 두면 그것도 암호화 대상이 됩니다. 주 1회 연결해서 백업하고 분리하는 방식이 여전히 유효합니다.</p>
         </div>
+
+        <p><b>참고 문서</b> (2026년 12월 23일 확인): <a href="https://support.google.com/drive/answer/2409045?hl=ko" rel="noopener">Google Drive 고객센터: 파일 버전</a>, <a href="https://support.microsoft.com/ko-kr/onedrive/restore-deleted-files-or-folders-in-onedrive" rel="noopener">Microsoft 지원: OneDrive 삭제 파일 복원</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/robocopy" rel="noopener">Microsoft Learn: robocopy</a></p>
       </div>
 
       <section class="faq">

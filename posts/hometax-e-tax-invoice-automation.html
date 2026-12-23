@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-20">
-<meta property="article:modified_time" content="2026-12-20">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="AI·업무 자동화">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="전자세금계산서 발행·수집·대조, 어디까지 자동화할 수 있나">
@@ -37,7 +37,7 @@
   "description": "발행·수집·대조 세 단계로 나눠 자동화 지점과 사람이 확인할 지점을 구분하고, 홈택스 조회 경로와 승인번호 기준 대조 방법을 정리한 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-20",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "AI·업무 자동화",
   "keywords": "전자세금계산서, 홈택스, 승인번호, 매입매출 대조, 수정세금계산서, 세금계산서 자동화",
@@ -205,6 +205,8 @@
           </table>
         </div>
 
+        <figure class="shot"><svg viewBox="0 0 480 118" role="img" aria-label="승인번호 24자리 예시. 앞 8자리 20261201은 작성연월일, 가운데 10000001은 발급시스템 번호, 마지막 00000002는 일련번호" style="width:100%;height:auto"><rect x="1" y="6" width="156" height="48" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="79" y="37" font-size="21" font-weight="700" fill="var(--accent)" text-anchor="middle">20261201</text><text x="79" y="78" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">작성연월일</text><rect x="162" y="6" width="156" height="48" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="240" y="37" font-size="21" font-weight="700" fill="var(--ok)" text-anchor="middle">10000001</text><text x="240" y="78" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">발급시스템 번호</text><rect x="323" y="6" width="156" height="48" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="401" y="37" font-size="21" font-weight="700" fill="var(--warm)" text-anchor="middle">00000002</text><text x="401" y="78" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">일련번호</text><text x="240" y="106" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="middle">가운데 번호가 10으로 시작하면 홈택스에서 발급한 건</text></svg><figcaption>지어낸 승인번호를 세 부분으로 나눈 예시. 이해를 돕기 위해 그린 그림입니다.</figcaption></figure>
+
         <p>가운데 8자리를 보면 어느 시스템에서 발급됐는지 알 수 있습니다. 거래처가 “홈택스에서 끊었다”고 하는데 승인번호가 다른 시스템 코드로 시작하면, 전송 경로나 발급 시점을 다시 확인할 근거가 됩니다. 다툼이 생겼을 때 이 번호 하나로 대화가 정리되는 경우가 있습니다.</p>
 
         <div class="table-wrap">
@@ -221,6 +223,18 @@
         </div>
 
         <p>엑셀로 대조한다면 승인번호 열을 만들고 <code>XLOOKUP</code>이나 <code>INDEX·MATCH</code>로 장부 쪽 승인번호를 불러와 “매칭됨/없음”을 표시합니다. 매칭 안 된 행만 필터로 뽑으면 확인할 목록이 완성됩니다. 조회 수식은 <a href="excel-xlookup-vs-vlookup.html">XLOOKUP 글</a>에, 조건별 추출은 <a href="google-sheets-query-arrayformula.html">QUERY 글</a>에 정리해 두었습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-approval-number-match.webp" width="1010" height="166" loading="lazy" decoding="async" alt="홈택스 목록 네 건을 장부와 대조해 일치 두 건, 장부에 없음 한 건, 금액 다름 한 건으로 표시한 엑셀 화면"><figcaption>엑셀 2016 실제 화면. 번호와 거래처, 금액은 모두 지어낸 예시입니다.</figcaption></figure>
+
+        <p>같은 거래처, 같은 금액이 두 건 있어도 승인번호로 찾으면 장부에 빠진 한 건이 드러납니다. 위 화면의 D2에는 이 수식을 넣고 아래로 채웠습니다.</p>
+
+        <pre><code>=IF(ISNA(MATCH(A2,$F$2:$F$4,0)),"장부에 없음",IF(INDEX($G$2:$G$4,MATCH(A2,$F$2:$F$4,0))=C2,"일치","금액 다름"))</code></pre>
+
+        <p>먼저 승인번호 열을 <b>텍스트 형식</b>으로 바꿔 두어야 합니다. 엑셀은 숫자를 15자리까지만 기억해서, 일반이나 숫자 형식 칸에 24자리를 넣으면 뒷자리가 0으로 바뀝니다. 나중에 형식을 텍스트로 바꿔도 잃은 자리는 돌아오지 않습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/etax-approval-number-format.webp" width="606" height="194" loading="lazy" decoding="async" alt="같은 24자리 번호를 넣었을 때 일반 형식은 2.02612E+23, 숫자 형식은 뒷자리가 0으로, 텍스트 형식은 그대로 보이는 엑셀 화면"><figcaption>엑셀 2016 실제 화면. 같은 번호를 넣어도 텍스트 형식만 24자리가 그대로 남습니다.</figcaption></figure>
+
+        <p>텍스트로 넣었더라도 <code>COUNTIF</code>로 승인번호 중복을 세지 마세요. 위 예시에서 첫 번째 번호는 한 건뿐인데 <code>COUNTIF</code>는 2를 돌려줬습니다. 앞 15자리가 같은 번호를 같은 숫자로 보기 때문입니다. <code>=SUMPRODUCT(--($A$2:$A$5=A2))</code>로 세면 1이 나옵니다.</p>
 
         <p>수정세금계산서가 발행된 건은 원본과 수정본이 함께 조회됩니다. 대조 목록에서 수정 사유와 함께 따로 표시해 두지 않으면, 합계가 두 번 더해진 것처럼 보입니다. 수정 발행이 가능한 사유와 기한은 거래 유형에 따라 다르므로, 해당 건은 국세청 안내나 세무 대리인 확인이 필요합니다.</p>
 
@@ -259,6 +273,13 @@
         <p>발급 의무 기준은 사업자 유형과 직전 연도 공급가액에 따라 달라지고 개정도 있습니다. 블로그 글의 숫자를 그대로 적용하지 말고, 해당 사업연도 기준을 국세청에서 확인하세요.</p>
 
         <p>도구를 고를 때는 발행 기능보다 <b>내려받은 목록의 형식</b>을 먼저 보세요. 홈택스에서 내려받은 파일의 열 이름이 매달 같아야 자동 대조가 유지됩니다. 열 이름이 바뀌면 그달부터 자동 대조가 값을 못 넣습니다. 이 문제는 <a href="nocode-automation-n8n-make.html">노코드 자동화 글</a>에서 다룬 “열 이름을 함부로 바꾸지 않는다”는 규칙과 같습니다.</p>
+
+        <h2 id="source"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+
+        <p>엑셀 화면과 수식 결과는 2026년 12월 23일 윈도우용 엑셀 2016에서 지어낸 번호로 직접 확인했습니다. 발급·전송 기한은 국세청 안내를 기준으로 적었습니다.</p>
+        <ul>
+          <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=2463&amp;cntntsId=7789" rel="noopener">국세청: 전자(세금)계산서 발급시기 및 발급·전송기한</a></li>
+        </ul>
       </div>
 
       <section class="faq">

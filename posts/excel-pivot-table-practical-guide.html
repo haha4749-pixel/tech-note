@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-19">
-<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="엑셀 피벗테이블 집계가 틀어지는 이유">
@@ -37,7 +37,7 @@
   "description": "피벗테이블 합계가 맞지 않을 때 원본 데이터 형태, 새로고침과 범위, 합계 대조 순서로 원인을 좁히는 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "엑셀 피벗테이블, 집계 오류, 새로고침, 원본 범위, 합계 대조, 표 Table",
@@ -149,10 +149,18 @@
               <tr><td>날짜 형식</td><td>날짜가 문자로 입력됨</td><td>날짜 형식으로 통일</td></tr>
               <tr><td>이름 표기</td><td>같은 거래처가 띄어쓰기만 다르게 중복</td><td>표기 통일, 목록으로 관리</td></tr>
               <tr><td>소계·합계 행</td><td>원본 안에 소계가 섞임</td><td>소계 행 제거, 원본은 거래 건만</td></tr>
-              <tr><td>빈 제목 셀</td><td>머리글이 비어 있음</td><td>모든 열에 제목 지정(비면 “열1”로 자동 생성)</td></tr>
+              <tr><td>빈 제목 셀</td><td>머리글이 비어 있음</td><td>모든 열에 제목 지정(비면 “필드 이름이 잘못되었습니다” 오류로 피벗이 만들어지지 않음)</td></tr>
             </tbody>
           </table>
         </div>
+
+        <p>표의 문제 세 가지를 일부러 넣고 피벗을 만들어 봤습니다. 다온식품 금액은 문자로, 한빛상사 한 건은 뒤에 공백을 붙여 넣었고, 중간에 소계 행을 하나 섞었습니다. 금액 열에 문자가 있어 값 필드가 처음에는 개수로 잡혔고, 합계로 바꾼 결과입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/pivot-source-problems.webp" width="884" height="238" loading="lazy" decoding="async" alt="왼쪽 원본에 문자로 된 금액과 소계 행이 있고, 오른쪽 피벗에 다온식품 0, 한빛상사 두 줄, 비어 있음 445,000, 총합계 1,005,000이 나온 엑셀 화면"><figcaption>엑셀 2016 실제 화면. 총합계가 1,005,000원으로 나왔고 오류 표시는 없습니다. 지어낸 예시 자료입니다.</figcaption></figure>
+
+        <p>다온식품은 0원이 되고, 한빛상사는 두 줄로 갈라졌고, 소계 445,000원이 거래처 없는 매출처럼 더해졌습니다. 원본 세 곳을 고치고 새로 고치면 아래처럼 바뀝니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/pivot-source-fixed.webp" width="884" height="216" loading="lazy" decoding="async" alt="원본을 고친 뒤 피벗이 다온식품 120,000, 푸른유통 255,000, 한빛상사 305,000, 총합계 680,000으로 나온 엑셀 화면"><figcaption>원본을 고친 뒤 같은 피벗. 총합계 680,000원이 원본 금액 합계와 같습니다.</figcaption></figure>
 
         <p>특히 거래처명 표기가 갈라지는 경우가 흔합니다. 같은 거래처인데 이름 뒤에 공백이 붙거나 법인 표기(주)·(유)가 다르면 피벗에서는 별도 거래처로 집계됩니다. 집계 전에 이름 목록을 뽑아 중복 표기를 확인하는 절차를 넣으세요. 엑셀의 “중복 항목” 제거는 값을 지우기 때문에, 확인만 할 때는 필터나 <code>COUNTIF</code>로 세세요.</p>
 
@@ -203,6 +211,14 @@
         <p>피벗테이블을 그대로 보내면 받는 쪽에서 원본 없이 새로고침하다가 오류를 보거나, 의도하지 않은 세부 데이터까지 함께 넘어갈 수 있습니다. 외부로 보낼 때는 피벗 결과를 <b>값으로 붙여넣은 시트</b>를 따로 만들어 보내세요.</p>
 
         <p>값으로 붙여넣으면 숫자만 남고 서식과 원본 연결은 끊어집니다. 표 테두리와 숫자 형식은 다시 지정해야 하지만, 받는 사람이 원본 없이도 열어 볼 수 있습니다. 원본 파일은 내부용으로 보관하세요.</p>
+
+        <h2 id="refs"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+
+        <p>화면과 숫자는 2026년 12월 23일 윈도우용 엑셀 2016에서 예시 자료로 직접 실행한 결과입니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/get-started/create-a-pivottable-to-analyze-worksheet-data" rel="noopener">Microsoft 지원: 피벗 테이블을 만들어 워크시트 데이터 분석하기</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/refresh-pivottable-data" rel="noopener">Microsoft 지원: 피벗 테이블 데이터 새로 고침</a></li>
+        </ul>
       </div>
 
       <section class="faq">

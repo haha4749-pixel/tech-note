@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="구글시트 QUERY·ARRAYFORMULA — 수식 복사 없이 표를 굴리는 법">
@@ -37,7 +37,7 @@
   "description": "ARRAYFORMULA로 열 전체 계산을 한 수식으로 묶고, QUERY로 조건에 맞는 행을 실시간으로 뽑는 방법과 두 함수가 깨지는 자리를 정리한 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "구글시트 QUERY, ARRAYFORMULA, 스프레드시트 수식, 미수금 관리, 구글시트 자동화",
@@ -139,9 +139,11 @@
 
         <p>A열이 비어 있으면 빈칸, 아니면 수량×단가를 계산합니다. 범위를 <code>A2:A</code>처럼 끝을 열어 두면 행이 몇 개가 늘어도 수식이 따라갑니다. 중간 행의 수식이 지워지거나 덮이는 사고도 원칙적으로 사라집니다.</p>
 
-        <p>곱하는 두 범위의 <b>크기가 같아야</b> 합니다. <code>B2:B*C2:C</code>는 되지만 <code>B2:B*C2</code>는 첫 행만 계산되고 나머지가 어긋납니다. 한쪽만 범위로 두고 다른 쪽을 셀로 두는 실수가 가장 흔합니다.</p>
+        <p>곱하는 두 범위의 <b>크기가 같아야</b> 합니다. <code>B2:B*C2:C</code>는 되지만 <code>B2:B*C2</code>는 모든 행을 C2의 단가 하나로 곱합니다. 첫 행만 맞고 나머지 금액은 틀리는데 오류 표시는 나지 않습니다. 한쪽만 범위로 두고 다른 쪽을 셀로 두는 실수가 가장 흔합니다.</p>
 
         <p>처음 쓸 때 거의 모두가 걸리는 것이 <b>펼쳐지는 영역</b>입니다. F2에 이 수식을 넣으면 F2부터 아래로 결과가 쏟아집니다. 그 아래에 값이나 메모가 하나라도 있으면 구글시트는 펼치지 않고 <code>#REF!</code>를 냅니다. 오류가 난 셀에 마우스를 올리면 <code>Array result was not expanded because it would overwrite data in F37</code>처럼 <b>막고 있는 셀 주소</b>가 나옵니다. 그 셀을 비우면 바로 풀립니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/gsheets-spill.webp" width="1280" height="1071" loading="lazy" decoding="async" alt="D2 한 칸의 수식이 금액 열 전체를 채운 표와, D4에 메모를 적자 D2가 #REF! 오류로 바뀐 표"><figcaption>이해를 돕기 위해 그린 그림입니다. 이 예시는 금액 열이 D열입니다.</figcaption></figure>
 
         <div class="callout warn">
           <p><b>공유 시트에서 이 오류가 자주 나는 이유.</b> 동료 입장에서는 F열 아래가 그냥 빈칸으로 보입니다. 빈칸인 줄 알고 메모를 적으면 그 순간 표 전체가 오류로 바뀌고, 다른 사람 화면에서도 같이 깨집니다. 계산 열은 <b>보호 범위로 잠그거나</b>, 시트 맨 위에 “F열은 수식 전용” 한 줄을 적어 두는 편이 낫습니다. 데이터 탭 → 보호할 범위에서 지정할 수 있습니다.</p>
@@ -165,8 +167,12 @@
 
         <p>F열(미수금)이 0보다 큰 행만, 날짜 내림차순으로 가져옵니다. 마지막 <code>1</code>은 “첫 행이 머리글”이라는 뜻입니다. 범위를 <code>A2:F</code>처럼 머리글을 빼고 잡았다면 마지막 인자를 <code>0</code>으로 바꿉니다. 이 인자를 빼먹으면 머리글이 데이터로 섞여 정렬이 뒤집히는 일이 생깁니다.</p>
 
+        <figure class="shot"><img src="../assets/img/posts/gsheets-query-result.webp" width="1280" height="918" loading="lazy" decoding="async" alt="주문 네 건 중 미수금이 0보다 큰 두 건만 최근 날짜순으로 뽑힌 결과"><figcaption>이해를 돕기 위해 그린 예시입니다. 원본은 그대로 두고 조건에 맞는 행만 따로 보여 줍니다.</figcaption></figure>
+
         <h3>QUERY에서 가장 많이 헷갈리는 두 가지</h3>
-        <p><b>첫째, 열 이름은 시트의 열 문자가 아니라 넘긴 범위 기준입니다.</b> <code>QUERY(주문!C1:F, "SELECT C")</code>는 시트의 C열이 아니라, 범위의 세 번째 열을 가리킵니다. 범위를 옮기면 쿼리 안의 열 문자도 같이 고쳐야 합니다. 헷갈리면 <code>Col1, Col2</code>처럼 순번으로 적는 방법도 있습니다.</p>
+        <p><b>첫째, 열을 적는 방법이 두 가지입니다.</b> <code>A, B, C</code>처럼 글자로 쓰면 시트의 열을 가리킵니다. <code>QUERY(주문!C1:F, "SELECT C")</code>의 C는 시트의 C열이고, 넘긴 범위 안에서는 첫 번째 열입니다. <code>Col1, Col2</code>처럼 쓰면 범위 안의 순서를 가리킵니다. 그래서 같은 범위에서 <code>Col3</code>은 C열이 아니라 E열입니다. 원본에 열을 끼워 넣어도 따옴표 안의 글자는 저절로 바뀌지 않으니 직접 고쳐야 합니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/gsheets-query-columns.webp" width="1280" height="637" loading="lazy" decoding="async" alt="주문 시트의 C부터 F까지를 넘겼을 때 SELECT C는 거래처 열, SELECT Col3은 금액 열을 가리킨다는 표"><figcaption>이해를 돕기 위해 그린 그림입니다. 초록색이 QUERY에 넘긴 범위입니다.</figcaption></figure>
 
         <p><b>둘째, 날짜 조건입니다.</b> 문자열로 비교하면 조용히 아무것도 안 나옵니다.</p>
 
@@ -191,7 +197,7 @@ WHERE A &gt;= date '" &amp; TEXT($B$1,"yyyy-mm-dd") &amp; "'              ← �
           </table>
         </div>
 
-        <p>GROUP BY로 합계를 내면 열 이름이 <code>sum</code> 같은 기본값으로 붙습니다. 보는 사람이 바로 알 수 있게 LABEL로 정리하는 편이 낫습니다. 조건에 맞는 행이 하나도 없으면 QUERY는 빈 표가 아니라 <code>#N/A</code> 오류를 냅니다. 파일이 깨진 것처럼 보이므로 <code>IFERROR(QUERY(...), "해당 없음")</code>으로 감싸 두세요.</p>
+        <p>GROUP BY로 합계를 내면 열 이름이 <code>sum</code> 같은 기본값으로 붙습니다. 보는 사람이 바로 알 수 있게 LABEL로 정리하는 편이 낫습니다. 조건에 맞는 행이 하나도 없으면 머리글만 남거나 <code>#N/A</code> 오류가 보일 수 있습니다. 오류는 <code>IFERROR(QUERY(...), "해당 없음")</code>으로 감싸면 문구로 바뀝니다. 머리글만 남는 경우에는 이 문구가 나오지 않으니, 결과가 0건일 때 어떻게 보이는지 직접 확인해 두세요.</p>
 
         <div class="table-wrap">
           <table>
@@ -199,7 +205,7 @@ WHERE A &gt;= date '" &amp; TEXT($B$1,"yyyy-mm-dd") &amp; "'              ← �
             <thead><tr><th>하려는 일</th><th>맞는 도구</th><th>주의할 점</th></tr></thead>
             <tbody>
               <tr><td>열 전체에 같은 계산</td><td>ARRAYFORMULA</td><td>결과가 펼쳐질 아래 영역을 비워 둘 것</td></tr>
-              <tr><td>조건에 맞는 행 추출·정렬</td><td>QUERY</td><td>원본이 바뀌면 자동 반영, 열 문자는 범위 기준</td></tr>
+              <tr><td>조건에 맞는 행 추출·정렬</td><td>QUERY</td><td>원본이 바뀌면 자동 반영, 열 글자는 시트 기준</td></tr>
               <tr><td>거래처별·월별 합계</td><td>QUERY의 GROUP BY</td><td>합계 열 이름은 LABEL로 정리</td></tr>
               <tr><td>같은 표를 여러 사람이 편집</td><td>ARRAYFORMULA는 보호 범위와 함께</td><td>펼쳐진 영역에 입력하면 전체 오류</td></tr>
               <tr><td>엑셀로 제출할 파일</td><td>둘 다 부적합</td><td>값 복사본을 따로 만들 것</td></tr>
@@ -220,7 +226,7 @@ WHERE A &gt;= date '" &amp; TEXT($B$1,"yyyy-mm-dd") &amp; "'              ← �
 
         <h2 id="excel"><span class="h2n">4</span>엑셀과 주고받을 때</h2>
 
-        <p>이 두 함수는 구글시트 전용입니다. <code>.xlsx</code>로 내려받으면 ARRAYFORMULA는 배열 수식 비슷하게 변환되지만, QUERY는 엑셀에 같은 함수가 없어서 값이 굳거나 <code>#NAME?</code> 오류로 바뀝니다. 거래처에 보낼 견적서·명세서에 이 수식을 쓰고 있었다면, 보내기 전에 <b>값만 복사한 사본</b>을 따로 만들어 두세요. 수식이 살아 있는 파일을 보내면 받는 쪽에서 오류 화면을 보게 됩니다.</p>
+        <p>이 두 함수는 구글시트 전용입니다. 구글 도움말도 배열 수식은 내보낼 수 없다고 안내합니다. 특히 QUERY는 엑셀에 같은 함수가 없어서 값이 굳거나 <code>#NAME?</code> 오류로 바뀝니다. 거래처에 보낼 견적서·명세서에 이 수식을 쓰고 있었다면, 보내기 전에 <b>값만 복사한 사본</b>을 따로 만들어 두세요. 수식이 살아 있는 파일을 보내면 받는 쪽에서 오류 화면을 보게 됩니다.</p>
 
         <p>반대로 엑셀 파일을 올려서 쓰는 경우, 엑셀의 표(테이블) 기능이나 매크로는 그대로 넘어오지 않습니다. 자동화를 구글시트로 옮길 생각이라면 <a href="nocode-automation-n8n-make.html">n8n·Make 같은 도구로 시트를 읽고 쓰는 방식</a>이 먼저입니다. Apps Script까지 가면 QUERY보다 할 수 있는 일이 많아지지만, 스크립트가 멈췄을 때 알아차릴 사람이 없으면 오히려 조용히 틀립니다.</p>
 
@@ -233,6 +239,15 @@ WHERE A &gt;= date '" &amp; TEXT($B$1,"yyyy-mm-dd") &amp; "'              ← �
           <li>QUERY의 마지막 인자(머리글 수)가 범위와 맞는지 봤습니다.</li>
           <li>조건에 맞는 행이 0건일 때 화면에 무엇이 보이는지 확인했습니다.</li>
           <li>엑셀로 내려받아 열어 보고, 제출용이면 값 사본을 따로 만들었습니다.</li>
+        </ul>
+
+        <h3>확인한 방법과 참고 문서</h3>
+
+        <p>열을 적는 두 가지 방법과 배열 수식의 제한은 2026년 12월 23일 아래 공식 문서에서 확인했습니다.</p>
+        <ul>
+          <li><a href="https://support.google.com/docs/answer/3093343?hl=ko" rel="noopener">Google Docs 편집기 도움말: QUERY 함수</a></li>
+          <li><a href="https://support.google.com/docs/answer/3093275?hl=ko" rel="noopener">Google Docs 편집기 도움말: ARRAYFORMULA</a></li>
+          <li><a href="https://developers.google.com/chart/interactive/docs/querylanguage" rel="noopener">Google Charts: 쿼리 언어 설명(영문)</a></li>
         </ul>
       </div>
 

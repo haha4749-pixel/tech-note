@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="엑셀 vs 구글시트 vs 노션 — 정산·재고 관리 선택 기준">
@@ -37,7 +37,7 @@
   "description": "엑셀, 구글시트, 노션을 기능이 아니라 업무 흐름으로 비교하고 정산·재고·거래처 관리별 선택 기준과 이관 시 깨지는 지점을 정리한 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "엑셀 구글시트 차이, 노션 재고 관리, 소상공인 정산, 1인사업자 장부, 스프레드시트 비교",
@@ -133,6 +133,8 @@
 
         <p>먼저 오해 하나. 엑셀과 구글시트는 <strong>계산 도구</strong>고, 노션은 <strong>기록 도구</strong>입니다. 노션에도 표가 있고 수식이 있지만, 몇 만 행을 집계하라고 만든 제품은 아닙니다. 반대로 스프레드시트에 매뉴얼이나 회의록을 넣으면, 나중에 그 파일을 여는 사람이 없어집니다.</p>
 
+        <figure class="shot"><img src="../assets/img/posts/excelsheets-choice.webp" width="1280" height="711" loading="lazy" decoding="async" alt="숫자를 맞추는 일이면 엑셀이나 구글시트, 글과 상태를 남기는 일이면 노션으로 이어지는 선택 그림"><figcaption>이해를 돕기 위해 그린 그림입니다. 자세한 기준은 아래에서 다룹니다.</figcaption></figure>
+
         <div class="table-wrap">
           <table>
             <caption>세 도구의 성격 차이</caption>
@@ -141,7 +143,7 @@
               <tr><td>기본 성격</td><td>설치형 계산 도구</td><td>웹 기반 계산 도구</td><td>문서 + 데이터베이스</td></tr>
               <tr><td>강한 일</td><td>대량 계산, 피벗, 매크로, 외부 파일 병합</td><td>동시 편집, 공유, 버전 기록, 자동화 연동</td><td>글·표·체크리스트·일정을 한 화면에</td></tr>
               <tr><td>약한 일</td><td>여럿이 동시에 고치기, 모바일 입력</td><td>아주 무거운 계산, 복잡한 매크로</td><td>대량 집계, 복잡한 수식, 피벗</td></tr>
-              <tr><td>행 한계(참고)</td><td>시트당 1,048,576행</td><td>스프레드시트당 1,000만 셀</td><td>행 수보다 뷰·필터 성능이 먼저 걸림</td></tr>
+              <tr><td>행 한계(참고)</td><td>시트당 1,048,576행</td><td>스프레드시트당 2,000만 셀</td><td>행 수보다 뷰·필터 성능이 먼저 걸림</td></tr>
               <tr><td>오프라인</td><td>기본 동작</td><td>설정 시 제한적 동작</td><td>제한적</td></tr>
             </tbody>
           </table>
@@ -175,7 +177,7 @@
         <ul>
           <li><b>한 행에 한 거래.</b> 한 셀에 “삼겹살 3kg 외 2건”처럼 여러 건을 넣지 않습니다.</li>
           <li><b>열은 고정.</b> 날짜, 거래처, 품목코드, 수량, 단가, 공급가액, 부가세, 합계, 비고 — 순서를 바꾸지 않습니다.</li>
-          <li><b>월마다 파일을 복사.</b> 같은 시트에 계속 쌓으면 수식 범위가 어긋나고, 작년 값을 실수로 고칩니다. `2026-12_정산.xlsx`처럼 월 단위로 복사해 쓰고, 연간 요약만 따로 둡니다.</li>
+          <li><b>월마다 파일을 복사.</b> 같은 시트에 계속 쌓으면 수식 범위가 어긋나고, 작년 값을 실수로 고칩니다. <code>2026-12_정산.xlsx</code>처럼 월 단위로 복사해 쓰고, 연간 요약만 따로 둡니다.</li>
           <li><b>합계는 마지막 행이 아니라 별도 칸에.</b> 행을 추가해도 합계가 따라오도록 표 전체를 범위로 잡습니다.</li>
         </ul>
 
@@ -205,6 +207,10 @@
 
         <p>가장 흔한 실패는 <strong>현황 시트에 숫자를 직접 고치는 것</strong>입니다. 그러면 입출고 기록과 현황이 어긋나고, 어느 쪽이 맞는지 알 수 없게 됩니다. 수량이 틀렸을 때는 고치지 말고 <strong>‘조정’ 행을 하나 더 넣으세요</strong>. 기록이 남으면 나중에 원인을 찾을 수 있습니다. 이 습관이 없으면 재고는 몇 달 안에 못 믿는 숫자가 됩니다.</p>
 
+        <figure class="shot"><img src="../assets/img/posts/excelsheets-stock.webp" width="820" height="508" loading="lazy" decoding="async" alt="입출고 시트에 조정 행 -2가 추가되고 현황 시트의 현재고가 SUMIFS 수식으로 43과 8로 계산된 엑셀 화면"><figcaption>엑셀 2016 실제 화면에서 필요한 부분만 잘랐습니다. 내용은 지어낸 예시입니다.</figcaption></figure>
+
+        <p>출고와 줄어든 수량을 음수로 적으면 현재고 수식이 짧아집니다. 위 예시의 현재고는 <code>=SUMIFS(입출고!D:D,입출고!B:B,A2)</code> 하나로 나옵니다. 100에서 30과 25를 빼고, 파손 2개를 조정해 43이 됩니다.</p>
+
         <div class="callout warn">
           <p><b>재고를 노션에 두려면.</b> 품목 데이터베이스와 입출고 데이터베이스를 만들고 <b>관계형(Relation)</b>으로 연결하면 품목별 이력이 한눈에 보입니다. 다만 현재고를 자동으로 내는 <b>롤업(Rollup)</b>은 행이 쌓일수록 느려지고, 원가 계산처럼 조건이 얽히면 수식이 금방 복잡해집니다. 기록은 노션, 집계는 스프레드시트 — 이렇게 나누는 게 오래 갑니다.</p>
         </div>
@@ -230,6 +236,12 @@
           <li><b>품목코드 앞자리 0이 사라진다.</b> <code>00123</code>이 <code>123</code>이 되면 다른 품목과 겹칩니다. 코드 열은 <b>텍스트 형식</b>으로 지정하고, 이관 후 앞자리 0을 확인하세요.</li>
           <li><b>병합 셀이 행을 밀어낸다.</b> 화면에서는 예뻐도, CSV로 내보내면 첫 행에만 값이 남고 나머지는 빈칸이 됩니다. 거래처 목록처럼 눈에 잘 띄지 않는 표에서 특히 많이 생깁니다. 이관 전에 병합을 다 풀고 같은 값을 아래 행에 채워 넣으세요.</li>
         </ol>
+
+        <p>앞의 두 가지는 CSV 파일을 엑셀에서 더블클릭해 열기만 해도 생깁니다. 품목코드를 <code>00123</code>으로, 날짜를 세 가지 모양으로 적은 CSV를 열어 봤습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/excelsheets-csv-open.webp" width="780" height="365" loading="lazy" decoding="async" alt="CSV를 연 엑셀에서 00123이 123으로 바뀌고 2026.12.17과 12/17/2026은 왼쪽 정렬된 글자로 남은 화면"><figcaption>한국어 윈도우의 엑셀 2016 실제 화면. 앞자리 0이 사라졌고, 왼쪽에 붙은 두 날짜는 날짜가 아니라 글자로 들어갔습니다.</figcaption></figure>
+
+        <p>앞자리 0을 지키려면 더블클릭 대신 데이터 가져오기로 열고, 코드 열을 텍스트로 지정하세요.</p>
 
         <h3>이관 후 첫 달에 할 일</h3>
         <ul class="checklist">
@@ -269,6 +281,14 @@
         </div>
 
         <p>하나만 고르라면 <strong>정산과 재고는 스프레드시트, 기록과 문서는 노션</strong>입니다. 세 도구를 모두 잘 쓰려 하지 말고, 하나를 정해 <strong>한 달 마감을 끝까지 해 보는 것</strong>이 먼저입니다. 한 달이 돌아가면 그다음에 옮겨도 늦지 않습니다.</p>
+
+        <h3>확인한 방법과 참고 문서</h3>
+
+        <p>엑셀 화면은 2026년 12월 23일 지어낸 자료로 직접 만들었습니다. 행과 셀 한계도 같은 날 공식 문서에서 확인했습니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/excel-specifications-and-limits" rel="noopener">Microsoft 지원: Excel 사양 및 제한</a></li>
+          <li><a href="https://support.google.com/drive/answer/37603?hl=ko" rel="noopener">Google 드라이브 도움말: 저장할 수 있는 파일과 크기</a></li>
+        </ul>
       </div>
 
       <section class="faq">

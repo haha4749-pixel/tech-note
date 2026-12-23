@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-18">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 실제로 달라지는 것">
@@ -37,7 +37,7 @@
   "description": "VLOOKUP의 열 번호 문제와 #N/A 처리, 왼쪽 방향 조회까지. XLOOKUP으로 바꾸면 달라지는 점과 구버전 엑셀·구글시트에서 여전히 막히는 자리를 정리한 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "엑셀 XLOOKUP, VLOOKUP, #N/A, 열 번호, 조회 수식, 구글시트 XLOOKUP",
@@ -135,11 +135,17 @@
 
         <p>VLOOKUP은 <code>=VLOOKUP(찾을 값, 범위, 몇 번째 열, FALSE)</code> 형태입니다. 세 번째 인자가 “범위에서 몇 번째”인데, 이 숫자는 표 구조가 바뀌어도 자동으로 바뀌지 않습니다. 비고 열을 C와 D 사이에 넣으면 단가는 세 번째에서 네 번째가 되지만, 수식은 계속 세 번째를 가져옵니다.</p>
 
+        <p>실제로 단가 앞에 규격 열을 끼워 넣어 봤습니다. 수식의 숫자 3은 그대로라서, 단가 25,000원이 있던 칸에 규격 80이 들어왔습니다. 오류는 뜨지 않습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/xlookup-vlookup-column-insert.webp" width="1030" height="382" loading="lazy" decoding="async" alt="위는 VLOOKUP이 단가 25,000을 가져온 화면, 아래는 규격 열을 끼워 넣은 뒤 같은 수식이 80을 가져온 화면"><figcaption>엑셀 2016 실제 화면. 위가 삽입 전, 아래가 규격 열 삽입 후입니다. 지어낸 예시 자료입니다.</figcaption></figure>
+
         <p>XLOOKUP은 찾을 열과 가져올 열을 각각 지정합니다.</p>
 
         <pre><code>=XLOOKUP(A2, 단가표!$A:$A, 단가표!$C:$C)</code></pre>
 
         <p>단가표 중간에 열을 넣어도 <code>$C:$C</code>가 가리키는 열이 함께 밀려서 결과가 유지됩니다. 반대로 참조하던 열을 <b>삭제</b>하면 <code>#REF!</code>가 납니다. 옆 열 값을 아무 표시 없이 보여주는 것보다는 낫습니다. 틀린 단가로 나간 견적서는 회수하는 데 시간이 걸리니까요.</p>
+
+        <figure class="shot"><svg viewBox="0 0 480 168" role="img" aria-label="VLOOKUP은 세 번째 칸을 세어 규격을 가져오고, XLOOKUP은 코드 열과 단가 열을 직접 가리켜 단가를 가져온다" style="width:100%;height:auto"><text x="0" y="32" font-size="15" font-weight="700" fill="currentColor" text-anchor="start">VLOOKUP</text><rect x="110" y="10" width="88" height="34" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="154" y="32" font-size="14" font-weight="400" fill="currentColor" text-anchor="middle">코드</text><rect x="202" y="10" width="88" height="34" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="246" y="32" font-size="14" font-weight="400" fill="currentColor" text-anchor="middle">품명</text><rect x="294" y="10" width="88" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="338" y="32" font-size="14" font-weight="700" fill="var(--accent-ink)" text-anchor="middle">규격</text><rect x="386" y="10" width="88" height="34" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="430" y="32" font-size="14" font-weight="400" fill="currentColor" text-anchor="middle">단가</text><text x="110" y="66" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">왼쪽부터 세 번째 칸을 셈 → 규격을 가져옴</text><text x="0" y="122" font-size="15" font-weight="700" fill="currentColor" text-anchor="start">XLOOKUP</text><rect x="110" y="100" width="88" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="154" y="122" font-size="14" font-weight="700" fill="var(--accent-ink)" text-anchor="middle">코드</text><rect x="202" y="100" width="88" height="34" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="246" y="122" font-size="14" font-weight="400" fill="currentColor" text-anchor="middle">품명</text><rect x="294" y="100" width="88" height="34" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="338" y="122" font-size="14" font-weight="400" fill="currentColor" text-anchor="middle">규격</text><rect x="386" y="100" width="88" height="34" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="430" y="122" font-size="14" font-weight="700" fill="var(--accent-ink)" text-anchor="middle">단가</text><text x="110" y="156" font-size="14" font-weight="400" fill="var(--muted)" text-anchor="start">코드 열과 단가 열을 직접 가리킴 → 단가</text></svg><figcaption>규격 열을 끼워 넣은 뒤 두 함수가 보는 자리. 이해를 돕기 위해 그린 그림입니다.</figcaption></figure>
 
         <p>여러 열을 한 번에 가져올 수도 있습니다. 가져올 범위를 <code>단가표!$C:$E</code>처럼 잡으면 세 열이 옆으로 펼쳐집니다. 품명·단가·규격을 각각 수식으로 만들 필요가 없어집니다. 이때 펼쳐질 오른쪽 칸이 비어 있어야 하며, 값이 있으면 <code>#SPILL!</code>이 납니다. 배열 수식이 펼쳐지는 자리를 비워 두는 규칙은 <a href="google-sheets-query-arrayformula.html">구글시트 ARRAYFORMULA 글</a>에서 다룬 것과 같습니다.</p>
 
@@ -195,7 +201,7 @@
           </table>
         </div>
 
-        <p>구간 조회(<code>-1</code>, <code>1</code>)는 기준표가 오름차순으로 정렬돼 있어야 결과가 어긋나지 않습니다. VLOOKUP의 마지막 인자를 <code>TRUE</code>로 두던 방식과 같은 종류의 함정입니다. 정렬이 흐트러진 기준표에서는 엉뚱한 등급이 오류 없이 그대로 나옵니다.</p>
+        <p>VLOOKUP의 마지막 인자를 <code>TRUE</code>로 두는 구간 조회는 기준표가 오름차순으로 정렬돼 있어야 합니다. XLOOKUP에서 정렬이 필요한 것은 여섯 번째 인자에 이진 검색(<code>2</code>는 오름차순, <code>-2</code>는 내림차순)을 넣을 때입니다. 마이크로소프트 문서도 이때 정렬하지 않으면 잘못된 결과가 나온다고 안내합니다. 기본 검색 방식이라면 다섯 번째 인자에 <code>-1</code>이나 <code>1</code>을 써도 정렬 조건이 붙지 않습니다.</p>
 
         <h2 id="check"><span class="h2n">4</span>갈아타기 전에 확인할 것</h2>
 
@@ -215,6 +221,8 @@
         </div>
 
         <p>사내에서만 쓰고 다들 365를 쓴다면 바꿔도 됩니다. 거래처·외주처에 보내는 파일은 다릅니다. 상대 버전을 모르면 VLOOKUP을 그대로 두세요. 구버전에서 XLOOKUP 수식은 <code>#NAME?</code>으로 열리고, 받은 사람은 파일이 깨졌다고 생각합니다. 다시 보내면 끝나는 일이지만, “저 회사 파일은 열면 오류가 난다”는 말이 남습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/xlookup-name-error-excel2016.webp" width="870" height="184" loading="lazy" decoding="async" alt="엑셀 2016에서 XLOOKUP 수식이 든 세 칸이 모두 #NAME? 오류로 표시되고 수식 입력줄에 _xlfn.XLOOKUP이 보이는 화면"><figcaption>엑셀 2016 실제 화면. XLOOKUP이 없는 버전에서는 수식 앞에 _xlfn.이 붙고 #NAME?이 나옵니다.</figcaption></figure>
 
         <p>버전을 모를 때의 우회는 두 가지입니다. 수식을 <b>값으로 복사한 사본</b>을 보내거나, VLOOKUP·INDEX·MATCH로 남겨 둡니다. 값 사본은 상대가 금액을 고칠 수 없다는 단점이 있으니, “확인용 사본”이라고 파일명에 적어 두는 편이 오해가 적습니다.</p>
 
@@ -247,6 +255,13 @@
         </ul>
 
         <p>수식이 느려지는 문제는 함수 종류보다 범위와 개수에서 옵니다. 전체 열 참조가 수천 행에 복사돼 있거나 휘발성 함수가 섞여 있으면 XLOOKUP으로 바꿔도 빨라지지 않습니다. 그런 파일은 <a href="spreadsheet-slow-checklist.html">스프레드시트가 느려질 때 점검 순서</a>를 먼저 보세요.</p>
+
+        <h2 id="source"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+
+        <p>VLOOKUP과 #NAME? 화면은 2026년 12월 23일 윈도우용 엑셀 2016에서 직접 찍었습니다. 이 버전에는 XLOOKUP이 없어 XLOOKUP의 동작 설명은 마이크로소프트 문서를 기준으로 했습니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/functions/xlookup-function" rel="noopener">Microsoft 지원: XLOOKUP 함수</a></li>
+        </ul>
       </div>
 
       <section class="faq">

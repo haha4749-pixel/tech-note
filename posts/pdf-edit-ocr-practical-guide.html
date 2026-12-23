@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-19">
-<meta property="article:modified_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="데이터·문서 정리">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PDF 병합·분할·텍스트 추출, OCR까지 막히는 지점">
@@ -37,7 +37,7 @@
   "description": "텍스트 PDF와 스캔 PDF 구분부터 병합·분할·추출·OCR 작업별 주의점, OCR 결과 검증 항목과 개인정보 문서 처리 기준을 정리한 실무 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-19",
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "데이터·문서 정리",
   "keywords": "PDF 병합, PDF 분할, 텍스트 추출, OCR, 스캔 PDF, 개인정보 문서",
@@ -136,6 +136,10 @@
 
         <p>텍스트 PDF는 복사·검색·추출이 바로 되지만, 스캔본은 OCR(광학 문자 인식)을 거쳐야 합니다. 스캔본에 OCR을 한 번 적용해 두면 그 뒤로는 글자 선택과 검색이 됩니다. 이미 받은 파일이 스캔본이라면, 추출 도구를 바꿔 가며 시도하기 전에 OCR을 먼저 하는 편이 빠릅니다.</p>
 
+        <p>아래는 같은 견적서를 글자가 든 PDF와 이미지로 된 PDF로 각각 만들어 브라우저에서 열고 Ctrl+A를 누른 화면입니다. 겉모습은 거의 같지만 글자를 뽑아 보면 위쪽에서는 전체 내용이 나오고 아래쪽에서는 한 글자도 나오지 않았습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/pdfedit-text-vs-scan.webp" width="793" height="1092" loading="lazy" decoding="async" alt="견적서 두 장 비교. 위쪽은 전체 선택했을 때 글자마다 파란색이 붙었고 아래쪽 스캔본은 아무것도 선택되지 않았다"><figcaption>브라우저 PDF 보기의 실제 화면. 견적서 내용은 지어낸 예시입니다. 아래쪽은 스캔본을 흉내 내려고 페이지를 이미지로 바꾼 파일입니다.</figcaption></figure>
+
         <h2 id="tasks"><span class="h2n">2</span>작업별로 나누기</h2>
 
         <div class="table-wrap">
@@ -151,7 +155,9 @@
           </table>
         </div>
 
-        <p>병합할 때는 파일명 앞에 번호를 붙여 두면 순서가 꼬이지 않습니다. 탐색기 정렬은 파일명 기준이라, “1월”, “10월”, “2월”처럼 이름을 붙이면 10월이 2월보다 앞에 옵니다. 날짜를 붙일 때는 <code>2026-01</code>, <code>2026-02</code>처럼 자릿수를 맞추세요.</p>
+        <p>병합할 때는 파일명 앞에 번호를 붙여 두면 순서가 꼬이지 않습니다. 윈도우 탐색기는 숫자를 크기로 비교해서 “1월, 2월, 10월” 순서로 보여 주지만, 글자 순서로 정렬하는 프로그램에서는 10월이 2월보다 앞에 옵니다. 탐색기에서 맞던 순서가 병합 도구에서 달라질 수 있으니, 날짜를 붙일 때는 <code>2026-01</code>, <code>2026-02</code>처럼 자릿수를 맞추세요.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/pdfedit-file-order.webp" width="1280" height="666" loading="lazy" decoding="async" alt="윈도우 탐색기 순서는 1월 2월 3월 10월 11월, 글자 순서는 10월 11월 1월 2월 3월로 다르다는 비교"><figcaption>같은 파일 다섯 개의 순서 비교. 윈도우의 두 가지 정렬 방식을 실제로 돌린 결과를 그림으로 옮겼습니다.</figcaption></figure>
 
         <p>분할은 결과 파일명에 원본 페이지 범위를 남겨 두세요. 계약서 전체에서 서명 페이지만 따로 보낼 때, 파일명이 <code>계약서_p12.pdf</code>처럼 되어 있으면 나중에 원본에서 어느 부분인지 바로 찾을 수 있습니다. 페이지 번호는 PDF 뷰어에 표시되는 번호와 문서 안에 인쇄된 번호가 다를 수 있으니, 대조할 때는 인쇄된 번호를 기준으로 삼으세요.</p>
 
@@ -194,6 +200,8 @@
           </table>
         </div>
 
+        <figure class="shot"><img src="../assets/img/posts/pdfedit-ocr-mixup.webp" width="1280" height="460" loading="lazy" decoding="async" alt="1,200원이 l,2OO원으로, 250,000이 25 0,000으로 잘못 읽힌 예와 찾는 방법을 적은 표"><figcaption>이해를 돕기 위해 만든 예시입니다. 모양이 비슷한 글자와 중간 공백은 눈으로 지나치기 쉽습니다.</figcaption></figure>
+
         <p>OCR 결과를 엑셀에 붙여 넣고 바로 쓰면 안 됩니다. 위 항목만이라도 원본 이미지와 나란히 놓고 확인하면 큰 오류는 대부분 걸러집니다. 스캔할 때 해상도를 높이고(보통 300dpi 정도를 권합니다) 기울어지지 않게 놓는 것도 인식률을 올리지만, 이미 받은 파일은 어쩔 수 없으니 검증으로 걸려야 합니다.</p>
 
         <p>한글이 섞인 문서라면 OCR 언어 설정에 한글과 영문이 모두 들어 있는지 확인하세요. 영문만 설정된 상태로 돌리면 한글이 통째로 빠지거나 자모가 깨집니다. 인식 결과에 글자가 아니라 기호가 잔뜩 나오면 언어 설정을 먼저 의심하세요.</p>
@@ -209,6 +217,13 @@
         <p>PDF 편집 사고의 대부분은 원본을 덮어쓰는 데서 나옵니다. 작업 전에 원본 폴더와 작업 폴더를 나누고, 결과 파일명은 원본명 뒤에 작업 내용을 붙이는 식으로 정해 두세요. 잘못 고쳐도 원본에서 다시 시작할 수 있으면 편집 자체가 부담스럽지 않습니다.</p>
 
         <p>받은 원본은 지우지 말고 그대로 보관하세요. 특히 계약서·세금계산서처럼 나중에 근거로 써야 하는 문서는 “최종본”만 남기면, 어느 부분을 고쳤는지 설명할 수 없게 됩니다. 원본과 작업본을 함께 두는 것이 감사 대응에도 유리합니다. 보관 위치와 백업 기준은 <a href="cloud-backup-comparison-office.html">클라우드 백업 글</a>을 참고하세요.</p>
+
+        <h3>확인한 방법과 참고 문서</h3>
+
+        <p>PDF 비교와 파일 정렬은 2026년 12월 23일 윈도우 PC에서 직접 확인했습니다. 구글 드라이브로 글자를 뽑는 방법과 한계는 구글 도움말에 있습니다. 표와 열은 유지되지 않을 수 있다고 안내합니다.</p>
+        <ul>
+          <li><a href="https://support.google.com/drive/answer/176692?hl=ko" rel="noopener">Google 드라이브 도움말: PDF 및 사진 파일을 텍스트로 변환하기</a></li>
+        </ul>
       </div>
 
       <section class="faq">

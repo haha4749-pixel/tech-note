@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-22">
-<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="엑셀 조건부 서식·데이터 유효성 검사">
@@ -37,7 +37,7 @@
   "description": "데이터 유효성 검사로 드롭다운과 입력 범위를 만들고, 조건부 서식으로 이상값을 표시하는 실무 순서와 한계.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-22",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
   "keywords": "엑셀 데이터 유효성 검사, 드롭다운 목록, 조건부 서식, 규칙 관리, 잘못된 데이터에 동그라미",
@@ -145,7 +145,7 @@
             <caption>드롭다운 설정에서 자주 만지는 항목</caption>
             <thead><tr><th>설정</th><th>권장</th><th>이유</th></tr></thead>
             <tbody>
-              <tr><td>원본</td><td>별도 시트의 범위를 이름으로 참조</td><td>시트 이름을 바꿔도 참조가 끊기지 않음</td></tr>
+              <tr><td>원본</td><td>별도 시트의 범위를 이름으로 참조</td><td>여러 열에서 같은 목록을 쓸 때 범위를 한곳에서 고침</td></tr>
               <tr><td>빈 셀 무시</td><td>기본값(켜짐) 유지</td><td>아직 입력하지 않은 칸이 오류로 잡히지 않음</td></tr>
               <tr><td>셀 내 드롭다운</td><td>켜 둠</td><td>꺼 두면 목록은 살아 있지만 화살표가 보이지 않음</td></tr>
               <tr><td>입력 메시지</td><td>허용 항목과 입력 기준을 한 줄로</td><td>입력자가 규칙을 몰라도 화면에서 확인 가능</td></tr>
@@ -156,7 +156,7 @@
 
         <p>목록을 원본 칸에 직접 적는 방법은 항목이 다섯 개 이하이고 거의 바뀌지 않을 때만 씁니다. 직접 입력은 <b>255자</b>까지라 항목이 조금만 늘어도 금방 막히고, 항목에 쉼표가 들어가면 그 자체로 구분자가 되어 버립니다.</p>
 
-        <p>목록 시트를 따로 두면 관리가 쉬워집니다. 다른 시트의 범위를 원본으로 직접 지정하는 것도 되지만, 시트 이름을 바꾸는 순간 참조가 #REF!로 끊깁니다. <b>수식 &gt; 이름 관리자</b>에서 목록 범위에 이름을 붙이고 원본에 그 이름을 넣으면 시트 이름이 바뀌어도 살아 있습니다. 목록 시트는 숨겨 두되, 담당자가 바뀌어도 찾을 수 있게 시트 이름은 알아보기 쉽게 두세요.</p>
+        <p>목록 시트를 따로 두면 관리가 쉬워집니다. 다른 시트의 범위를 원본으로 직접 지정해도 됩니다. 엑셀 2016에서 목록 시트의 이름을 바꿔 보니 원본 주소도 새 이름으로 따라 바뀌었습니다. 여러 열에서 같은 목록을 쓴다면 <b>수식 &gt; 이름 관리자</b>에서 범위에 이름을 붙여 원본에 넣으세요. 항목이 늘었을 때 이름의 범위만 고치면 됩니다. 목록 시트는 숨겨 두되, 담당자가 바뀌어도 찾을 수 있게 시트 이름은 알아보기 쉽게 두세요.</p>
 
         <p>항목이 계속 늘어난다면 목록 범위를 표(<b>Ctrl+T</b>)로 만들어 두는 편이 낫습니다. 같은 시트의 표를 원본으로 잡으면 행이 늘어날 때 목록도 따라 늘어납니다. 다른 시트에 있는 표는 원래 범위에 머무르므로, 그때는 표 열을 이름으로 묶어 참조해야 합니다. 표 이름이나 구조적 참조를 원본 칸에 직접 쓰면 저장이 거부되는 경우가 있습니다.</p>
 
@@ -168,12 +168,18 @@
 
         <p>더 골치 아픈 경우도 있습니다. 셀을 복사해 <b>Ctrl+V</b>로 붙여넣으면 값과 서식, 유효성 검사 규칙이 함께 덮어써집니다. 다른 파일에서 복사한 값을 붙여넣었다면 그 셀의 드롭다운이 사라질 수 있습니다. 반대로 <b>값만</b> 붙여넣으면 규칙은 남지만 그 값은 검사를 거치지 않고 들어갑니다.</p>
 
+        <figure class="shot"><svg viewBox="0 0 480 184" role="img" aria-label="입력 방식별 유효성 검사 결과. 직접 입력은 검사를 거치고, 값만 붙여넣기와 채우기는 검사 없이 들어가고, 일반 붙여넣기는 규칙까지 덮인다" style="width:100%;height:auto"><rect x="1" y="8" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="35" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">셀에 직접 입력</text><path d="M180 30H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 25L214 30L205 35z" fill="var(--muted)"/><rect x="217" y="8" width="262" height="44" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="348" y="35" font-size="14" font-weight="700" fill="var(--ok)" text-anchor="middle">규칙 검사를 거침</text><rect x="1" y="66" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="93" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">값만 붙여넣기 · 채우기</text><path d="M180 88H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 83L214 88L205 93z" fill="var(--muted)"/><rect x="217" y="66" width="262" height="44" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="348" y="93" font-size="14" font-weight="700" fill="var(--warm)" text-anchor="middle">검사 없이 들어감, 규칙은 남음</text><rect x="1" y="124" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="151" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">Ctrl+V 붙여넣기</text><path d="M180 146H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 141L214 146L205 151z" fill="var(--muted)"/><rect x="217" y="124" width="262" height="44" rx="8" fill="var(--danger-soft)" stroke="var(--danger)"/><text x="348" y="151" font-size="14" font-weight="700" fill="var(--danger)" text-anchor="middle">검사 없이 들어감, 규칙도 덮임</text></svg><figcaption>입력 방식에 따라 달라지는 결과. 이해를 돕기 위해 그린 그림입니다.</figcaption></figure>
+
         <ul>
           <li>규칙을 옮기고 싶을 때는 <b>선택하여 붙여넣기(Ctrl+Alt+V) &gt; 유효성 검사</b>를 씁니다. 값은 그대로 두고 규칙만 복사됩니다.</li>
           <li>공용 파일에서는 입력자에게 '값으로 붙여넣기'가 아니라 '규칙이 있는 셀에 직접 입력'을 안내합니다. 안내가 길어지면 표 위에 한 줄 적어 두는 편이 낫습니다.</li>
           <li>이미 데이터가 든 셀에 나중에 규칙을 걸어도, 기존의 잘못된 값은 자동으로 알려 주지 않습니다. <b>데이터 유효성 검사 옆 화살표 &gt; 잘못된 데이터에 동그라미</b>를 누르면 조건에 맞지 않는 셀에 표시가 생깁니다. 확인이 끝나면 '유효성 표시 지우기'로 지웁니다.</li>
           <li>시트를 보호하면 유효성 검사 메뉴가 회색으로 바뀌어 손댈 수 없습니다. 입력 칸을 잠금 해제한 뒤 보호하는 순서를 지킵니다.</li>
         </ul>
+
+        <p>아래는 상태 열에 목록 규칙(진행 중, 보류, 완료)을 건 뒤 잘못된 데이터에 동그라미를 실행한 화면입니다. 이미 들어 있던 '완료함'에 빨간 원이 생겼습니다. 주황색 두 행은 '보류'를 칠하는 조건부 서식입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/cf-dv-circle-invalid.webp" width="790" height="276" loading="lazy" decoding="async" alt="엑셀 거래 현황 표에서 상태 열의 완료함 셀에 빨간 동그라미가 그려지고 보류인 두 행이 주황색으로 칠해진 화면"><figcaption>엑셀 2016 실제 화면. 지어낸 예시 자료입니다.</figcaption></figure>
 
         <h2 id="range"><span class="h2n">4</span>숫자·날짜 범위와 오류 경고</h2>
 
@@ -200,6 +206,10 @@
 
         <p>수식 규칙에서 가장 많이 틀리는 것이 <code>$</code> 위치입니다. 규칙은 선택 범위의 왼쪽 위 셀을 기준으로 쓰고 나머지 셀에 상대적으로 옮겨 적용됩니다. <code>$D2</code>는 열은 D로 고정하고 행은 따라 움직이라는 뜻이라 같은 행 전체가 D열 값을 봅니다. <code>$D$2</code>로 쓰면 모든 셀이 D2 하나만 보고, <code>D2</code>로 쓰면 셀마다 옆 열을 봅니다. 수식 칸에서 셀을 마우스로 클릭하면 절대 참조가 들어가므로, 행 번호 앞의 <code>$</code>를 지워야 합니다.</p>
 
+        <p>같은 표에 <code>$</code> 위치만 바꾼 규칙을 걸어 보면 차이가 바로 보입니다. 세 표 모두 상태가 '보류'인 행을 칠하려고 만든 것입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/cf-dollar-position.webp" width="1030" height="186" loading="lazy" decoding="async" alt="같은 네 행짜리 표 세 개. 열만 고정하면 보류 행 전체가, 행까지 고정하면 표 전체가, 고정하지 않으면 번호 칸만 칠해진 엑셀 화면"><figcaption>엑셀 2016 실제 화면. 왼쪽부터 열만 고정, 열과 행 모두 고정, 고정 없음입니다. 원하는 결과는 왼쪽뿐입니다.</figcaption></figure>
+
         <p>규칙이 여러 개 겹치면 <b>조건부 서식 &gt; 규칙 관리</b>에서 순서를 봅니다. 목록 위쪽 규칙이 먼저 적용되고, 새로 만든 규칙은 맨 위에 추가됩니다. 서로 다른 서식(하나는 글꼴 색, 하나는 채우기)은 함께 적용되고, 같은 속성이 겹치면 위쪽이 이깁니다. 규칙 관리에서 '서식 규칙 표시'를 '이 워크시트'로 바꾸면 적용 범위가 조각난 규칙까지 한 번에 보입니다. 서식 있는 셀을 복사하거나 행을 옮기면 규칙이 쪼개지기 때문에, 범위가 여러 토막으로 나뉜 규칙은 지우고 다시 거는 편이 빠릅니다.</p>
 
         <p>조건부 서식으로 칠한 색은 직접 채운 색보다 우선합니다. 손으로 배경색을 바꿨는데 화면이 그대로라면 그 셀에 규칙이 걸려 있는지 먼저 확인하세요. 표를 <b>Ctrl+T</b>로 만들어 두면 행을 추가해도 적용 범위가 함께 늘어나서, 아래쪽 행만 색이 빠지는 일이 줄어듭니다.</p>
@@ -225,6 +235,13 @@
         <p>'True일 경우 중지'는 앞선 규칙이 맞은 셀에서 아래 규칙을 아예 보지 않게 합니다. 다만 데이터 막대·색조·아이콘 집합 규칙에는 켤 수 없습니다. 규칙이 많아 파일이 느려졌다면 <a href="spreadsheet-slow-checklist.html">엑셀이 갑자기 느려졌을 때 보는 순서</a>의 점검 항목과 함께 정리하세요.</p>
 
         <p>입력 실수를 줄이는 목적이라면 유효성 검사와 조건부 서식만으로 끝내지 말고, 집계 쪽에서도 한 번 확인합니다. 상태 값이 갈라지면 피벗 합계가 조용히 틀어지는데, 그 원인은 대개 원본 표기입니다. <a href="excel-pivot-table-practical-guide.html">피벗테이블 집계가 틀어지는 이유</a>에 원본 점검 순서를 적어 두었습니다. 코드 값으로 항목을 찾아 쓰는 표라면 <a href="excel-xlookup-vs-vlookup.html">XLOOKUP과 VLOOKUP의 차이</a>도 같이 보면 좋습니다.</p>
+
+        <h2 id="source"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+
+        <p>화면은 2026년 12월 23일 윈도우용 엑셀 2016에서 예시 자료로 직접 실행해 찍었습니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/get-started/apply-data-validation-to-cells" rel="noopener">Microsoft 지원: 셀에 데이터 유효성 검사 적용</a></li>
+        </ul>
       </div>
 
       <section class="faq">

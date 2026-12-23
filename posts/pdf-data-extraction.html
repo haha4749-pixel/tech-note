@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-23">
 <meta property="article:section" content="데이터·문서 정리">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PDF 데이터 추출 실수를 줄이는 7가지 방법">
@@ -37,7 +37,7 @@
   "description": "스캔 PDF와 텍스트 PDF의 차이, 병합 셀·줄바꿈 오류, 합계 검산, 표본 검수, 버전 관리까지. PDF 표를 데이터로 옮기는 7단계.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-17",
+  "dateModified": "2026-12-23",
   "inLanguage": "ko-KR",
   "articleSection": "데이터·문서 정리",
   "keywords": "PDF 엑셀 변환, PDF 표 추출, 스캔 PDF OCR, 데이터 검증, 공급 스펙",
@@ -143,6 +143,10 @@
           <p><b>가장 먼저 할 일.</b> PDF를 열고 표의 글자를 <b>드래그해 선택</b>해 보세요. 글자가 선택되면 텍스트 PDF, 선택되지 않고 이미지처럼 통째로 잡히면 스캔 PDF입니다. 전자는 표 추출이 비교적 정확하고, 후자는 OCR을 거쳐야 하므로 검수 비중을 훨씬 높여야 합니다.</p>
         </div>
 
+        <p>첫 번째 오류는 간단한 견적서로도 나타납니다. 품명 하나가 두 줄로 적힌 견적서 PDF를 만들어 글자를 뽑았더니, 한 품목이 두 줄로 갈라지고 수량과 금액은 둘째 줄에 붙었습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/pdfdata-extracted.webp" width="1280" height="871" loading="lazy" decoding="async" alt="두 줄로 적힌 토너 카트리지 품명이 글자를 뽑은 결과에서 3번과 4번 줄로 나뉜 모습"><figcaption>글자를 뽑은 실제 결과를 보기 좋게 옮겨 적은 그림입니다. 견적서 내용은 지어낸 예시입니다.</figcaption></figure>
+
         <h2 id="step1"><span class="h2n">2</span>1단계 — 원본 상태를 먼저 기록한다</h2>
         <p>추출을 시작하기 전에 원본에 대해 네 가지만 적어 둡니다. 나중에 문제가 생겼을 때 되돌아갈 기준이 됩니다.</p>
         <ul class="checklist">
@@ -208,6 +212,10 @@
 열 검산:  =SUM(금액열) - 문서총액
 건수 검산: =COUNTA(품명열) - 원문행수</code></pre>
 
+        <figure class="shot"><img src="../assets/img/posts/pdfdata-check-excel.webp" width="880" height="440" loading="lazy" decoding="async" alt="엑셀 견적 검산 표에서 투명 테이프 행만 확인으로 표시되고 열 검산과 건수 검산은 0인 화면"><figcaption>엑셀 2016 실제 화면. 테이프 수량 30을 일부러 3으로 바꿔 넣었습니다. 내용은 지어낸 예시입니다.</figcaption></figure>
+
+        <p>이 예시에서는 금액 합계와 건수가 모두 맞아 차이가 0으로 나옵니다. 틀린 수량은 행 검산에서만 드러났습니다. 세 가지를 모두 해야 하는 이유입니다.</p>
+
         <p>합계가 맞아도 안심은 이릅니다. 두 행의 값이 서로 뒤바뀌면 합계는 그대로 맞습니다. 그래서 다음 단계가 필요합니다.</p>
 
         <h2 id="step6"><span class="h2n">7</span>6단계 — 10%는 원문과 눈으로 대조한다</h2>
@@ -254,6 +262,14 @@
           <li>행·열·건수 검산이 모두 맞습니다.</li>
           <li>10%를 원문과 대조했고, 경계 행을 포함했습니다.</li>
           <li>원본 파일명·개정 번호·페이지를 함께 남겼습니다.</li>
+        </ul>
+
+        <h3>확인한 방법과 참고 문서</h3>
+
+        <p>글자 추출과 엑셀 검산은 2026년 12월 23일 지어낸 견적서로 직접 해 봤습니다. 추출 도구에 따라 줄이 나뉘는 모양은 다를 수 있습니다.</p>
+        <ul>
+          <li><a href="https://learn.microsoft.com/ko-kr/power-query/connectors/pdf" rel="noopener">Microsoft Learn: 파워 쿼리 PDF 커넥터(여러 줄 행 처리 포함)</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/functions/round-function" rel="noopener">Microsoft 지원: ROUND 함수</a></li>
         </ul>
       </div>
 
