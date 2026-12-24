@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-17">
-<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:section" content="IT·업무환경">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="사무실 인터넷·프린터 점검 순서">
@@ -37,7 +37,7 @@
   "description": "인터넷 장애의 범위를 나누고 케이블·IP·DNS를 확인하는 순서, 공유기와 프린터 재부팅 방법, 인쇄 대기열과 스풀러 점검, 통신사에 알려 줄 정보를 정리한 현장 점검 가이드.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-17",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "inLanguage": "ko-KR",
   "articleSection": "IT·업무환경",
   "keywords": "사무실 인터넷 안됨, 프린터 안됨, 인쇄 대기열, ipconfig, 169.254, 공유기 재부팅, 스풀러",
@@ -103,10 +103,10 @@
       <header class="post-head">
         <a class="cat" href="../index.html?cat=it">IT·업무환경</a>
         <h1>사무실 인터넷·프린터가 안 될 때, 전화하기 전에 보는 순서</h1>
-        <p class="dek">“인터넷이 안 돼요”는 원인을 하나도 알려 주지 않습니다. 나만 안 되는지, 같은 방이 다 안 되는지, 프린터만 안 되는지부터 나누면 절반은 그 자리에서 풀립니다. 업체에 전화할 때 무엇을 말할지까지 적었습니다.</p>
+        <p class="dek">“인터넷이 안 돼요”는 원인을 하나도 알려 주지 않습니다. 나만 안 되는지, 같은 방이 다 안 되는지, 프린터만 안 되는지부터 나누면 절반은 그 자리에서 풀립니다. 업체에 전화할 때 무엇을 말할지까지 적었습니다. 명령으로 볼 수 있는 아홉 가지는 두 번 클릭하면 20초 안팎에 확인하고 기록을 남기는 점검 파일로 묶어 두었습니다.</p>
         <div class="post-meta">
           <time datetime="2026-12-17">2026년 12월 17일</time>
-          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><span>읽는 시간 약 14분</span>
           <span class="sep">·</span><b>테크노트 운영자</b>
         </div>
       </header>
@@ -118,6 +118,8 @@
           <li><b>케이블·전원·포트 램프</b> 같은 물리 확인이 설정보다 먼저입니다. 청소나 자리 이동 다음 날 특히 그렇습니다.</li>
           <li>프린터는 <b>인쇄 대기열에 걸린 문서 하나</b>가 뒤의 모든 인쇄를 막는 경우가 흔합니다.</li>
           <li>재부팅은 회선 장비 → 공유기 → 허브 순서로, 전원을 뽑고 10초 뒤에 켭니다. <b>초기화 버튼</b>과는 다릅니다.</li>
+          <li>ping 통계가 <b>손실 0%</b>여도 연결된 게 아닐 수 있습니다. 응답 줄에 <code>TTL=</code>이 있어야 진짜 응답입니다. 장비가 없는 주소에 직접 보내 보니 4번 모두 '받음'으로 셌습니다.</li>
+          <li>한 번 눌렀는데 두 장 나오면 프린터의 <b>인쇄 기본 설정 매수</b>를 봅니다. 사용자별로 저장돼서 내 PC만 그럴 수 있습니다.</li>
         </ul>
       </div>
 
@@ -183,6 +185,33 @@
 
         <p>회사 방화벽이 ping을 막아 두면 인터넷이 되는데도 응답이 없을 수 있습니다. 웹사이트가 열리는지도 함께 보세요.</p>
 
+        <h3>직접 해 본 결과: 장비가 없는데 '손실 0%'</h3>
+
+        <p>2026년 12월 24일, Windows 11 Pro 24H2(빌드 26100) 사무실 PC에서 같은 대역의 <b>아무 장비도 없는 주소</b>(192.168.0.201)에 ping을 보냈습니다. 화면 위쪽처럼 네 줄이 모두 '응답'으로 시작하고, 통계도 <b>받음 = 4, 손실 = 0 (0% 손실)</b>입니다. 그런데 답을 보낸 곳은 상대가 아니라 <b>내 PC(192.168.0.143)</b>이고, 내용은 '대상 호스트에 연결할 수 없습니다'입니다. 아래쪽 프린터(192.168.0.230)처럼 <code>바이트=32 시간&lt;1ms TTL=64</code>가 붙어야 진짜 응답입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/office-network-ping-zero-loss.webp" width="457" height="410" loading="lazy" decoding="async" alt="장비가 없는 주소로 보낸 ping은 내 PC가 대상 호스트에 연결할 수 없다고 답하는데도 손실 0%로 나오고, 프린터 주소는 TTL=64 응답이 오는 명령 프롬프트 화면"><figcaption>Windows 11 명령 프롬프트 실제 실행 화면(2026-12-24). 위는 장비가 없는 주소, 아래는 사무실 프린터.</figcaption></figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>같은 PC에서 재 본 ping 결과 (Windows 11 Pro 24H2, 2026-12-24)</caption>
+            <thead><tr><th>보낸 곳</th><th>화면에 나온 것</th><th>손실</th><th>종료 코드</th><th>실제</th></tr></thead>
+            <tbody>
+              <tr><td>같은 대역의 빈 주소 2곳, 기본값</td><td>내 PC의 응답: 대상 호스트에 연결할 수 없습니다 4줄</td><td>0%</td><td>0</td><td>연결 안 됨</td></tr>
+              <tr><td>같은 두 주소, <code>-w 1000</code></td><td>요청 시간 만료와 위 문구가 섞여 나옴</td><td>50%, 75%</td><td>0</td><td>연결 안 됨</td></tr>
+              <tr><td>다른 대역의 빈 주소 10.255.255.1</td><td>요청 시간이 만료되었습니다 2줄(8.9초 걸림)</td><td>100%</td><td>1</td><td>연결 안 됨</td></tr>
+              <tr><td>프린터 192.168.0.230</td><td>바이트=32 시간&lt;1ms TTL=64</td><td>0%</td><td>0</td><td>연결됨</td></tr>
+              <tr><td>8.8.8.8</td><td>시간=26ms TTL=116</td><td>0%</td><td>0</td><td>연결됨</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>같은 대역에서는 PC가 상대 장비를 찾지 못하면(주소 확인 실패) 내 PC가 직접 '연결할 수 없다'는 답을 만들고, ping은 이것도 받은 것으로 셉니다. 그래서 손실 %나 배치 파일의 <code>errorlevel</code>만 보고 '된다'고 판단하면 틀립니다. 프린터 IP가 바뀌어 옛 주소에 아무 장비도 없을 때 딱 이 화면이 나옵니다.</p>
+
+        <p>자동 점검이나 배치 파일에서는 <code>TTL=</code>이 있는 줄을 찾으세요. 빈 주소에서 아래 명령의 종료 코드는 1로 나와 '응답 없음'을 바르게 잡았습니다.</p>
+
+<pre><code>ping -n 2 192.168.0.230 | find "TTL="
+if errorlevel 1 (echo 응답 없음) else (echo 응답 있음)</code></pre>
+
         <p><code>ping 8.8.8.8</code>은 되는데 <code>ping google.com</code>이 안 되면 회선은 살아 있고 <b>DNS만</b> 문제입니다. 이 경우 브라우저에서 IP 주소로는 열리는지 확인해 보면 확실합니다. DNS 서버를 임시로 바꿔 보는 방법도 있지만, 회사에서 임의로 바꾸면 내부 시스템 이름이 안 잡히는 경우가 있으니 담당자에게 먼저 물어보세요.</p>
 
         <p>최근에 설치한 보안 프로그램이나 VPN도 의심 대상입니다. VPN을 끄고 다시 확인하고, 보안 프로그램이 네트워크를 막는 기능을 켰는지 봅니다. 프로그램을 지웠는데도 안 되면 네트워크 설정이 남아 있는 경우가 있어 재부팅이 필요합니다.</p>
@@ -207,6 +236,8 @@
               <tr><td>대기열 문서가 취소되지 않음</td><td>인쇄 스풀러 서비스 재시작, 그래도 남으면 대기열 폴더 정리</td></tr>
               <tr><td>특정 PC에서만 안 됨</td><td>그 PC의 프린터 드라이버 재설치, 프린터 IP 변경 여부</td></tr>
               <tr><td>전원은 켜졌는데 네트워크에서 안 보임</td><td>프린터 IP가 바뀌었는지, 고정 IP·주소 예약 설정 여부</td></tr>
+              <tr><td>한 번 눌렀는데 두 장씩 나옴</td><td>프린터 속성 → 인쇄 기본 설정의 매수(사용자별로 저장됨)</td></tr>
+              <tr><td>기본 프린터가 자꾸 바뀜</td><td>설정 → Bluetooth 및 장치 → 프린터 및 스캐너의 'Windows에서 기본 프린터를 관리하도록 허용'</td></tr>
             </tbody>
           </table>
         </div>
@@ -215,7 +246,150 @@
 
         <p>프린터 IP가 공유기 재부팅 때마다 바뀌면, PC들이 옛 주소로 인쇄를 보내 실패합니다. 이때는 프린터 설정에서 고정 IP를 잡거나 공유기에서 <b>주소 예약(DHCP reservation)</b>을 걸어 둡니다. 예약이 더 안전합니다. 프린터 쪽 고정 IP를 사람이 잘못 입력하면 같은 주소를 쓰는 기기와 충돌하는데, 예약은 공유기가 관리하므로 그런 사고가 적습니다.</p>
 
-        <h2 id="call"><span class="h2n">6</span>업체에 전화할 때 알려 줄 것</h2>
+        <h3>직접 확인한 것: 고장은 없는데 남아 있던 세 가지</h3>
+
+        <p>아래 6장의 점검 파일을 사무실 PC에서 돌려 보니(2026-12-24) 공유기·인터넷·프린터는 모두 응답했지만, 나중에 장애처럼 보일 수 있는 것이 세 가지 나왔습니다.</p>
+
+        <ul>
+          <li><b>기본 매수 2장.</b> 같은 프린터를 흑백·컬러 두 이름으로 설치해 두었는데, 흑백 쪽 '인쇄 기본 설정'에 매수 2가 저장돼 있었습니다. 매수를 따로 정하지 않는 프로그램(PDF를 바로 인쇄하는 자동 작업 등)은 이 값을 따라 두 장씩 냅니다. 실제로 자동 인쇄가 두 장씩 나와 원인을 찾다가 알게 된 값이고, 처음에는 대기열에 같은 문서가 두 번 걸린 줄 알았습니다. 이 값은 사용자별로 저장돼서 옆자리 PC에서는 정상으로 나옵니다.</li>
+          <li><b>프린터 없이 남은 포트.</b> 옛 프린터 주소(192.168.0.9)로 만든 TCP/IP 포트가 쓰는 프린터 없이 남아 있었습니다. 프린터를 다시 설치할 때 이 포트를 고르면 인쇄가 옛 주소로 가서 '반응 없음'이 됩니다. 포트 목록은 프린터 속성 → 포트 탭에서 보입니다.</li>
+          <li><b>스풀 폴더는 일반 권한으로 열리지 않음.</b> <code>C:\Windows\System32\spool\PRINTERS</code>를 일반 사용자 권한으로 읽으려 하니 '액세스 거부'가 나왔습니다. 위에서 말한 대기열 폴더 정리는 정말 관리자 권한이 있어야 합니다.</li>
+        </ul>
+
+        <h2 id="check-file"><span class="h2n">6</span>점검 파일로 한 번에 확인하고 기록 남기기</h2>
+
+        <p>위 순서 중 명령으로 볼 수 있는 아홉 가지를 배치 파일 하나로 묶었습니다. 두 번 클릭하면 결과를 화면에 보여 주고, 바탕 화면에 <code>점검기록_날짜_시각.txt</code>를 남깁니다. 업체에 전화할 때 이 파일을 보내면 같은 확인을 처음부터 다시 하는 일이 줄어듭니다.</p>
+
+        <p><a href="../assets/files/network-printer-check.bat" download>네트워크·프린터 점검 파일 내려받기 (bat, 5KB)</a>. 읽기만 합니다. 설정을 바꾸거나, 파일을 지우거나, 인쇄하지 않습니다. 인터넷에서 받은 bat 파일이라 Windows가 'PC 보호' 경고를 띄울 수 있습니다. 내용을 먼저 보고 싶으면 아래 전체 코드를 메모장에 붙여 넣고 <code>점검.bat</code>으로 저장해도 됩니다(인코딩은 메모장 기본값인 UTF-8).</p>
+
+        <figure class="shot"><img src="../assets/img/posts/office-network-check-file-run.webp" width="795" height="317" loading="lazy" decoding="async" alt="점검 파일을 실행해 내 PC 주소, 공유기·인터넷·이름 해석 응답, 프린터별 IP와 9100 포트·대기 문서·기본 매수, 기본 프린터, 남은 포트, 스풀러 상태를 보여 주는 명령 창"><figcaption>Windows 11 Pro 24H2에서 점검 파일을 실제로 돌린 화면(2026-12-24, 두 번 재서 16.2초·16.9초). 흑백 프린터의 기본 매수 2와 남은 포트 하나가 보입니다.</figcaption></figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>점검 파일이 보는 것과 읽는 법</caption>
+            <thead><tr><th>번호</th><th>보는 것</th><th>이렇게 나오면</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>내 PC 주소</td><td>169.254로 시작 → 공유기에서 주소를 못 받음(3장)</td></tr>
+              <tr><td>2</td><td>공유기 ping</td><td>응답 없음 → 케이블·공유기 쪽(2·4장)</td></tr>
+              <tr><td>3</td><td>8.8.8.8 ping</td><td>2는 되고 3에서 막힘 → 회선 쪽</td></tr>
+              <tr><td>4</td><td>google.com ping</td><td>3은 되고 4만 안 됨 → DNS</td></tr>
+              <tr><td>5</td><td>웹 연결(443 포트)</td><td>ping을 막아 둔 곳에서도 웹이 되는지 따로 봄</td></tr>
+              <tr><td>6</td><td>프린터별 IP·ping·9100 포트·대기 문서·기본 매수</td><td>ping은 되는데 9100이 닫힘 → 프린터의 네트워크 인쇄 설정, 대기 문서가 쌓임 → 대기열(5장), 기본 매수 2 이상 → 두 장씩 나옴</td></tr>
+              <tr><td>7</td><td>기본 프린터, 자동 관리</td><td>켜짐 → 마지막에 쓴 프린터가 기본이 됨</td></tr>
+              <tr><td>8</td><td>프린터 없이 남은 TCP/IP 포트</td><td>옛 프린터 주소. 프린터 재설치 때 고르지 않기</td></tr>
+              <tr><td>9</td><td>인쇄 스풀러 서비스</td><td>Running이 아니면 스풀러 재시작(5장)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>ping 판정은 손실 %가 아니라 <code>TTL=</code>이 있는 줄로 합니다(3장의 실험). 9100은 대부분의 네트워크 프린터가 인쇄 데이터를 받는 포트이고, 점검 파일은 연결만 해 보고 아무것도 보내지 않습니다. 기록 파일에는 <code>ipconfig /all</code> 결과(PC 이름, 장치 주소)가 들어가니 업체 외의 곳에는 올리지 마세요.</p>
+
+        <details>
+          <summary>점검 파일 전체 코드 보기</summary>
+<pre><code>@echo off
+rem ==========================================================
+rem  network-printer-check.bat  (TechNote, tested 2026-12-24, Windows 11 24H2)
+rem  Reads only: changes no settings, deletes nothing, prints nothing.
+rem  Writes one text file to the Desktop (or to the folder given as %%1).
+rem  Everything after the PS-START marker line is PowerShell. Save as UTF-8.
+rem ==========================================================
+title Network and printer check
+if not "%~1"=="" set "TN_OUT=%~1"
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -Command "$s=Get-Content -LiteralPath '%~f0' -Encoding UTF8 -Raw; $i=$s.IndexOf('#'+'PS-START'); Invoke-Expression $s.Substring($i)"
+pause
+exit /b
+
+#PS-START
+$ErrorActionPreference = 'SilentlyContinue'
+$outDir = $env:TN_OUT; $where = '지정한 폴더'
+if (-not $outDir) { $outDir = [Environment]::GetFolderPath('Desktop'); $where = '바탕 화면' }
+$fileName = '점검기록_' + (Get-Date -Format 'yyyyMMdd_HHmm') + '.txt'
+$log = New-Object System.Collections.Generic.List[string]
+function Say($t) { Write-Host $t; $log.Add($t) }
+function Rec($title, $lines) { $log.Add(''); $log.Add('===== ' + $title + ' ====='); foreach ($l in $lines) { $log.Add([string]$l) } }
+
+$log.Add('네트워크·프린터 점검 기록 ' + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
+$log.Add('읽기만 해서 만든 기록입니다. 설정은 바꾸지 않았습니다.')
+Write-Host ''
+Write-Host ' 네트워크·프린터 점검 (읽기만 합니다. 보통 20초, 끊긴 곳이 있으면 1분쯤)'
+Write-Host (' ' + ('-' * 56))
+
+# [1] 내 PC 주소
+$cfg = Get-NetIPConfiguration | Where-Object IPv4DefaultGateway | Select-Object -First 1
+$myIp = '없음'; $gwIp = ''
+if ($cfg) { $myIp = $cfg.IPv4Address[0].IPAddress; $gwIp = $cfg.IPv4DefaultGateway.NextHop }
+Say (' [1] 내 PC 주소 ' + $myIp + '  (169.254로 시작하면 주소를 못 받은 것)')
+Rec 'ipconfig /all' (ipconfig /all)
+
+# [2]~[4] ping: 손실 %나 종료 코드가 아니라 TTL= 이 있는 줄로 판정합니다
+function PingCheck($label, $target) {
+  if (-not $target) { Say (' ' + $label + ' : 확인할 주소 없음'); return }
+  $r = @(ping -n 4 $target)
+  $state = '응답 없음'
+  if (@($r -match 'TTL=').Count -gt 0) { $state = '응답 있음' }
+  Say (' ' + $label + ' ' + $target + ' : ' + $state)
+  Rec ($label + ' ' + $target) $r
+}
+PingCheck '[2] 공유기' $gwIp
+PingCheck '[3] 인터넷(숫자 주소)' '8.8.8.8'
+PingCheck '[4] 이름 해석' 'google.com'
+
+# [5] ping을 막는 곳도 있으니 웹 연결(443)을 따로 봅니다
+function PortCheck($hostName, $port, $ms) {
+  $c = New-Object Net.Sockets.TcpClient
+  try { if ($c.ConnectAsync($hostName, $port).Wait($ms)) { return '열림' } else { return '응답 없음' } } catch { return '닫힘' } finally { $c.Close() }
+}
+$web = PortCheck 'www.google.com' 443 3000
+Say (' [5] 웹 연결 www.google.com:443 : ' + $web)
+
+# [6] 프린터: 네트워크 프린터는 IP·ping·인쇄 포트 9100, 모든 프린터는 대기 문서·기본 매수
+Say ' [6] 프린터'
+$portIp = @{}
+Get-PrinterPort | ForEach-Object { if ($_.PrinterHostAddress) { $portIp[$_.Name] = $_.PrinterHostAddress } }
+$perUser = Get-ItemProperty 'HKCU:\Printers\DevModePerUser'
+$printers = @(Get-Printer)
+foreach ($p in $printers) {
+  $pIp = $portIp[$p.PortName]
+  $copies = 1
+  $dm = $perUser.($p.Name)
+  if ($dm -is [byte[]] -and $dm.Length -gt 88) { $copies = [BitConverter]::ToInt16($dm, 86) }
+  $jobs = @(Get-PrintJob -PrinterName $p.Name).Count
+  $warn = ''
+  if ($copies -gt 1) { $warn = '  ※ 한 번에 ' + $copies + '장' }
+  if ($pIp) {
+    $pg = '없음'
+    if (@(ping -n 2 $pIp) -match 'TTL=') { $pg = '응답' }
+    $raw = PortCheck $pIp 9100 2000
+    Say ('      ' + $p.Name + ' : ' + $pIp + '  ping ' + $pg + ' / 9100 ' + $raw + ' / 대기 ' + $jobs + '건 / 기본 매수 ' + $copies + $warn)
+  } elseif ($jobs -gt 0 -or $copies -gt 1) {
+    Say ('      ' + $p.Name + ' : 대기 ' + $jobs + '건 / 기본 매수 ' + $copies + $warn)
+  }
+}
+Rec '프린터 목록' ($printers | Select-Object Name, PortName, DriverName, PrinterStatus | Format-Table -AutoSize | Out-String -Width 200)
+
+# [7] 기본 프린터와 'Windows가 기본 프린터 관리' 설정
+$def = (Get-CimInstance Win32_Printer | Where-Object Default).Name
+$mode = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Windows').LegacyDefaultPrinterMode
+$manage = '켜짐(마지막에 쓴 프린터가 기본이 됨)'
+if ($mode -eq 1) { $manage = '꺼짐' }
+Say (' [7] 기본 프린터 ' + $def + ' / Windows가 기본 프린터 관리: ' + $manage)
+
+# [8] 프린터가 연결되지 않은 TCP/IP 포트(옛 프린터 주소가 남은 것)
+$used = $printers.PortName
+$left = @(Get-PrinterPort | Where-Object { $_.PrinterHostAddress -and ($used -notcontains $_.Name) })
+if ($left.Count) { Say (' [8] 프린터 없이 남은 TCP/IP 포트 ' + $left.Count + '개: ' + (($left | ForEach-Object { $_.Name + ' (' + $_.PrinterHostAddress + ')' }) -join ', ')) }
+else { Say ' [8] 프린터 없이 남은 TCP/IP 포트: 없음' }
+
+# [9] 인쇄 스풀러
+Say (' [9] 인쇄 스풀러 서비스: ' + (Get-Service Spooler).Status + '  (Running이 정상)')
+
+$log | Out-File -LiteralPath (Join-Path $outDir $fileName) -Encoding UTF8
+Write-Host (' ' + ('-' * 56))
+Write-Host (' 기록 파일: ' + $fileName + '  (저장 위치: ' + $where + ')')
+Write-Host ''</code></pre>
+        </details>
+
+        <h2 id="call"><span class="h2n">7</span>업체에 전화할 때 알려 줄 것</h2>
 
         <p>여기까지 해도 안 되면 전화합니다. 이때 “안 돼요”만 말하면 상대도 같은 확인을 처음부터 다시 시킵니다. 아래를 정리해서 전달하면 통화가 짧아집니다.</p>
 
@@ -225,13 +399,13 @@
           <li>유선·무선 중 어느 쪽이 안 되는지</li>
           <li>공유기·모뎀의 램프 상태(전원·인터넷 표시가 켜졌는지, 깜빡이는지)</li>
           <li>재부팅을 했는지, 했다면 순서와 시각</li>
-          <li><code>ipconfig</code> 결과의 IP 대역(예: 192.168.0.x, 169.254.x.x)</li>
+          <li><code>ipconfig</code> 결과의 IP 대역(예: 192.168.0.x, 169.254.x.x). 점검 파일을 돌렸다면 그 기록 파일</li>
           <li>회선 번호나 계약자 이름(통신사 장애 접수에 필요)</li>
         </ul>
 
         <p>전화할 때는 가능하면 장비 앞에서 거는 게 좋습니다. 상대가 “지금 램프가 어떤 색이냐”고 물으면 바로 답할 수 있고, 안내에 따라 바로 조작할 수 있습니다.</p>
 
-        <h2 id="log"><span class="h2n">7</span>끝나면 한 줄 남깁니다</h2>
+        <h2 id="log"><span class="h2n">8</span>끝나면 한 줄 남깁니다</h2>
 
         <p>같은 장애가 반복되는지 알아야 장비를 바꿀지 판단할 수 있습니다. 날짜, 증상, 원인, 조치만 적어 두면 됩니다. 노션 표나 시트 한 장이면 충분하고, 3개월치가 쌓이면 “이 공유기는 한 달에 한 번씩 재부팅해야 한다” 같은 패턴이 보입니다. 그때가 교체를 검토할 시점입니다.</p>
 
@@ -241,11 +415,19 @@
 
         <p>장비를 새로 들일 때는 <a href="it-security-checklist.html">IT 보안 체크리스트</a>의 기본 설정(관리자 비밀번호 변경, 펌웨어 업데이트)을 같이 해 두세요. 공유기 초기 비밀번호를 그대로 두는 곳이 아직 많습니다. 백업 장비를 함께 점검할 생각이라면 <a href="cloud-backup-comparison-office.html">클라우드 백업 선택 기준</a>도 같이 보시면 됩니다.</p>
 
-        <p><b>참고 문서</b> (2026년 12월 23일 확인): <a href="https://support.microsoft.com/ko-kr/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows" rel="noopener">Microsoft 지원: 프린터 연결과 인쇄 문제</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ping" rel="noopener">Microsoft Learn: ping</a></p>
+        <p><b>참고 문서</b> (2026년 12월 24일 확인): <a href="https://support.microsoft.com/ko-kr/windows/hardware/printer/fix-printer-connection-and-printing-problems-in-windows" rel="noopener">Microsoft 지원: 프린터 연결과 인쇄 문제</a>, <a href="https://support.microsoft.com/ko-kr/windows/hardware/printer/set-a-default-printer-in-windows" rel="noopener">Microsoft 지원: Windows에서 기본 프린터 설정</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ping" rel="noopener">Microsoft Learn: ping</a>, <a href="https://learn.microsoft.com/ko-kr/windows-server/administration/windows-commands/ipconfig" rel="noopener">Microsoft Learn: ipconfig</a></p>
       </div>
 
       <section class="faq">
         <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>ping은 손실 0%인데 프린터로 인쇄가 안 됩니다.</summary>
+          <div class="a"><p>응답 줄을 보세요. <code>TTL=</code> 없이 '대상 호스트에 연결할 수 없습니다'만 있으면 그 주소에 장비가 없는 것입니다. 프린터 IP가 바뀐 경우가 많으니 프린터 화면이나 설정 보고서에서 지금 IP를 확인하고, 프린터 속성의 포트를 그 주소로 고칩니다.</p></div>
+        </details>
+        <details>
+          <summary>한 장만 인쇄했는데 두 장씩 나옵니다.</summary>
+          <div class="a"><p>프린터 속성의 인쇄 기본 설정에서 매수를 확인하세요. 이 값은 사용자별로 저장돼서 같은 프린터라도 내 PC에서만 두 장씩 나올 수 있습니다. 점검 파일의 6번 줄에 프린터별 기본 매수가 나옵니다.</p></div>
+        </details>
         <details>
           <summary>공유기를 자주 재부팅해야 인터넷이 됩니다. 정상인가요?</summary>
           <div class="a"><p>정상 신호는 아닙니다. 발열, 노후, 접속 기기 수 초과가 원인일 수 있습니다. 반복되면 펌웨어를 먼저 확인하고, 그래도 같으면 장비 교체를 검토하세요.</p></div>
@@ -286,7 +468,7 @@
       <div class="toc toc-side" data-toc aria-label="목차"></div>
       <div class="aside-card">
         <h3>이 글의 도구</h3>
-        <p>윈도우 네트워크 설정 · 인쇄 스풀러 · 공유기 관리 화면</p>
+        <p>윈도우 네트워크 설정 · 인쇄 스풀러 · 공유기 관리 화면 · <a href="../assets/files/network-printer-check.bat" download>점검 파일(bat)</a></p>
         <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
       </div>
     </aside>
