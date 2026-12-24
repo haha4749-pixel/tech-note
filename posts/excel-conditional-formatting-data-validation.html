@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>엑셀 조건부 서식과 데이터 유효성 검사, 막는 쪽과 보여 주는 쪽 | 테크노트</title>
-<meta name="description" content="데이터 유효성 검사로 드롭다운과 입력 범위를 만들고 조건부 서식으로 이상값을 표시하는 순서. 복사·붙여넣기로 규칙이 뚫리는 지점과 이미 입력된 값을 점검하는 방법까지 정리했습니다.">
+<meta name="description" content="데이터 유효성 검사로 드롭다운과 입력 범위를 만들고 조건부 서식으로 이상값을 표시하는 순서. 복사·붙여넣기로 규칙이 뚫리는 지점, 글자 날짜와 16자리 번호에서 조건부 서식이 틀리는 경우를 엑셀 2016에서 직접 확인하고 함정 5개를 넣은 실습 파일과 함께 정리했습니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://technotehq.com/posts/excel-conditional-formatting-data-validation.html">
 <meta property="og:type" content="article">
@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
 <meta property="og:locale" content="ko_KR">
 <meta property="article:published_time" content="2026-12-22">
-<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-24">
 <meta property="article:section" content="엑셀·시트·노션">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="엑셀 조건부 서식·데이터 유효성 검사">
@@ -37,10 +37,10 @@
   "description": "데이터 유효성 검사로 드롭다운과 입력 범위를 만들고, 조건부 서식으로 이상값을 표시하는 실무 순서와 한계.",
   "image": "https://technotehq.com/assets/img/og-default.png",
   "datePublished": "2026-12-22",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-24",
   "inLanguage": "ko-KR",
   "articleSection": "엑셀·시트·노션",
-  "keywords": "엑셀 데이터 유효성 검사, 드롭다운 목록, 조건부 서식, 규칙 관리, 잘못된 데이터에 동그라미",
+  "keywords": "엑셀 데이터 유효성 검사, 드롭다운 목록, 드롭다운 붙여넣기, 조건부 서식, 중복 값, 16자리, 글자 날짜, 규칙 관리, 잘못된 데이터에 동그라미",
   "author": {"@type": "Person", "name": "테크노트 운영자", "url": "https://technotehq.com/about.html"},
   "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://technotehq.com/"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://technotehq.com/posts/excel-conditional-formatting-data-validation.html"}
@@ -106,7 +106,7 @@
         <p class="dek">여러 사람이 같은 파일에 입력하는 순간 '완료'와 '완료함'과 'done'이 섞입니다. 데이터 유효성 검사는 입력 단계에서 값을 막고, 조건부 서식은 이미 들어온 값 중 이상한 것을 눈에 띄게 합니다. 둘 다 뚫리는 지점이 있어서 함께 걸어야 합니다.</p>
         <div class="post-meta">
           <time datetime="2026-12-22">2026년 12월 22일</time>
-          <span class="sep">·</span><span>읽는 시간 약 9분</span>
+          <span class="sep">·</span><span>읽는 시간 약 13분</span>
           <span class="sep">·</span><b>테크노트 운영자</b>
         </div>
       </header>
@@ -115,10 +115,12 @@
         <h2>한 줄 요약</h2>
         <ul>
           <li>데이터 유효성 검사는 <b>입력 단계에서 값</b>을 막고, 조건부 서식은 <b>이미 들어온 값</b>을 눈에 띄게 합니다.</li>
-          <li>목록 원본은 별도 시트에 두고 이름을 붙여 참조합니다. 직접 입력 목록은 <b>255자</b>까지만 됩니다.</li>
+          <li>목록 원본은 별도 시트에 두고 이름을 붙여 참조합니다. 다른 시트의 표를 주소로 잡으면 표에 항목을 추가해도 <b>목록이 늘지 않았습니다</b>. 직접 입력 목록은 <b>255자</b>까지만 됩니다.</li>
           <li>유효성 검사는 <b>직접 입력할 때만</b> 동작합니다. 붙여넣기와 채우기 핸들은 그대로 통과합니다.</li>
           <li>기본 붙여넣기는 값과 함께 유효성 검사 규칙까지 덮어써서 <b>드롭다운이 사라질 수</b> 있습니다.</li>
           <li>행 전체 강조는 수식 규칙에서 열만 고정합니다. <code>=$D2="보류"</code> 처럼 씁니다.</li>
+          <li>엑셀 2016에서 해 보니 <b>'중복 값' 규칙과 COUNTIF는 끝자리만 다른 16자리 주문번호를 중복으로 칠했고</b>, '2026.12.01'처럼 글자로 들어온 날짜에는 기한 초과 색이 붙지 않았습니다.</li>
+          <li>함정 다섯 개를 넣은 <a href="#practice">실습 파일(xlsx)</a>로 직접 고쳐 볼 수 있습니다. 고치면 잘못된 데이터 동그라미가 8개에서 0개가 됩니다.</li>
         </ul>
       </div>
 
@@ -154,11 +156,27 @@
           </table>
         </div>
 
-        <p>목록을 원본 칸에 직접 적는 방법은 항목이 다섯 개 이하이고 거의 바뀌지 않을 때만 씁니다. 직접 입력은 <b>255자</b>까지라 항목이 조금만 늘어도 금방 막히고, 항목에 쉼표가 들어가면 그 자체로 구분자가 되어 버립니다.</p>
+        <p>목록을 원본 칸에 직접 적는 방법은 항목이 다섯 개 이하이고 거의 바뀌지 않을 때만 씁니다. 직접 입력은 <b>255자</b>까지라 항목이 조금만 늘어도 금방 막히고, 항목에 쉼표가 들어가면 그 자체로 구분자가 되어 버립니다. 매크로로는 더 긴 목록도 들어갑니다. 엑셀 2016에서 매크로로 259자 목록을 넣으니 오류 없이 저장까지 됐지만, 그 파일은 다시 열리지 않았습니다. 254자로 만든 파일은 정상으로 열렸습니다. 항목이 많으면 처음부터 목록 시트에 적으세요.</p>
 
         <p>목록 시트를 따로 두면 관리가 쉬워집니다. 다른 시트의 범위를 원본으로 직접 지정해도 됩니다. 엑셀 2016에서 목록 시트의 이름을 바꿔 보니 원본 주소도 새 이름으로 따라 바뀌었습니다. 여러 열에서 같은 목록을 쓴다면 <b>수식 &gt; 이름 관리자</b>에서 범위에 이름을 붙여 원본에 넣으세요. 항목이 늘었을 때 이름의 범위만 고치면 됩니다. 목록 시트는 숨겨 두되, 담당자가 바뀌어도 찾을 수 있게 시트 이름은 알아보기 쉽게 두세요.</p>
 
-        <p>항목이 계속 늘어난다면 목록 범위를 표(<b>Ctrl+T</b>)로 만들어 두는 편이 낫습니다. 같은 시트의 표를 원본으로 잡으면 행이 늘어날 때 목록도 따라 늘어납니다. 다른 시트에 있는 표는 원래 범위에 머무르므로, 그때는 표 열을 이름으로 묶어 참조해야 합니다. 표 이름이나 구조적 참조를 원본 칸에 직접 쓰면 저장이 거부되는 경우가 있습니다.</p>
+        <p>항목이 계속 늘어난다면 목록 범위를 표(<b>Ctrl+T</b>)로 만들어 두는 편이 낫습니다. 다만 원본을 어떻게 적느냐에 따라 결과가 갈립니다. 엑셀 2016에서 세 항목짜리 표에 '취소'를 한 줄 추가하고 원본 주소가 어떻게 바뀌는지 봤습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>목록 표에 한 줄 추가했을 때 드롭다운 원본 (엑셀 2016, 2026-12-24)</caption>
+            <thead><tr><th>원본에 적은 것</th><th>한 줄 추가 후</th><th>'취소' 입력</th></tr></thead>
+            <tbody>
+              <tr><td>같은 시트의 표 범위 <code>=$H$2:$H$4</code></td><td><code>=$H$2:$H$5</code>로 늘어남</td><td>통과</td></tr>
+              <tr><td>다른 시트의 표 범위 <code>=목록!$A$2:$A$4</code></td><td><b>그대로</b></td><td><b>규칙에 안 맞음</b></td></tr>
+              <tr><td>그 범위에 붙인 이름 <code>=상태목록</code></td><td>이름이 <code>=목록!$A$2:$A$5</code>로 늘어남</td><td>통과</td></tr>
+              <tr><td>구조적 참조 <code>=상태표[상태]</code></td><td colspan="2">원본 칸에 넣는 순간 거부됨</td></tr>
+              <tr><td><code>=INDIRECT("상태표[상태]")</code></td><td colspan="2">들어가고 '취소'도 통과</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>목록을 다른 시트에 둔다면 이름을 거쳐 참조하는 것이 가장 간단합니다. <b>수식 &gt; 이름 관리자</b>에서 표의 데이터 범위(머리글 아래부터 끝까지)에 이름을 붙이고, 원본에는 <code>=상태목록</code>처럼 이름만 적습니다. 이름이 표 범위 전체를 가리키고 있어야 표가 늘 때 같이 늘어납니다.</p>
 
         <p>목록을 고쳐도 이미 입력된 값은 자동으로 바뀌지 않습니다. '진행'을 '진행 중'으로 바꿨다면 기존 데이터도 찾아 바꿔야 필터와 집계가 맞습니다. 병합된 셀에는 규칙이 왼쪽 위 한 칸에만 걸리므로, 입력 칸을 병합해 두었다면 병합을 풀고 규칙을 다시 거는 편이 안전합니다.</p>
 
@@ -167,6 +185,29 @@
         <p>규칙을 걸어 두었는데도 목록에 없는 값이 들어와 있다면 대부분 입력 방식이 다릅니다. 유효성 검사는 키보드로 새로 입력할 때만 동작하고, 복사해서 붙여넣거나 채우기 핸들로 끌어 채운 값에는 오류 메시지가 뜨지 않습니다.</p>
 
         <p>더 골치 아픈 경우도 있습니다. 셀을 복사해 <b>Ctrl+V</b>로 붙여넣으면 값과 서식, 유효성 검사 규칙이 함께 덮어써집니다. 다른 파일에서 복사한 값을 붙여넣었다면 그 셀의 드롭다운이 사라질 수 있습니다. 반대로 <b>값만</b> 붙여넣으면 규칙은 남지만 그 값은 검사를 거치지 않고 들어갑니다.</p>
+
+        <p>엑셀 2016에서 상태 열(목록: 진행 중, 보류, 완료)에 규칙이 없는 칸의 '완료함'을 여러 방법으로 넣고, 그 칸의 규칙이 어떻게 됐는지 확인했습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>목록 밖 값 '완료함'을 넣는 방법별 결과 (엑셀 2016, 2026-12-24)</caption>
+            <thead><tr><th>넣은 방법</th><th>값</th><th>그 칸의 규칙</th></tr></thead>
+            <tbody>
+              <tr><td>복사 후 붙여넣기(Ctrl+V)</td><td>들어감</td><td><b>지워짐</b>(드롭다운도 사라짐)</td></tr>
+              <tr><td>선택하여 붙여넣기 &gt; 값</td><td>들어감</td><td>남음, 동그라미 대상</td></tr>
+              <tr><td>규칙 없는 칸에서 채우기 핸들로 끌기</td><td>들어감</td><td><b>지워짐</b></td></tr>
+              <tr><td>규칙 있는 칸('보류')에서 끌기</td><td>들어감</td><td>원본 칸 규칙이 복사됨</td></tr>
+              <tr><td>선택하여 붙여넣기 &gt; 유효성 검사(규칙만)</td><td>그대로</td><td>다시 생김, 동그라미 대상</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>채우기는 값과 함께 원본 칸의 규칙을 그대로 복사합니다. 같은 열 안에서 끌면 규칙이 남지만, 규칙이 없는 칸에서 끌어오면 규칙까지 지워집니다. 규칙이 지워진 칸은 동그라미 검사에도 잡히지 않으니, <b>홈 &gt; 찾기 및 선택 &gt; 데이터 유효성 검사</b>로 규칙이 걸린 칸을 선택해 보고 빈 곳이 있는지 확인하세요. Microsoft 문서도 복사하거나 채운 데이터에는 메시지가 나오지 않는다고 적고 있고, 막으려면 채우기 핸들과 셀 끌어서 놓기를 끈 뒤 시트를 보호하라고 안내합니다.</p>
+
+        <p>붙여넣기로 들어온 값은 결국 수식으로 찾는 수밖에 없습니다. 옆에 확인 열을 하나 두면 동그라미를 누르지 않아도 늘 보입니다. 규칙이 지워진 칸도 잡습니다.</p>
+
+<pre><code>상태 확인 (F2, 상태목록 = 목록 범위 이름)
+=IF(C2="","",IF(COUNTIF(상태목록,C2)=0,"목록에 없음",""))</code></pre>
 
         <figure class="shot"><svg viewBox="0 0 480 184" role="img" aria-label="입력 방식별 유효성 검사 결과. 직접 입력은 검사를 거치고, 값만 붙여넣기와 채우기는 검사 없이 들어가고, 일반 붙여넣기는 규칙까지 덮인다" style="width:100%;height:auto"><rect x="1" y="8" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="35" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">셀에 직접 입력</text><path d="M180 30H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 25L214 30L205 35z" fill="var(--muted)"/><rect x="217" y="8" width="262" height="44" rx="8" fill="var(--ok-soft)" stroke="var(--ok)"/><text x="348" y="35" font-size="14" font-weight="700" fill="var(--ok)" text-anchor="middle">규칙 검사를 거침</text><rect x="1" y="66" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="93" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">값만 붙여넣기 · 채우기</text><path d="M180 88H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 83L214 88L205 93z" fill="var(--muted)"/><rect x="217" y="66" width="262" height="44" rx="8" fill="var(--warm-soft)" stroke="var(--warm)"/><text x="348" y="93" font-size="14" font-weight="700" fill="var(--warm)" text-anchor="middle">검사 없이 들어감, 규칙은 남음</text><rect x="1" y="124" width="176" height="44" rx="8" fill="var(--panel)" stroke="var(--line)"/><text x="89" y="151" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">Ctrl+V 붙여넣기</text><path d="M180 146H207" stroke="var(--muted)" stroke-width="2"/><path d="M205 141L214 146L205 151z" fill="var(--muted)"/><rect x="217" y="124" width="262" height="44" rx="8" fill="var(--danger-soft)" stroke="var(--danger)"/><text x="348" y="151" font-size="14" font-weight="700" fill="var(--danger)" text-anchor="middle">검사 없이 들어감, 규칙도 덮임</text></svg><figcaption>입력 방식에 따라 달라지는 결과. 이해를 돕기 위해 그린 그림입니다.</figcaption></figure>
 
@@ -197,9 +238,10 @@
             <thead><tr><th>패턴</th><th>수식 예</th><th>주의</th></tr></thead>
             <tbody>
               <tr><td>상태가 '보류'인 행 전체</td><td><code>=$D2="보류"</code></td><td>열만 고정. 행 번호에 $를 붙이면 표 전체가 한 값만 봄</td></tr>
-              <tr><td>기한이 지난 미완료 행</td><td><code>=AND($F2&lt;TODAY(),$G2&lt;&gt;"완료")</code></td><td>날짜가 문자로 들어 있으면 비교가 안 됨</td></tr>
-              <tr><td>중복 입력된 값</td><td><code>=COUNTIF($A:$A,$A2)&gt;1</code></td><td>중복 값 규칙보다 범위를 직접 통제할 수 있음</td></tr>
-              <tr><td>필수 열이 빈 행</td><td><code>=$C2=""</code></td><td>수식으로 채운 빈 문자열도 빈 것으로 잡힘</td></tr>
+              <tr><td>기한이 지난 미완료 행</td><td><code>=AND($F2&lt;TODAY(),$G2&lt;&gt;"완료")</code></td><td>날짜가 글자로 들어 있으면 색이 안 붙음(아래 확인)</td></tr>
+              <tr><td>중복 입력된 값</td><td><code>=COUNTIF($A:$A,$A2)&gt;1</code></td><td>16자리 이상 번호는 앞 15자리만 같아도 중복으로 칠함</td></tr>
+              <tr><td>긴 번호의 중복</td><td><code>=SUMPRODUCT(--($A$2:$A$500=$A2))&gt;1</code></td><td>글자를 그대로 비교. 범위는 실제 행까지만</td></tr>
+              <tr><td>필수 열이 빈 행</td><td><code>=$C2=""</code></td><td>수식으로 채운 빈 문자열도 빈 것으로 잡힘(ISBLANK는 못 잡음)</td></tr>
             </tbody>
           </table>
         </div>
@@ -212,9 +254,65 @@
 
         <p>규칙이 여러 개 겹치면 <b>조건부 서식 &gt; 규칙 관리</b>에서 순서를 봅니다. 목록 위쪽 규칙이 먼저 적용되고, 새로 만든 규칙은 맨 위에 추가됩니다. 서로 다른 서식(하나는 글꼴 색, 하나는 채우기)은 함께 적용되고, 같은 속성이 겹치면 위쪽이 이깁니다. 규칙 관리에서 '서식 규칙 표시'를 '이 워크시트'로 바꾸면 적용 범위가 조각난 규칙까지 한 번에 보입니다. 서식 있는 셀을 복사하거나 행을 옮기면 규칙이 쪼개지기 때문에, 범위가 여러 토막으로 나뉜 규칙은 지우고 다시 거는 편이 빠릅니다.</p>
 
-        <p>조건부 서식으로 칠한 색은 직접 채운 색보다 우선합니다. 손으로 배경색을 바꿨는데 화면이 그대로라면 그 셀에 규칙이 걸려 있는지 먼저 확인하세요. 표를 <b>Ctrl+T</b>로 만들어 두면 행을 추가해도 적용 범위가 함께 늘어나서, 아래쪽 행만 색이 빠지는 일이 줄어듭니다.</p>
+        <p>조건부 서식으로 칠한 색은 직접 채운 색보다 우선합니다. 손으로 배경색을 바꿨는데 화면이 그대로라면 그 셀에 규칙이 걸려 있는지 먼저 확인하세요. 표를 <b>Ctrl+T</b>로 만들어 두면 행을 추가해도 적용 범위가 함께 늘어나서, 아래쪽 행만 색이 빠지는 일이 줄어듭니다. 엑셀 2016에서 표 바로 아래에 한 줄을 넣자 규칙 범위가 A2:B5에서 A2:B6으로 늘었고, 표가 아닌 범위는 A2:B5 그대로라 새 줄에 색이 붙지 않았습니다.</p>
 
-        <h2 id="trouble"><span class="h2n">6</span>규칙이 안 먹을 때 보는 곳</h2>
+        <h3 id="tested">직접 해 보니 틀리는 세 가지</h3>
+
+        <p>위 패턴 표의 주의 사항을 엑셀 2016에서 하나씩 확인했습니다. 화면 색은 조건부 서식이 실제로 칠한 색(DisplayFormat)을 읽어 판정했습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>조건부 서식이 예상과 다르게 칠한 경우 (엑셀 2016, 2026-12-24)</caption>
+            <thead><tr><th>넣은 값</th><th>규칙</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>납기 2026-12-01 (날짜)</td><td rowspan="3">기한 지난 미완료</td><td>칠해짐</td></tr>
+              <tr><td>납기 '2026-12-01' (글자로 저장)</td><td><b>안 칠해짐</b></td></tr>
+              <tr><td>납기 2026.12.01 (일반 칸에 입력)</td><td><b>안 칠해짐</b>(점으로 쓰면 글자로 들어감)</td></tr>
+              <tr><td>1234567890123456 과 …457 (글자)</td><td>중복 값 규칙 / COUNTIF</td><td><b>둘 다 중복으로 칠함</b></td></tr>
+              <tr><td>같은 두 번호</td><td>SUMPRODUCT 비교</td><td>다른 번호는 안 칠하고 진짜 중복만 칠함</td></tr>
+              <tr><td>수식 <code>=IF(…,"",…)</code>이 낸 빈칸</td><td><code>=$G2=""</code> / <code>=ISBLANK($G2)</code></td><td>앞은 칠함 / 뒤는 안 칠함</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>글자 날짜는 숫자인 날짜보다 항상 큰 값으로 비교돼서 기한 초과 규칙이 영원히 맞지 않습니다. 오류도 나지 않으니 색이 없는 줄이 정상으로 보입니다. <code>=ISNUMBER(D2)</code>가 FALSE인 칸이 글자 날짜입니다. 점으로 적힌 날짜는 납기일 열만 선택하고 <b>찾기 및 바꾸기(Ctrl+H)</b>에서 <code>.</code>을 <code>-</code>로 바꾸면 날짜로 다시 들어갔습니다. 셀 서식이 '텍스트'로 지정된 칸도 바꾸고 나면 날짜 값이 됐습니다. 숫자로 보이면 표시 형식만 날짜로 바꾸세요.</p>
+
+        <p>16자리 번호 문제는 엑셀이 숫자를 15자리까지만 다루기 때문입니다. 글자로 저장한 주문번호도 COUNTIF와 '중복 값' 규칙은 숫자처럼 비교해서, 앞 15자리가 같으면 같은 값으로 봅니다. 카드번호, 송장번호, 승인번호처럼 긴 번호의 중복을 칠할 때는 SUMPRODUCT로 글자를 그대로 비교하세요. 같은 문제를 <a href="hometax-e-tax-invoice-automation.html">전자세금계산서 승인번호 대조</a>에서도 확인했습니다.</p>
+
+        <h2 id="practice"><span class="h2n">6</span>실습 파일로 직접 고쳐 보기</h2>
+
+        <p>위 함정을 한 파일에 모았습니다. <a href="../assets/files/input-rules-practice.xlsx" download>입력 규칙 점검 실습 파일 내려받기 (xlsx, 16KB)</a>. 매크로 없이 수식만 들어 있고, 엑셀 2016에서 만들었습니다. 주문번호·거래처·담당은 모두 지어낸 것입니다. 원본은 두고 사본으로 연습하세요.</p>
+        <ul>
+          <li><b>거래현황</b>: 거래 40줄입니다. 상태 열에 드롭다운, 행에 조건부 서식 3개(보류, 기한 초과, 중복 값)가 걸려 있고, F~H열이 확인 열입니다.</li>
+          <li><b>목록</b>: 드롭다운 원본 표입니다. '보류 ' 끝에 공백이 하나 있고, '취소'는 나중에 추가한 줄입니다.</li>
+          <li><b>점검표</b>: 고칠 순서, 복사해 쓰는 수식, 고치며 센 값입니다.</li>
+          <li><b>안내</b>: 기한 초과를 판단하는 기준일(2026-12-24)과 쓰는 순서입니다.</li>
+        </ul>
+
+        <figure class="shot"><img src="../assets/img/posts/input-rules-circles-checks.webp" width="694" height="676" loading="lazy" decoding="async" alt="거래현황 시트에서 잘못된 데이터에 동그라미를 누른 화면. 상태 열의 보류 3칸, 완료함, 진행중, Done, 취소 2칸에 빨간 원이 있고, 상태 확인 열에 목록에 없음, 날짜 확인 열에 글자 날짜, 번호 확인 열에 중복이 표시되며 주문번호 열은 4칸이 중복 색으로 칠해진 엑셀 화면"><figcaption>엑셀 2016 실제 화면(2026-12-24). 실습 파일의 처음 상태에서 잘못된 데이터에 동그라미를 누른 모습입니다. 주문번호 칸은 4개가 칠해졌지만, 번호 확인 열의 '중복'은 35·36행 두 개뿐입니다. 지어낸 예시 자료입니다.</figcaption></figure>
+
+        <p>처음 열면 동그라미가 8개 생깁니다. 붙여 넣어 들어온 '완료함', '진행중', 'Done' 세 개만이 아닙니다. 직접 고른 '보류' 세 칸은 목록 쪽 '보류 '에 공백이 붙어 있어서, '취소' 두 칸은 목록 표에 추가됐는데 원본 주소가 늘지 않아서 원이 생겼습니다. 기한 초과 색도 9행과 26행에는 없습니다. 납기일이 글자라서입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/input-rules-practice-checklist.webp" width="818" height="298" loading="lazy" decoding="async" alt="점검표 시트. 1 목록 원본 끝 공백 원 8에서 5, 2 다른 시트 표 주소 원본 원 5에서 3, 3 글자 날짜 기한 초과 색 10줄에서 12줄, 4 16자리 번호 중복 값 규칙 중복 색 4칸에서 2칸, 5 붙여 넣은 목록 밖 값 원 3에서 0이라고 적힌 엑셀 화면"><figcaption>엑셀 2016 실제 화면(2026-12-24). 실습 파일의 점검표 시트입니다. 오른쪽 값은 같은 파일을 순서대로 고치면서 센 것입니다.</figcaption></figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>실습 파일을 순서대로 고치며 센 값 (엑셀 2016, 2026-12-24)</caption>
+            <thead><tr><th>고친 것</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td>처음 상태</td><td>동그라미 8, 기한 초과 색 10줄, 중복 색 4칸</td></tr>
+              <tr><td>목록 시트 '보류 '의 공백 지우기</td><td>동그라미 8 → 5</td></tr>
+              <tr><td>드롭다운 원본을 <code>=상태목록</code>(이름)으로</td><td>동그라미 5 → 3</td></tr>
+              <tr><td>납기일 열에서 <code>.</code>을 <code>-</code>로 바꾸기</td><td>기한 초과 색 10줄 → 12줄</td></tr>
+              <tr><td>'중복 값' 규칙을 SUMPRODUCT 수식 규칙으로</td><td>중복 색 4칸 → 2칸</td></tr>
+              <tr><td>'완료함'·'진행중'·'Done'을 목록에서 다시 고르기</td><td>동그라미 3 → 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>다 고친 뒤 표 바로 아래에 한 줄을 더 넣어 보면, 거래표가 늘면서 새 줄에도 드롭다운과 보류 색, 확인 열 수식이 따라왔습니다. 입력 규칙은 한 번 걸고 끝나는 게 아니라, 목록을 고치거나 다른 데서 붙여 넣을 때마다 이 순서로 다시 훑어야 합니다.</p>
+
+        <h2 id="trouble"><span class="h2n">7</span>규칙이 안 먹을 때 보는 곳</h2>
 
         <div class="table-wrap">
           <table>
@@ -225,6 +323,10 @@
               <tr><td>드롭다운 메뉴가 회색</td><td>시트 보호 또는 통합 문서 공유 중</td><td>검토 탭에서 보호 해제 후 다시 시도</td></tr>
               <tr><td>목록에 빈 줄이 생김</td><td>원본 범위에 빈 셀이 섞임</td><td>빈칸 없이 이어진 범위로 다시 지정</td></tr>
               <tr><td>같은 글자인데 거부됨</td><td>목록 값 뒤에 공백이 붙어 있음</td><td>목록 시트를 TRIM으로 정리</td></tr>
+              <tr><td>목록에 추가한 항목이 거부됨</td><td>다른 시트의 표를 주소로 잡아 원본이 안 늘어남</td><td>표 범위에 이름을 붙여 원본에 이름을 적음</td></tr>
+              <tr><td>드롭다운이 일부 칸에서 사라짐</td><td>다른 칸을 복사해 붙여넣거나 끌어 채움</td><td>선택하여 붙여넣기 &gt; 유효성 검사로 규칙만 다시 복사</td></tr>
+              <tr><td>다른 번호가 중복으로 칠해짐</td><td>16자리 이상 번호를 중복 값 규칙·COUNTIF로 비교</td><td>SUMPRODUCT로 글자 비교</td></tr>
+              <tr><td>기한이 지났는데 색이 없음</td><td>날짜가 글자로 들어 있음</td><td>ISNUMBER로 찾아 날짜로 바꿈</td></tr>
               <tr><td>행 전체가 다 칠해짐</td><td>수식에서 행까지 고정(<code>$D$2</code>)</td><td>행 번호 앞의 $를 지움</td></tr>
               <tr><td>규칙을 걸었는데 색이 그대로</td><td>다른 규칙이 위에 있고 같은 속성</td><td>규칙 관리에서 순서 변경 또는 'True일 경우 중지'</td></tr>
               <tr><td>파일이 느려짐</td><td>규칙이 수십 개로 늘고 범위가 조각남</td><td>같은 수식의 규칙을 합치고 안 쓰는 규칙 삭제</td></tr>
@@ -236,11 +338,13 @@
 
         <p>입력 실수를 줄이는 목적이라면 유효성 검사와 조건부 서식만으로 끝내지 말고, 집계 쪽에서도 한 번 확인합니다. 상태 값이 갈라지면 피벗 합계가 조용히 틀어지는데, 그 원인은 대개 원본 표기입니다. <a href="excel-pivot-table-practical-guide.html">피벗테이블 집계가 틀어지는 이유</a>에 원본 점검 순서를 적어 두었습니다. 코드 값으로 항목을 찾아 쓰는 표라면 <a href="excel-xlookup-vs-vlookup.html">XLOOKUP과 VLOOKUP의 차이</a>도 같이 보면 좋습니다.</p>
 
-        <h2 id="source"><span class="h2n">7</span>확인한 방법과 참고 문서</h2>
+        <h2 id="source"><span class="h2n">8</span>확인한 방법과 참고 문서</h2>
 
-        <p>화면은 2026년 12월 23일 윈도우용 엑셀 2016에서 예시 자료로 직접 실행해 찍었습니다.</p>
+        <p>윈도우용 엑셀 2016(16.0)에서 지어낸 예시 자료로 직접 해 봤습니다. 동그라미와 $ 위치 화면은 2026년 12월 23일, 붙여넣기·채우기, 목록 표 늘리기, 255자, 글자 날짜, 16자리 번호, 실습 파일은 12월 24일에 확인했습니다. 규칙에 맞는지는 엑셀의 유효성 판정(잘못된 데이터에 동그라미와 같은 기준)으로, 색은 화면에 실제로 칠해진 색으로 확인했습니다. 값을 넣는 동작은 엑셀 자동화로 실행했고, 키보드로 직접 입력할 때 나오는 경고 창은 이 방법으로 확인하지 않았습니다.</p>
         <ul>
           <li><a href="https://support.microsoft.com/ko-kr/excel/get-started/apply-data-validation-to-cells" rel="noopener">Microsoft 지원: 셀에 데이터 유효성 검사 적용</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/office/more-on-data-validation-f38dee73-9900-4ca6-9301-8a5f6e1f0c4c" rel="noopener">Microsoft 지원: 데이터 유효성 검사에 대한 추가 정보(복사·채우기에는 메시지가 나오지 않음, 잘못된 데이터에 동그라미)</a></li>
+          <li><a href="https://learn.microsoft.com/ko-kr/office/troubleshoot/excel/last-digits-changed-to-zeros" rel="noopener">Microsoft Learn: 15자리를 넘는 숫자의 마지막 자릿수가 0으로 바뀌는 문제</a></li>
         </ul>
       </div>
 
@@ -252,7 +356,7 @@
         </details>
         <details>
           <summary>붙여넣은 값은 유효성 검사를 통과하나요?</summary>
-          <div class="a"><p>통과합니다. 검사는 직접 입력할 때만 동작합니다. 게다가 기본 붙여넣기는 유효성 검사 규칙까지 덮어써서 드롭다운 자체가 사라질 수 있습니다. 붙여넣은 뒤에는 조건부 서식이나 필터로 허용 목록에 없는 값을 확인하세요.</p></div>
+          <div class="a"><p>통과합니다. 검사는 직접 입력할 때만 동작합니다. 엑셀 2016에서 해 보니 기본 붙여넣기(Ctrl+V)는 그 칸의 규칙까지 지웠고, 값만 붙여넣기는 규칙을 남긴 채 목록 밖 값을 받았습니다. 붙여넣은 뒤에는 <code>=IF(COUNTIF(상태목록,C2)=0,"목록에 없음","")</code> 같은 확인 열이나 필터로 허용 목록에 없는 값을 확인하세요.</p></div>
         </details>
         <details>
           <summary>조건부 서식 색이 예상과 다르게 나옵니다.</summary>
@@ -265,6 +369,10 @@
         <details>
           <summary>이미 잘못 입력된 값은 어떻게 찾나요?</summary>
           <div class="a"><p>데이터 유효성 검사 옆 화살표에서 '잘못된 데이터에 동그라미'를 고르면 규칙에 맞지 않는 셀에 표시가 생깁니다. 나중에 규칙을 걸었을 때 기존 값은 자동으로 알려 주지 않으므로, 이 기능으로 한 번 훑어야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>주문번호가 다른데 중복으로 칠해집니다.</summary>
+          <div class="a"><p>번호가 16자리 이상이면 '중복 값' 규칙과 COUNTIF가 앞 15자리만 보고 같은 값으로 판정합니다. 엑셀 2016에서 1234567890123456과 1234567890123457이 둘 다 중복으로 칠해졌습니다. <code>=SUMPRODUCT(--($A$2:$A$500=$A2))&gt;1</code> 수식 규칙으로 바꾸면 진짜 중복만 칠합니다.</p></div>
         </details>
         <details>
           <summary>규칙이 많아져 파일이 느려졌습니다.</summary>
