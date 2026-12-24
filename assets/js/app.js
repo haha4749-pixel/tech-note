@@ -1,5 +1,5 @@
 /* 테크노트 — 공통 스크립트 (외부 요청 없음)
-   테마 전환 · 홈 검색/필터 · 목차 · 읽기 진행률 · 코드 복사 */
+   테마 전환 · 홈 검색/필터 · 목차 · 읽기 진행률 · 코드 복사 · 그림 크게 보기 */
 (function () {
   "use strict";
 
@@ -275,6 +275,58 @@
     });
   }
 
+  /* ---------- 그림 크게 보기 ---------- */
+  function initZoom() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll(".shot img"));
+    if (!imgs.length || !window.HTMLDialogElement) return;
+    var dlg = document.createElement("dialog");
+    dlg.className = "zoom";
+    dlg.setAttribute("aria-label", "그림 크게 보기");
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "zoom-close";
+    close.textContent = "닫기";
+    var pane = document.createElement("div");
+    pane.className = "zoom-pane";
+    var big = document.createElement("img");
+    pane.appendChild(big);
+    dlg.appendChild(close);
+    dlg.appendChild(pane);
+    document.body.appendChild(dlg);
+    close.addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target === pane) dlg.close(); });
+
+    imgs.forEach(function (img) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zoom-btn";
+      btn.textContent = "크게 보기";
+      btn.hidden = true;
+      img.parentNode.insertBefore(btn, img.nextSibling);
+      function open() {
+        if (btn.hidden) return;
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        big.style.width = (img.getAttribute("width") || img.naturalWidth) + "px";
+        dlg.showModal();
+        pane.scrollTop = 0;
+        pane.scrollLeft = 0;
+      }
+      btn.addEventListener("click", open);
+      img.addEventListener("click", open);
+      // 원본보다 눈에 띄게 줄어 보일 때만 켠다
+      function check() {
+        var full = +img.getAttribute("width") || img.naturalWidth;
+        var small = img.clientWidth > 0 && img.clientWidth < full * 0.9;
+        btn.hidden = !small;
+        img.classList.toggle("can-zoom", small);
+      }
+      check();
+      img.addEventListener("load", check);
+      window.addEventListener("resize", check);
+    });
+  }
+
   function boot() {
     initTheme();
     initHome();
@@ -283,6 +335,7 @@
     initProgress();
     initCopy();
     initExternal();
+    initZoom();
   }
 
   if (document.readyState === "loading") {

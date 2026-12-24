@@ -540,3 +540,14 @@ html[data-theme="light"] .icon-btn .moon { display: none; }
 .shot { margin: 26px 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
 .shot figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+/* 그림 크게 보기 */
+.shot img.can-zoom { cursor: zoom-in; }
+.zoom-btn { margin-top: 8px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--accent-ink); font: inherit; font-size: 14px; cursor: pointer; }
+.zoom-btn[hidden] { display: none; }
+.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); overflow: hidden; }
+.zoom::backdrop { background: rgba(0, 0, 0, .6); }
+.zoom-pane { width: 100%; height: 100%; padding: 64px 12px 12px; overflow: auto; overscroll-behavior: contain; }
+.zoom-pane img { display: block; max-width: none; height: auto; margin: 0 auto; background: #fff; }
+.zoom-close { position: absolute; top: 10px; right: 14px; z-index: 1; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; cursor: pointer; }
+@media print { .zoom-btn { display: none; } }
