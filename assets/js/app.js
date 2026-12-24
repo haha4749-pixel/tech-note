@@ -327,8 +327,35 @@
     });
   }
 
+  /* ---------- 휴대폰 메뉴 ---------- */
+  function initMenu() {
+    var inner = document.querySelector(".header-inner");
+    var nav = inner && inner.querySelector(".nav");
+    var tools = inner && inner.querySelector(".header-tools");
+    if (!nav || !tools) return;
+    if (!nav.id) nav.id = "main-nav";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "menu-btn";
+    btn.setAttribute("aria-controls", nav.id);
+    tools.appendChild(btn);
+    inner.classList.add("has-menu");
+    function set(open) {
+      inner.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "닫기" : "메뉴";
+    }
+    set(false);
+    btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+    document.addEventListener("click", function (e) { if (!inner.contains(e.target)) set(false); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && inner.classList.contains("menu-open")) { set(false); btn.focus(); }
+    });
+  }
+
   function boot() {
     initTheme();
+    initMenu();
     initHome();
     initHeaderSearch();
     initToc();

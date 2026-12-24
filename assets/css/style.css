@@ -551,3 +551,18 @@ html[data-theme="light"] .icon-btn .moon { display: none; }
 .zoom-pane img { display: block; max-width: none; height: auto; margin: 0 auto; background: #fff; }
 .zoom-close { position: absolute; top: 10px; right: 14px; z-index: 1; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font: inherit; font-size: 15px; cursor: pointer; }
 @media print { .zoom-btn { display: none; } }
+
+/* 휴대폰 메뉴: 스크립트가 없으면 예전처럼 옆으로 밀어서 본다 */
+.menu-btn { display: none; }
+@media (max-width: 767px) {
+  .header-inner { position: relative; }
+  .has-menu .header-tools { margin-left: auto; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 60px; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; font-size: .92rem; font-weight: 700; cursor: pointer; }
+  .has-menu .icon-btn { width: 44px; height: 44px; }
+  .has-menu .nav { display: none; }
+  .has-menu.menu-open .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; position: absolute; top: 100%; left: 0; right: 0; margin: 0; padding: 12px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); max-height: calc(100vh - 70px); overflow-y: auto; }
+  .has-menu.menu-open .nav a { padding: 12px 14px; font-size: 1rem; background: var(--panel); border: 1px solid var(--line); }
+  .has-menu.menu-open .nav a[aria-current="page"] { background: var(--accent-soft); }
+  .site-footer li a, .section-head .more { display: inline-block; padding: 7px 0; }
+  .site-footer li { margin: 0; }
+}
