@@ -5,13 +5,13 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>엑셀 거래처별 시트 나누기, 공백 하나에 시트가 갈리는 이유</title>
       <link>https://technotehq.com/posts/excel-split-sheets-by-supplier.html</link>
       <guid isPermaLink="true">https://technotehq.com/posts/excel-split-sheets-by-supplier.html</guid>
-      <pubDate>Wed, 23 Dec 2026 14:00:00 +0900</pubDate>
+      <pubDate>Fri, 25 Dec 2026 09:35:00 +0900</pubDate>
       <category>엑셀·시트·노션</category>
       <description>피벗 보고서 필터 페이지 표시와 고급 필터로 거래처별 시트를 만들 때 공백·빈칸 함정, 정리 열 수식, 나눈 뒤 합계 검산.</description>
     </item>

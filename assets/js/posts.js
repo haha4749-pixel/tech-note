@@ -5,7 +5,7 @@ window.TN_POSTS = [
     slug: "excel-split-sheets-by-supplier",
     title: "엑셀 거래처별 시트 나누기, 공백 하나에 시트가 갈리는 이유",
     cat: "office",
-    date: "2026-12-23",
+    date: "2026-12-25",
     read: "8분",
     tags: ["엑셀", "시트 나누기", "피벗테이블"]
   },
