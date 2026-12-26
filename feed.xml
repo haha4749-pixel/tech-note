@@ -5,8 +5,16 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 25 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 시트 따로 저장하는 법, 연결 끊기만 하면 원본 경로가 남습니다</title>
+      <link>https://technotehq.com/posts/excel-save-sheet-as-separate-file.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-save-sheet-as-separate-file.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>이동/복사로 시트 하나를 새 파일로 저장할 때 생기는 외부 연결 경고, 연결 끊기 뒤에도 이름에 남는 원본 경로, 정리 순서와 시트별 저장 매크로.</description>
+    </item>
     <item>
       <title>엑셀 거래처별 시트 나누기, 공백 하나에 시트가 갈리는 이유</title>
       <link>https://technotehq.com/posts/excel-split-sheets-by-supplier.html</link>

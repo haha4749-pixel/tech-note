@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-save-sheet-as-separate-file",
+    title: "엑셀 시트 따로 저장하는 법, 연결 끊기만 하면 원본 경로가 남습니다",
+    cat: "office",
+    date: "2026-12-26",
+    read: "8분",
+    tags: ["엑셀", "시트 저장", "연결 끊기"]
+  },
+  {
     slug: "excel-split-sheets-by-supplier",
     title: "엑셀 거래처별 시트 나누기, 공백 하나에 시트가 갈리는 이유",
     cat: "office",
