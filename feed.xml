@@ -5,8 +5,16 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 여러 파일 하나로 합치기, 파워쿼리는 머리글 이름으로 매크로는 열 위치로 맞춥니다</title>
+      <link>https://technotehq.com/posts/excel-combine-multiple-files.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-combine-multiple-files.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>파워쿼리 폴더 결합과 복사 매크로로 주간 주문 파일 4개를 합쳐 본 결과. 머리글 이름·열 순서·합계 줄·열어 둔 파일·시트 이름 함정과 정리한 쿼리·매크로, 실습 파일.</description>
+    </item>
     <item>
       <title>엑셀 시트 따로 저장하는 법, 연결 끊기만 하면 원본 경로가 남습니다</title>
       <link>https://technotehq.com/posts/excel-save-sheet-as-separate-file.html</link>

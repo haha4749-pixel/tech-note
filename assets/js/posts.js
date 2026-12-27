@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-combine-multiple-files",
+    title: "엑셀 여러 파일 하나로 합치기, 파워쿼리와 매크로가 틀리는 자리가 다릅니다",
+    cat: "office",
+    date: "2026-12-27",
+    read: "9분",
+    tags: ["엑셀", "파워쿼리", "파일 합치기"]
+  },
+  {
     slug: "excel-save-sheet-as-separate-file",
     title: "엑셀 시트 따로 저장하는 법, 연결 끊기만 하면 원본 경로가 남습니다",
     cat: "office",
