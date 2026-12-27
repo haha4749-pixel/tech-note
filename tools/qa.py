@@ -179,9 +179,9 @@ def main() -> int:
                 # 콘솔
                 check(f"{rel} 콘솔 오류 0", not console_errors, "; ".join(console_errors[:3]))
                 check(f"{rel} 실패 요청 0", not failed_requests, "; ".join(failed_requests[:3]))
-                # 외부 스크립트/폰트 요청이 없는지(자체 호스트 + 승인된 AdSense 스니펫만)
+                # 외부 스크립트/폰트 요청이 없는지(자체 호스트 + 승인된 AdSense 스니펫 + 쿠키 없는 Cloudflare Web Analytics 방문 측정만)
                 ext = page.eval_on_selector_all(
-                    "script[src], link[rel=\"stylesheet\"], link[rel=\"icon\"], link[rel=\"preload\"], img[src]", "els => els.map(e => e.src || e.href).filter(u => u && !u.startsWith(location.origin) && !u.startsWith('https://pagead2.googlesyndication.com/') && !u.includes('adtrafficquality.google/'))")
+                    "script[src], link[rel=\"stylesheet\"], link[rel=\"icon\"], link[rel=\"preload\"], img[src]", "els => els.map(e => e.src || e.href).filter(u => u && !u.startsWith(location.origin) && !u.startsWith('https://pagead2.googlesyndication.com/') && !u.includes('adtrafficquality.google/') && !u.startsWith('https://static.cloudflareinsights.com/'))")
                 check(f"{rel} 외부 리소스 없음", not ext, str(ext))
                 # AdSense 사이트 소유권 확인용 메타 태그·코드 스니펫
                 ads_meta = page.get_attribute('meta[name="google-adsense-account"]', "content")

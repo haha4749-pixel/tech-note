@@ -82,8 +82,9 @@
       <h2>2. 브라우저에 저장되는 값</h2>
       <p>화면 테마(라이트/다크)를 기억하기 위해 브라우저의 로컬 저장소(localStorage)에 <code>tn-theme</code> 값 하나를 저장합니다. 이 값은 방문자의 기기 안에만 남고 외부로 전송되지 않으며, 브라우저 설정에서 언제든 지울 수 있습니다. 검색어는 저장하지 않습니다.</p>
 
-      <h2>3. 쿠키</h2>
+      <h2>3. 쿠키와 방문 통계</h2>
       <p>현재 테크노트는 자체적으로 쿠키를 사용하지 않습니다. 다만 사이트가 GitHub Pages에서 제공되므로, 호스팅 사업자인 GitHub가 보안·트래픽 처리를 위해 접속 기록(IP 주소 등)을 남길 수 있습니다. 이는 GitHub의 개인정보 처리방침을 따릅니다.</p>
+      <p>방문 통계는 Cloudflare Web Analytics(Cloudflare, Inc., 미국)로 집계합니다. 쿠키를 쓰지 않으며, 열린 화면 주소·들어온 사이트·브라우저와 기기 종류·국가·화면 여는 속도를 개인별이 아닌 합계로 봅니다.</p>
 
       <h2>4. 광고</h2>
       <p>테크노트는 Google AdSense를 통한 광고를 게재할 예정이며, 승인 전인 현재는 광고가 표시되지 않습니다. 광고가 게재되면 Google을 포함한 제3자 광고 사업자가 쿠키를 사용해 방문자의 이전 방문 기록을 바탕으로 광고를 표시할 수 있습니다.</p>
@@ -152,5 +153,6 @@
 </footer>
 
 <script src="assets/js/app.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9a62e32df4204f819c1d876e872a27d5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
