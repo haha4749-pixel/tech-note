@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-inventory-management-template",
+    title: "엑셀 재고관리 양식 만들기, 현재고는 품목별 SUMIFS로 더합니다",
+    cat: "office",
+    date: "2026-12-28",
+    read: "9분",
+    tags: ["엑셀", "재고관리", "SUMIFS"]
+  },
+  {
     slug: "excel-combine-multiple-files",
     title: "엑셀 여러 파일 하나로 합치기, 파워쿼리와 매크로가 틀리는 자리가 다릅니다",
     cat: "office",

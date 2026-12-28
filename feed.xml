@@ -5,8 +5,16 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:35:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 재고관리 양식 만들기, 현재고는 품목별 SUMIFS로 더합니다</title>
+      <link>https://technotehq.com/posts/excel-inventory-management-template.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-inventory-management-template.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:35:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>입출고 기록 표와 SUMIFS 재고 표로 만드는 엑셀 재고관리 양식. 품목 이름·글자 수량·고정 범위·위 줄 누계·빈 날짜 함정과 확인 열 수식, 무료 양식.</description>
+    </item>
     <item>
       <title>엑셀 여러 파일 하나로 합치기, 파워쿼리는 머리글 이름으로 매크로는 열 위치로 맞춥니다</title>
       <link>https://technotehq.com/posts/excel-combine-multiple-files.html</link>

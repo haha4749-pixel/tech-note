@@ -71,6 +71,7 @@ PAGES = [
     "posts/excel-split-sheets-by-supplier.html",
     "posts/excel-save-sheet-as-separate-file.html",
     "posts/excel-combine-multiple-files.html",
+    "posts/excel-inventory-management-template.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -218,11 +219,11 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 24개 표시", total == 24, f"{total}")
+            check("홈 카드 25개 표시", total == 25, f"{total}")
             page.click('[data-filter="office"]')
             page.wait_for_timeout(120)
             office_cat = page.locator("[data-post]:visible").count()
-            check("엑셀·시트·노션 필터 11개", office_cat == 11, f"{office_cat}")
+            check("엑셀·시트·노션 필터 12개", office_cat == 12, f"{office_cat}")
             page.click('[data-filter="data"]')
             page.wait_for_timeout(120)
             data_cat = page.locator("[data-post]:visible").count()
@@ -252,7 +253,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=office", wait_until="load")
             page.wait_for_timeout(150)
             office_url = page.locator("[data-post]:visible").count()
-            check("?cat=office 링크 11개", office_url == 11, f"{office_url}")
+            check("?cat=office 링크 12개", office_url == 12, f"{office_url}")
             page.goto(base_url + "index.html?cat=data", wait_until="load")
             page.wait_for_timeout(150)
             data_url = page.locator("[data-post]:visible").count()
