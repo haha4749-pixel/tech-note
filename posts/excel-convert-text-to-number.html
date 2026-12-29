@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>엑셀 텍스트 숫자 변환, 일괄 변환 방법 8가지 직접 비교 (연습 파일) | 테크노트</title>
+<meta name="description" content="엑셀에서 텍스트로 저장된 숫자와 날짜를 숫자로 바꾸는 방법 8가지를 엑셀 2016에서 글자 모양 10가지에 직접 돌려 본 결과입니다. 서식만 바꾸면 안 바뀌고, 텍스트 나누기가 가장 넓게 통했습니다. 웹 공백(UNICHAR 160), 줄바꿈, 단위가 붙은 숫자까지 고치는 정리 수식과 연습 파일을 함께 올렸습니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://technotehq.com/posts/excel-convert-text-to-number.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="테크노트">
+<meta property="og:title" content="엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다">
+<meta property="og:description" content="서식만 바꾸면 하나도 안 바뀌었습니다. 웹에서 복사한 공백은 VALUE도 곱하기 1도 못 고쳤습니다. 엑셀 2016 결과표와 정리 수식, 연습 파일.">
+<meta property="og:url" content="https://technotehq.com/posts/excel-convert-text-to-number.html">
+<meta property="og:image" content="https://technotehq.com/assets/img/og-default.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:section" content="엑셀·시트·노션">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="엑셀 텍스트 숫자 변환, 방법별 결과표">
+<meta name="twitter:description" content="텍스트 나누기, 곱하기 1, VALUE, NUMBERVALUE가 각각 어떤 글자 숫자를 못 고치는지. 한국어 엑셀의 CHAR(160) 함정과 정리 수식.">
+<meta name="twitter:image" content="https://technotehq.com/assets/img/og-default.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0e13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="alternate" type="application/rss+xml" title="테크노트 RSS" href="../feed.xml">
+<script>try{var t=localStorage.getItem("tn-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-3835490034758177">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3835490034758177" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다",
+  "description": "엑셀에서 텍스트로 저장된 숫자·날짜를 바꾸는 방법 8가지를 글자 모양 10가지에 직접 돌린 결과표와, 웹 공백·줄바꿈·단위까지 고치는 정리 수식.",
+  "image": "https://technotehq.com/assets/img/og-default.png",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-29",
+  "inLanguage": "ko-KR",
+  "articleSection": "엑셀·시트·노션",
+  "keywords": "엑셀 텍스트 숫자 변환, 엑셀 텍스트로 저장된 숫자, 엑셀 텍스트 숫자 변환 일괄, 엑셀 숫자로 변환, 엑셀 날짜 텍스트 변환, 엑셀 숫자 vlookup 안됨, VALUE 함수 #VALUE, UNICHAR 160",
+  "author": {"@type": "Person", "name": "테크노트 운영자", "url": "https://technotehq.com/about.html"},
+  "publisher": {"@type": "Organization", "name": "테크노트", "url": "https://technotehq.com/"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://technotehq.com/posts/excel-convert-text-to-number.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "홈", "item": "https://technotehq.com/"},
+    {"@type": "ListItem", "position": 2, "name": "엑셀·시트·노션", "item": "https://technotehq.com/?cat=office"},
+    {"@type": "ListItem", "position": 3, "name": "텍스트 숫자 변환"}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="테크노트 홈">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+      테크노트<small>TechNote</small>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html">홈</a>
+      <a href="../index.html?cat=ai">AI·자동화</a>
+      <a href="../index.html?cat=office" aria-current="page">엑셀·시트</a>
+      <a href="../index.html?cat=data">데이터 정리</a>
+      <a href="../index.html?cat=security">보안</a>
+      <a href="../index.html?cat=it">IT 환경</a>
+      <a href="../about.html">소개</a>
+    </nav>
+    <div class="header-tools">
+      <form class="hsearch" role="search" data-hsearch action="../index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hq">글 검색</label>
+        <input id="hq" name="q" type="search" placeholder="글 검색" autocomplete="off">
+      </form>
+      <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A8.5 8.5 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap post-layout">
+    <article class="article">
+      <nav class="crumbs" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span>
+        <a href="../index.html?cat=office">엑셀·시트·노션</a><span>/</span>
+        <span>텍스트 숫자 변환</span>
+      </nav>
+
+      <header class="post-head">
+        <a class="cat" href="../index.html?cat=office">엑셀·시트·노션</a>
+        <h1>엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다</h1>
+        <p class="dek">엑셀에서 텍스트로 저장된 숫자는 <b>텍스트 나누기</b>로 열 전체를 한 번에 바꾸는 방법이 가장 넓게 통했습니다. 공백, 쉼표, 줄바꿈이 붙은 숫자는 물론, '뒤 빼기 기호' 옵션을 켜면 1200- 같은 값도 -1200이 되었습니다. 엑셀 2016에서 10가지 모양의 글자 숫자에 흔히 쓰는 변환 방법 8가지를 하나씩 돌려 보니, 셀 서식만 바꾸는 방법은 하나도 바꾸지 못했습니다. 웹에서 복사한 공백이 붙은 숫자는 VALUE도, 곱하기 1도, 텍스트 나누기도 못 고쳤습니다. 방법별 결과표와, 그런 칸까지 고치는 정리 수식, 연습 파일을 함께 올렸습니다.</p>
+        <div class="post-meta">
+          <time datetime="2026-12-29">2026년 12월 29일</time>
+          <span class="sep">·</span><span>읽는 시간 약 10분</span>
+          <span class="sep">·</span><b>테크노트 운영자</b>
+        </div>
+      </header>
+
+      <div class="tldr">
+        <h2>한 줄 요약</h2>
+        <ul>
+          <li>금액 10칸 중 3칸이 글자였을 때 <code>SUM</code>은 11,300, 실제 합계는 14,800이었습니다. 오류 표시 없이 3,500이 빠졌고, <code>SUMIFS</code>는 5,000이어야 할 값을 1,500으로 냈습니다.</li>
+          <li><b>셀 서식만 '숫자'로 바꾸는 것</b>은 10가지 모두 그대로 글자였습니다. 서식이 '텍스트'인 칸은 F2 → Enter로 다시 입력해도 바뀌지 않았습니다.</li>
+          <li><b>데이터 &gt; 텍스트 나누기 &gt; 마침</b>이 가장 넓게 통했습니다(숫자로 바꿔야 할 8가지 모양 중 6가지). 녹색 삼각형이 안 뜨는 줄바꿈 칸도 바꿨습니다.</li>
+          <li>웹에서 복사한 공백(줄 바꿈 없는 공백)이 붙은 숫자는 어떤 버튼으로도 안 바뀌었습니다. 한국어 엑셀에서는 <code>CHAR(160)</code>이 일반 공백이라 <code>UNICHAR(160)</code>으로 지워야 합니다(<a href="#nbsp">4번</a>).</li>
+          <li>앞에 0이 붙은 코드와 16자리 번호는 바꾸면 값이 달라졌습니다(00123 → 123, 마지막 자리 → 0). 이런 열은 글자로 두고, 찾을 때 맞춰 주세요(<a href="#lookup">8번</a>).</li>
+        </ul>
+      </div>
+
+      <details class="toc-mobile">
+        <summary>목차 열기</summary>
+        <div data-toc-mobile></div>
+      </details>
+
+      <div class="prose">
+        <p>거래처에서 받은 엑셀, 사내 프로그램에서 내려받은 파일, 웹 화면에서 복사한 표는 숫자가 글자로 들어오는 경우가 많습니다. 칸에는 1,200이라고 똑같이 보이는데 합계에 빠지고, VLOOKUP이 #N/A를 냅니다. 검색하면 '숫자로 변환', '곱하기 1', 'VALUE 함수'가 나오는데, 이 방법들이 <b>어떤 모양의 글자</b>까지 고치는지는 잘 나오지 않습니다. 그래서 흔히 들어오는 모양 10가지를 만들어 방법마다 직접 돌려 봤습니다.</p>
+
+        <h2 id="effect"><span class="h2n">1</span>글자 숫자 3칸이 합계에서 빠진 결과</h2>
+
+        <p>금액 10칸(1,000부터 3,000까지)에 글자 3칸을 섞었습니다. "1200", "1,500", "800 "(끝에 공백)입니다. 실제 합계는 14,800입니다. 아래는 엑셀 2016에서 나온 값입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>금액 10칸 중 3칸이 글자일 때 (엑셀 2016, 직접 계산)</caption>
+            <thead><tr><th>수식</th><th>결과</th><th>맞는 값</th></tr></thead>
+            <tbody>
+              <tr><td><code>=SUM(A2:A11)</code></td><td>11,300</td><td>14,800 (3,500 빠짐)</td></tr>
+              <tr><td><code>=A2+A3+…+A11</code></td><td>14,800</td><td>맞음</td></tr>
+              <tr><td><code>=SUMPRODUCT(--A2:A11)</code></td><td>14,800</td><td>맞음</td></tr>
+              <tr><td><code>=SUMIFS(A2:A11,B2:B11,"A")</code></td><td>1,500</td><td>5,000 (글자 3칸이 모두 A였음)</td></tr>
+              <tr><td><code>=COUNT(A2:A11)</code> / <code>=COUNTA(A2:A11)</code></td><td>7 / 10</td><td>글자 칸 3개</td></tr>
+              <tr><td><code>=AVERAGE(A2:A11)</code></td><td>1,614.29</td><td>1,480</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>같은 칸인데 <code>+</code>로 더하면 맞고 <code>SUM</code>으로 더하면 틀립니다. <code>+</code>나 <code>--</code>처럼 계산 기호를 쓰면 엑셀이 글자를 숫자로 바꿔서 계산하지만, SUM·SUMIFS·AVERAGE·COUNT는 범위 안의 글자를 그냥 건너뛰기 때문입니다. 그래서 오류 없이 값만 작아집니다. 수량이 글자로 들어간 줄이 재고에서 빠진 사례는 <a href="excel-inventory-management-template.html">재고관리 양식 글</a>에서도 확인했습니다.</p>
+
+        <p>정렬도 달라졌습니다. 9, "10", 100, "20", 3, "200"을 오름차순으로 정렬하자 <b>3, 9, 100, "10", "20", "200"</b> 순서가 되었습니다. 숫자를 먼저 놓고 글자를 뒤에 놓기 때문입니다. 정렬할 때 숫자처럼 보이는 글자를 숫자로 정렬하는 쪽을 고르면(정렬 명령의 DataOption 설정으로 확인) 3, 9, "10", "20", 100, "200"이 되었습니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/excel-text-number-practice.webp" width="806" height="382" style="max-width:806px" loading="lazy" decoding="async" alt="연습 시트. 금액 SUM은 231,000, 정리 금액 SUM은 438,500으로 다르다. 금액 열의 85,000, 9000, 85000, 15000원, 13500, 3000- 칸이 왼쪽으로 붙어 있고 일부 칸에만 녹색 삼각형이 있다. 확인 열에 글자: 날짜 금액, 글자: 코드 같은 표시가 있고, 품목코드가 글자인 두 줄은 품목(조회) 열이 #N/A다. 정리 금액 열의 3000- 줄은 확인으로 나온다"><figcaption>연습 파일의 연습 시트를 엑셀 2016에서 연 화면입니다(수량 열은 화면을 좁히려고 숨김). 금액 열 그대로의 SUM은 231,000, 정리 수식을 거친 합계는 438,500입니다. 녹색 삼각형은 글자 칸 6개 중 3개에만 붙었습니다. 예시 자료는 지어낸 것입니다.</figcaption></figure>
+
+        <h2 id="find"><span class="h2n">2</span>먼저 글자 칸이 몇 개인지 셉니다</h2>
+
+        <p>녹색 삼각형만 믿으면 놓칩니다. 이번 실험에서 녹색 삼각형(오류 표시)이 붙은 것은 숫자만, 앞뒤 공백, 쉼표, 앞 0 코드, 16자리 번호였습니다. <b>웹 공백, 줄바꿈, '원' 같은 단위, 뒤에 붙은 빼기 기호</b>에는 삼각형이 없었습니다. 그러니 마이크로소프트 도움말의 '숫자로 변환' 메뉴도 이 칸들에서는 나오지 않습니다. 먼저 수식으로 셉니다.</p>
+
+        <pre><code>글자 칸 수     =SUMPRODUCT(--ISTEXT(E5:E16))
+줄마다 확인    =IF(ISTEXT(E5),"글자","")
+숫자인지 확인  =ISNUMBER(E5)</code></pre>
+
+        <p>숫자 열에서 <code>=SUMPRODUCT(--ISTEXT(범위))</code>가 0이 아니면 그 열에는 SUM이 건너뛰는 칸이 있습니다. 칸이 왼쪽에 붙어 있는 것도 신호지만, 사람이 맞춤을 바꿔 두었으면 구분이 안 됩니다. 연습 파일의 확인 열은 날짜·품목코드·금액 중 어느 칸이 글자인지 함께 적어 줍니다.</p>
+
+        <h2 id="methods"><span class="h2n">3</span>방법별 결과표: 어떤 글자를 숫자로 바꾸나</h2>
+
+        <p>1200을 열 가지 모양의 글자로 만들어 방법마다 새 칸에서 실행했습니다. ○는 숫자로 바뀐 것, ×는 글자 그대로인 것입니다. 앞 공백과 뒤 공백은 모든 방법에서 결과가 같아 한 열로 합쳤습니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>글자 숫자 모양 × 변환 방법 (엑셀 2016, 2026-12-24 직접 실행)</caption>
+            <thead><tr><th>방법</th><th>숫자만</th><th>앞뒤 공백</th><th>쉼표</th><th>웹 공백</th><th>줄바꿈</th><th>1200원</th><th>1200-</th><th>00123</th><th>16자리</th></tr></thead>
+            <tbody>
+              <tr><td>녹색 삼각형(숫자로 변환 메뉴)</td><td>표시</td><td>표시</td><td>표시</td><td>없음</td><td>없음</td><td>없음</td><td>없음</td><td>표시</td><td>표시</td></tr>
+              <tr><td>셀 서식만 '숫자'로</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td></tr>
+              <tr><td>서식을 바꾼 뒤 다시 입력(F2 → Enter)</td><td>○</td><td>○</td><td>○</td><td>×</td><td>×</td><td>×</td><td>×</td><td>123</td><td>끝자리 0</td></tr>
+              <tr><td>서식이 '텍스트'인 채로 다시 입력</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td></tr>
+              <tr><td>텍스트 나누기 &gt; 마침</td><td>○</td><td>○</td><td>○</td><td>×</td><td>○</td><td>×</td><td>○ -1200</td><td>123</td><td>끝자리 0</td></tr>
+              <tr><td>선택하여 붙여넣기 &gt; 곱하기(1)</td><td>○</td><td>○</td><td>○</td><td>×</td><td>×</td><td>×</td><td>×</td><td>123</td><td>끝자리 0</td></tr>
+              <tr><td>바꾸기(Ctrl+H) 쉼표 → 없음</td><td>×</td><td>×</td><td>○</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td><td>×</td></tr>
+              <tr><td><code>VALUE</code> · <code>--</code> · <code>+0</code></td><td>○</td><td>○</td><td>○</td><td>#VALUE!</td><td>#VALUE!</td><td>#VALUE!</td><td>#VALUE!</td><td>123</td><td>끝자리 0</td></tr>
+              <tr><td><code>NUMBERVALUE</code></td><td>○</td><td>○</td><td>○</td><td>#VALUE!</td><td>○</td><td>#VALUE!</td><td>#VALUE!</td><td>123</td><td>끝자리 0</td></tr>
+              <tr><td><b>이 글의 정리 수식</b>(<a href="#formula">5번</a>)</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>확인</td><td>123</td><td>끝자리 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="shot"><img src="../assets/img/posts/excel-text-number-methods.webp" width="991" height="352" style="max-width:991px" loading="lazy" decoding="async" alt="결과표 시트의 숫자 부분. 원래 값 열은 숫자만, 앞뒤 공백, 쉼표, 웹 공백, 줄바꿈, 단위 원, 뒤 빼기, 앞 0 코드, 16자리이고 행마다 변환 방법별로 ○, ×, #VALUE!, 123, …3450이 적혀 있다. 맨 아래 초록 줄 이 글의 정리 수식은 웹 공백과 줄바꿈과 단위 원까지 ○이고 뒤 빼기는 확인이다"><figcaption>연습 파일의 결과표 시트입니다. 맨 아래 초록 줄은 시트 안에서 정리 수식이 실제로 계산한 값이고, 나머지 줄은 같은 날 같은 엑셀에서 방법마다 돌린 결과를 적은 것입니다.</figcaption></figure>
+
+        <p>표에서 볼 것은 세 가지입니다.</p>
+        <ul>
+          <li><b>서식만 바꾸면 아무것도 안 바뀝니다.</b> 표시 형식은 보이는 모양만 정합니다. 서식을 '일반'이나 '숫자'로 바꾼 뒤 칸마다 F2 → Enter를 해야 다시 입력되며 숫자가 됩니다. 서식이 '텍스트'인 칸은 다시 입력해도 글자로 남았습니다. 그래서 '텍스트' 서식 열에서는 바꾸기(Ctrl+H)로 쉼표를 지워도 글자 그대로였습니다.</li>
+          <li><b>텍스트 나누기가 가장 넓습니다.</b> 열을 고르고 <b>데이터 &gt; 텍스트 나누기</b>에서 바로 <b>마침</b>을 누르면 열 전체를 다시 읽습니다. 녹색 삼각형이 없는 줄바꿈 칸까지 바뀌었고, 3단계 <b>고급</b> 창의 뒤에 붙은 빼기 기호를 음수로 읽는 옵션(영문판 Trailing minus for negative numbers)을 켜면 1200-가 -1200이 되었습니다. 이 옵션을 끄고 돌리면 1200-는 글자로 남았습니다. 한 번에 한 열씩만 고를 수 있습니다.</li>
+          <li><b>VALUE와 곱하기 1은 같은 범위만 고칩니다.</b> 앞뒤 공백과 쉼표까지는 되지만, 웹 공백·줄바꿈·단위가 붙으면 VALUE는 #VALUE!를 내고 곱하기는 글자를 그대로 둡니다. NUMBERVALUE는 줄바꿈까지 처리했습니다.</li>
+        </ul>
+
+        <p class="note">'숫자로 변환' 메뉴는 이번에 화면에서 직접 누르지 않고, 그 메뉴가 나오는 녹색 삼각형이 어느 칸에 붙는지만 확인했습니다. 메뉴의 동작은 <a href="https://support.microsoft.com/ko-kr/excel/convert-numbers-stored-as-text-to-numbers-in-excel" rel="noopener">마이크로소프트 도움말</a>에 나온 대로 삼각형이 있는 칸을 숫자로 바꾸는 것입니다.</p>
+
+        <h2 id="nbsp"><span class="h2n">4</span>웹에서 복사한 숫자: 한국어 엑셀에서 CHAR(160)은 통하지 않습니다</h2>
+
+        <p>웹 화면의 표를 복사하면 숫자 뒤에 '줄 바꿈 없는 공백'(유니코드 160번)이 붙어 오는 경우가 있습니다. 칸에서는 보통 공백처럼 보이지만 엑셀은 공백으로 치지 않습니다. 실험에서 이 칸만 녹색 삼각형도 없고, VALUE·NUMBERVALUE·곱하기 1·텍스트 나누기가 모두 실패했습니다. NUMBERVALUE 도움말에는 '공백은 무시된다'고 되어 있지만 이 공백은 예외였습니다.</p>
+
+        <p>흔히 알려진 해결법은 <code>SUBSTITUTE(A1,CHAR(160),"")</code>입니다. 그런데 한국어 윈도우의 엑셀 2016에서는 <code>=CODE(CHAR(160))</code>도, <code>=UNICODE(CHAR(160))</code>도 <b>32</b>(일반 공백)가 나왔습니다. CHAR는 윈도우 문자표(한국어는 949)를 따르기 때문입니다. 그래서 위 수식은 이 공백을 지우지 못합니다. 유니코드 번호로 만드는 <code>UNICHAR(160)</code>은 160이 나왔고, 이것으로 바꾸자 숫자가 되었습니다.</p>
+
+        <pre><code>웹 공백 지우기   =VALUE(SUBSTITUTE(A2,UNICHAR(160),""))
+웹 공백 있는지   =ISNUMBER(FIND(UNICHAR(160),A2))</code></pre>
+
+        <p>바꾸기(Ctrl+H)로 지우려면 '찾을 내용'에 그 공백 문자를 넣어야 합니다. 같은 바꾸기를 매크로 명령으로 실행했을 때는 숫자로 바뀌었지만, 키보드로 그 문자를 입력하는 방법은 PC마다 달라서 이 글에서는 수식을 권합니다. UNICHAR와 UNICODE는 엑셀 2013부터 있습니다.</p>
+
+        <h2 id="formula"><span class="h2n">5</span>그대로 복사해 쓰는 정리 수식</h2>
+
+        <p>글자 숫자를 옆 열에서 한 번에 정리하는 수식입니다. 이미 숫자인 칸은 그대로 두고, 웹 공백 → 일반 공백, 쉼표·'원' 지우기, 줄바꿈 지우기(CLEAN), 앞뒤 공백 지우기(TRIM)를 한 뒤 숫자로 바꿉니다. 그래도 못 바꾸면 "확인"을 띄웁니다.</p>
+
+        <pre><code>=IF(ISNUMBER(A2),A2,IFERROR(VALUE(TRIM(CLEAN(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(A2,UNICHAR(160)," "),",",""),"원","")))),"확인"))</code></pre>
+
+        <p>결과표 맨 아래 줄이 이 수식의 실제 결과입니다. 1200-처럼 빼기 기호가 뒤에 붙은 값은 "확인"으로 남겼습니다. 반품이나 차감을 그렇게 적는 프로그램이 있어서, 수식이 몰래 양수로 바꾸거나 빼 버리지 않게 했습니다. 이런 칸은 그 열만 <a href="#methods">텍스트 나누기</a>(뒤 빼기 기호 옵션 켬)로 바꾸면 됩니다. 연습 파일에서는 정리 금액 합계 438,500에 1줄("확인")이 빠져 있고, 위쪽 '못 고친 칸'에 1이 나옵니다.</p>
+
+        <p>정리한 값으로 원래 열을 바꾸려면 정리 열을 복사해 원래 열에 <b>선택하여 붙여넣기 &gt; 값</b>(Ctrl+Alt+V → V)으로 붙여 넣습니다. 그 전에 원래 열 서식이 '텍스트'면 '일반'으로 바꿔 두세요. 텍스트 서식 칸에 붙여 넣은 숫자는 다시 입력할 때 글자로 돌아갈 수 있습니다.</p>
+
+        <h2 id="dates"><span class="h2n">6</span>날짜가 글자일 때: 텍스트 나누기에서 '날짜 YMD'를 고릅니다</h2>
+
+        <p>날짜도 같은 일이 생깁니다. 글자 날짜는 기간 조건 SUMIFS, 피벗 테이블의 월별 그룹, 기한 색칠에서 빠집니다(<a href="excel-pivot-table-practical-guide.html">피벗 테이블 글</a>, <a href="excel-conditional-formatting-data-validation.html">조건부 서식 글</a>). 2026년 12월 1일을 여섯 가지 글자로 만들어 돌린 결과입니다.</p>
+
+        <figure class="shot"><img src="../assets/img/posts/excel-text-date-methods.webp" width="720" height="246" style="max-width:720px" loading="lazy" decoding="async" alt="결과표 시트의 날짜 부분. 원래 값 2026-12-01, 2026.12.01, 20261201, 2026. 12. 1., 2026/12/01, 12/01/2026에 대해 셀 서식만 날짜로는 모두 ×, 텍스트 나누기 날짜 YMD는 12/01/2026을 빼고 모두 ○, DATEVALUE는 2026-12-01과 2026/12/01만 ○이다. 20261201은 다시 입력, 텍스트 나누기 일반, 곱하기 1에서 숫자로 표시된다"><figcaption>결과표 시트의 날짜 부분입니다. '숫자'는 20261201이라는 숫자가 되었다는 뜻이고 날짜가 아닙니다. 맨 아래 초록 줄은 정리 수식의 실제 계산입니다.</figcaption></figure>
+
+        <ul>
+          <li><b>2026-12-01, 2026/12/01</b>은 거의 모든 방법으로 날짜가 되었습니다. <b>2026.12.01</b>과 <b>2026. 12. 1.</b>(웹·홈택스 화면에서 흔한 모양)은 다시 입력, 곱하기 1, DATEVALUE가 모두 실패했습니다.</li>
+          <li><b>텍스트 나누기에서 3단계 열 데이터 서식을 '날짜'·'YMD'로 고르면</b> 점 찍은 날짜와 20261201까지 다섯 가지가 모두 날짜가 되었습니다. 날짜 열은 이 방법이 가장 빠릅니다.</li>
+          <li><b>20261201</b>은 다시 입력하거나 곱하기 1을 하면 날짜가 아니라 20,261,201이라는 숫자가 됩니다. 서식을 날짜로 바꾸면 엉뚱한 값이 나오니 위 방법이나 <code>DATE(LEFT(A2,4),MID(A2,5,2),RIGHT(A2,2))</code>를 씁니다.</li>
+          <li><b>12/01/2026</b>처럼 연도가 뒤에 오는 값은 주의하세요. 다시 입력하면 앞 숫자를 월로 읽어 12월 1일이 되었고, 05/12/2026은 <b>5월 12일</b>이 되었습니다. 해외 거래처 자료에서 이 값이 '일/월/연'이었다면 날짜가 조용히 바뀝니다. 13/01/2026처럼 월이 될 수 없는 값만 글자로 남았습니다.</li>
+        </ul>
+
+        <p>점 찍은 날짜와 8자리 날짜를 함께 정리하는 수식입니다. 못 바꾼 값은 "확인"으로 나오고, 연도가 뒤에 오는 값은 일부러 "확인"으로 남깁니다. 결과 칸 서식은 날짜(yyyy-mm-dd)로 바꿔 주세요.</p>
+
+        <pre><code>=IF(ISNUMBER(A2),A2,IFERROR(DATEVALUE(SUBSTITUTE(TRIM(SUBSTITUTE(SUBSTITUTE(A2," ",""),"."," "))," ","-")),IFERROR(DATE(LEFT(A2,4),MID(A2,5,2),RIGHT(A2,2)),"확인")))</code></pre>
+
+        <h2 id="keep"><span class="h2n">7</span>바꾸면 안 되는 열: 앞 0 코드와 16자리 번호</h2>
+
+        <p>모든 글자 숫자를 바꾸면 안 됩니다. 결과표에서 00123은 모든 방법에서 123이 되었고, 1234567890123456은 1234567890123450이 되었습니다. 엑셀은 숫자를 15자리까지만 기억하고 그 뒤를 0으로 바꾸기 때문입니다(<a href="https://support.microsoft.com/ko-kr/excel/format-numbers-as-text" rel="noopener">마이크로소프트 도움말</a>). 두 경우 모두 녹색 삼각형이 붙어 있어서 '숫자로 변환'을 누르기 쉽다는 점이 더 위험합니다.</p>
+
+        <ul>
+          <li>거래처 코드, 우편번호, 사업자등록번호처럼 <b>계산하지 않는 번호</b>는 글자로 둡니다. 녹색 삼각형이 거슬리면 '오류 무시'를 고릅니다.</li>
+          <li>카드 번호, 승인 번호처럼 <b>16자리 이상</b>인 번호는 반드시 글자로 둡니다. 24자리 승인번호가 앞 15자리만 같아도 같은 번호로 잡힌 사례는 <a href="hometax-e-tax-invoice-automation.html">전자세금계산서 대조 글</a>에 있습니다.</li>
+          <li>여러 열을 한꺼번에 고르고 바꾸지 말고, <b>금액·수량·날짜 열만</b> 골라서 바꿉니다.</li>
+        </ul>
+
+        <h2 id="lookup"><span class="h2n">8</span>VLOOKUP이 #N/A일 때: 코드가 숫자와 글자로 갈렸는지 봅니다</h2>
+
+        <p>"숫자 vlookup 안됨"으로 검색되는 경우 대부분이 이것입니다. 찾는 값은 숫자 1002인데 단가표의 코드는 글자 "1002"이거나, 그 반대이면 VLOOKUP과 MATCH가 #N/A를 냅니다. 이상한 점은 <code>COUNTIF</code>는 있다고 답한다는 것입니다.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>코드가 숫자와 글자로 갈렸을 때 (엑셀 2016, 직접 계산)</caption>
+            <thead><tr><th>수식</th><th>결과</th></tr></thead>
+            <tbody>
+              <tr><td><code>=VLOOKUP(1002,글자코드표,2,0)</code></td><td>#N/A</td></tr>
+              <tr><td><code>=MATCH(1002,글자코드열,0)</code></td><td>#N/A</td></tr>
+              <tr><td><code>=COUNTIF(글자코드열,1002)</code></td><td>1 (있다고 나옴)</td></tr>
+              <tr><td><code>=VLOOKUP(1002&amp;"",글자코드표,2,0)</code></td><td>찾음</td></tr>
+              <tr><td><code>=VLOOKUP("1002",숫자코드표,2,0)</code></td><td>#N/A</td></tr>
+              <tr><td><code>=VLOOKUP(--"1002",숫자코드표,2,0)</code></td><td>찾음</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>COUNTIF로 '있는지' 확인하고 VLOOKUP을 믿으면 원인을 못 찾습니다. 단가표 코드가 글자면 찾는 값에 <code>&amp;""</code>를 붙이고, 단가표 코드가 숫자면 찾는 값에 <code>--</code>를 붙입니다. 연습 파일의 품목(조회) 열은 그대로 두었기 때문에 품목코드가 글자인 2줄에서 #N/A가 납니다. 코드가 앞 0이 붙은 글자라면 <a href="#keep">7번</a>처럼 단가표 쪽을 글자로 맞추는 게 안전합니다. 찾기 함수 자체의 차이는 <a href="excel-xlookup-vs-vlookup.html">XLOOKUP·VLOOKUP 글</a>에 있습니다.</p>
+
+        <h2 id="practice"><span class="h2n">9</span>연습 파일로 따라 하기</h2>
+
+        <p><a href="../assets/files/text-number-practice.xlsx" download>텍스트 숫자 연습 파일 내려받기 (xlsx, 16KB)</a>. 매크로 없이 수식만 들어 있습니다. 시트는 안내, 연습, 결과표, 단가표 네 장입니다.</p>
+
+        <ol>
+          <li><b>연습</b> 시트 위쪽에서 금액 SUM(231,000)과 정리 금액 SUM(438,500)이 다른 것을 봅니다.</li>
+          <li>확인 열에서 어느 칸이 글자인지 봅니다. 녹색 삼각형이 있는 칸과 비교해 보세요. 85000(웹 공백), 15000원, 3000-에는 삼각형이 없습니다.</li>
+          <li>금액 열(E5:E16)을 고르고 <b>데이터 &gt; 텍스트 나누기 &gt; 마침</b>을 눌러 봅니다. 같은 명령을 엑셀 2016에서 실행하자 금액 SUM이 231,000에서 335,500으로 바뀌고, 3000-는 -3000이 되었습니다. 되돌릴 때는 Ctrl+Z입니다.</li>
+          <li>85000(웹 공백)과 15000원 두 칸은 글자로 남습니다. 이 두 칸은 정리 금액 열처럼 5번 수식으로 바꿉니다. 3000-가 글자로 남았다면 텍스트 나누기 3단계의 <b>고급</b> 창에서 뒤에 붙은 빼기 기호를 음수로 읽는 옵션이 켜져 있는지 확인합니다.</li>
+          <li>품목코드 열의 글자 2칸 때문에 생긴 #N/A를, 품목(조회) 수식에 <code>--</code>를 붙여 고쳐 봅니다.</li>
+        </ol>
+
+        <p>받은 파일을 매번 정리해야 한다면 정리 열을 미리 넣어 둔 양식을 만들어 두는 게 빠릅니다. 여러 파일을 하나로 모은 뒤 정리하려면 <a href="excel-combine-multiple-files.html">여러 파일 합치기 글</a>을, 정리한 표에서 중복을 지우려면 <a href="excel-remove-duplicates-practical-guide.html">중복 제거 글</a>을 보세요.</p>
+
+        <h2 id="source"><span class="h2n">10</span>확인한 방법과 참고 문서</h2>
+
+        <p>모든 결과는 2026년 12월 24일 한국어 윈도우의 엑셀 2016(버전 16.0, 빌드 4266, 날짜 순서 연-월-일, 소수점 '.', 천 단위 ',')에서 직접 돌린 것입니다. 글자 숫자는 <code>="1200 "</code> 같은 수식 결과를 값으로 붙여 넣어 만들었고(다른 프로그램에서 받은 파일과 같은 상태), 방법마다 새 칸에서 실행했습니다. 텍스트 나누기, 붙여넣기, 바꾸기는 엑셀의 같은 명령을 매크로(COM)로 실행했고, 다시 입력은 칸의 내용을 그대로 다시 넣는 방식으로 F2 → Enter를 재현했습니다. 다른 버전이나 영어 윈도우에서는 CHAR(160), 날짜 해석 결과가 다를 수 있습니다.</p>
+        <ul>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/convert-numbers-stored-as-text-to-numbers-in-excel" rel="noopener">Microsoft 지원: Excel에서 텍스트로 저장된 숫자를 숫자로 변환 (숫자로 변환, VALUE)</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/fix-text-formatted-numbers-by-applying-a-number-format" rel="noopener">Microsoft 지원: 숫자 서식을 적용하여 텍스트 서식이 지정된 숫자 수정 (선택하여 붙여넣기 곱하기)</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/functions/numbervalue-function" rel="noopener">Microsoft 지원: NUMBERVALUE 함수</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/format-numbers-as-text" rel="noopener">Microsoft 지원: 숫자에 텍스트 서식 지정 (15자리 정밀도)</a></li>
+          <li><a href="https://support.microsoft.com/ko-kr/excel/convert-dates-stored-as-text-to-dates" rel="noopener">Microsoft 지원: 텍스트로 저장된 날짜를 날짜로 변환</a></li>
+        </ul>
+      </div>
+
+      <section class="faq">
+        <h2>자주 묻는 질문</h2>
+        <details>
+          <summary>엑셀 텍스트를 숫자로 한 번에 일괄 변환하는 방법은요?</summary>
+          <div class="a"><p>열을 고르고 데이터 &gt; 텍스트 나누기에서 바로 마침을 누르는 방법이 가장 넓게 통했습니다. 앞뒤 공백, 쉼표, 줄바꿈이 붙은 숫자까지 바뀌었습니다. 한 번에 한 열씩 됩니다. 웹 공백이나 '원'이 붙은 칸은 이 글 5번의 정리 수식을 옆 열에 넣어 바꿉니다.</p></div>
+        </details>
+        <details>
+          <summary>셀 서식을 숫자로 바꿨는데 왜 그대로인가요?</summary>
+          <div class="a"><p>서식은 보이는 모양만 바꾸고 들어 있는 값은 그대로 둡니다. 실험에서 서식만 바꾼 칸은 열 가지 모두 글자였습니다. 서식을 바꾼 뒤 칸마다 F2 → Enter로 다시 입력하거나, 텍스트 나누기·곱하기 1 같은 방법으로 값을 다시 넣어야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>VALUE 함수를 썼는데 #VALUE! 오류가 납니다.</summary>
+          <div class="a"><p>숫자 말고 다른 글자가 붙어 있는 경우입니다. 실험에서는 웹에서 복사한 공백, 줄바꿈, '원', 뒤에 붙은 빼기 기호에서 #VALUE!가 났습니다. SUBSTITUTE로 UNICHAR(160), 쉼표, '원'을 지우고 CLEAN·TRIM을 거친 뒤 VALUE를 쓰면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>SUBSTITUTE(A1,CHAR(160),"")로 공백이 안 지워집니다.</summary>
+          <div class="a"><p>한국어 윈도우의 엑셀에서는 CHAR(160)이 일반 공백(32)이 됩니다. 엑셀 2016에서 =CODE(CHAR(160))이 32로 나왔습니다. 웹에서 온 줄 바꿈 없는 공백은 UNICHAR(160)으로 지워야 합니다.</p></div>
+        </details>
+        <details>
+          <summary>숫자인데 VLOOKUP이 #N/A가 나옵니다.</summary>
+          <div class="a"><p>찾는 값과 표의 코드 중 한쪽은 숫자, 한쪽은 글자일 가능성이 큽니다. 이때 COUNTIF는 1을 내서 있는 것처럼 보입니다. 표 코드가 글자면 찾는 값에 &amp;""를, 표 코드가 숫자면 --를 붙여 맞춥니다.</p></div>
+        </details>
+        <details>
+          <summary>20261201 같은 숫자를 날짜로 바꾸려면요?</summary>
+          <div class="a"><p>서식만 날짜로 바꾸면 엉뚱한 날짜가 나옵니다. 텍스트 나누기 3단계에서 '날짜'와 'YMD'를 고르거나, =DATE(LEFT(A2,4),MID(A2,5,2),RIGHT(A2,2))를 씁니다. 2026.12.01이나 2026. 12. 1. 같은 점 찍은 날짜도 텍스트 나누기 '날짜 YMD'로 바뀌었습니다.</p></div>
+        </details>
+      </section>
+
+
+
+
+
+      <div class="author-box">
+        <div class="avatar" aria-hidden="true">테</div>
+        <div>
+          <b>테크노트 운영자</b>
+          <p>식품 제조사에서 영업·마케팅을 합니다. 거래처 응대, 견적, 스펙 문서, 재고 정리처럼 매달 돌아오는 일에 자동화를 붙여 쓰고, 데인 것들을 여기에 적습니다. 틀린 데가 보이면 알려 주세요. 고쳐서 다시 올립니다.</p>
+        </div>
+      </div>
+
+      <nav class="post-nav" aria-label="다른 글">
+        <a href="excel-inventory-management-template.html"><span class="dir">함께 읽기</span>엑셀 재고관리 양식, 글자로 들어간 수량이 현재고에서 빠지는 이유</a>
+        <a href="excel-xlookup-vs-vlookup.html"><span class="dir">이어서 읽기</span>엑셀 XLOOKUP, VLOOKUP에서 갈아탈 때 달라지는 것</a>
+      </nav>
+    </article>
+
+    <aside class="post-aside">
+      <div class="toc toc-side" data-toc aria-label="목차"></div>
+      <div class="aside-card">
+        <h3>이 글의 도구</h3>
+        <p>엑셀</p>
+        <p><a href="../about.html">도구 소개와 제휴 고지 →</a></p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h9M5 17h6"/></svg></span>
+          테크노트<small>TechNote</small>
+        </a>
+        <p class="about">회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</p>
+      </div>
+      <div>
+        <h4>글</h4>
+        <ul>
+          <li><a href="../index.html?cat=ai">AI·업무 자동화</a></li>
+          <li><a href="../index.html?cat=office">엑셀·시트·노션</a></li>
+          <li><a href="../index.html?cat=data">데이터·문서 정리</a></li>
+          <li><a href="../index.html?cat=security">IT 보안</a></li>
+          <li><a href="../index.html?cat=it">IT·업무환경</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <ul>
+          <li><a href="../about.html">소개</a></li>
+          <li><a href="../contact.html">문의</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../feed.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 테크노트. 모든 글의 저작권은 작성자에게 있습니다.</span>
+      <span>일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/app.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9a62e32df4204f819c1d876e872a27d5"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "excel-convert-text-to-number",
+    title: "엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다",
+    cat: "office",
+    date: "2026-12-29",
+    read: "10분",
+    tags: ["엑셀", "텍스트 숫자", "VALUE"]
+  },
+  {
     slug: "excel-inventory-management-template",
     title: "엑셀 재고관리 양식 만들기, 현재고는 품목별 SUMIFS로 더합니다",
     cat: "office",

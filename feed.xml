@@ -5,8 +5,16 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:35:00 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다</title>
+      <link>https://technotehq.com/posts/excel-convert-text-to-number.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/excel-convert-text-to-number.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <category>엑셀·시트·노션</category>
+      <description>텍스트로 저장된 숫자·날짜를 바꾸는 방법 8가지를 엑셀 2016에서 글자 모양 10가지에 돌린 결과표. 한국어 엑셀의 CHAR(160) 함정, 정리 수식, 연습 파일.</description>
+    </item>
     <item>
       <title>엑셀 재고관리 양식 만들기, 현재고는 품목별 SUMIFS로 더합니다</title>
       <link>https://technotehq.com/posts/excel-inventory-management-template.html</link>
