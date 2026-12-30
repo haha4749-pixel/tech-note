@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "korea-ai-assistant-agents-2026-12",
+    title: "2026년 12월 한국 AI 비서 총정리: 모두의 AI·닷츠·뮤즈·클로드 듀엣·제미나이·버드·피클, 무료와 유료 비교",
+    cat: "ai",
+    date: "2026-12-30",
+    read: "9분",
+    tags: ["AI 비서", "AI 에이전트", "비교"]
+  },
+  {
     slug: "excel-convert-text-to-number",
     title: "엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다",
     cat: "office",

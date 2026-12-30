@@ -73,6 +73,7 @@ PAGES = [
     "posts/excel-combine-multiple-files.html",
     "posts/excel-inventory-management-template.html",
     "posts/excel-convert-text-to-number.html",
+    "posts/korea-ai-assistant-agents-2026-12.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -220,7 +221,7 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 26개 표시", total == 26, f"{total}")
+            check("홈 카드 27개 표시", total == 27, f"{total}")
             page.click('[data-filter="office"]')
             page.wait_for_timeout(120)
             office_cat = page.locator("[data-post]:visible").count()
@@ -249,7 +250,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=ai", wait_until="load")
             page.wait_for_timeout(150)
             ai = page.locator("[data-post]:visible").count()
-            check("?cat=ai 링크 5개", ai == 5, f"{ai}")
+            check("?cat=ai 링크 6개", ai == 6, f"{ai}")
             check("?cat=ai 칩 활성", page.get_attribute('[data-filter="ai"]', "aria-pressed") == "true")
             page.goto(base_url + "index.html?cat=office", wait_until="load")
             page.wait_for_timeout(150)

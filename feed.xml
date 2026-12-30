@@ -5,8 +5,16 @@
     <link>https://technotehq.com/</link>
     <description>회사에서 실제로 쓰는 IT·AI·자동화 이야기. 확인한 날짜를 밝히고, 추측은 추측이라고 적습니다.</description>
     <language>ko-KR</language>
-    <lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
     <atom:link href="https://technotehq.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026년 12월 한국 AI 비서 총정리: 모두의 AI·닷츠·뮤즈·클로드 듀엣·제미나이·버드·피클, 무료와 유료 비교</title>
+      <link>https://technotehq.com/posts/korea-ai-assistant-agents-2026-12.html</link>
+      <guid isPermaLink="true">https://technotehq.com/posts/korea-ai-assistant-agents-2026-12.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>AI·업무 자동화</category>
+      <description>2026년 12월 국내 AI 비서 9종(모두의 AI 3종, 제미나이 에이전트, 뮤즈, 피클, 네이버 버드, 닷츠, 클로드 듀엣)의 비용·쓰는 곳·잘하는 일 비교, 선택 가이드, 국내 사이트 18곳 robots.txt 직접 확인 결과, 맡기기 전 확인 목록.</description>
+    </item>
     <item>
       <title>엑셀 텍스트로 저장된 숫자 변환, 방법마다 못 고치는 글자가 다릅니다</title>
       <link>https://technotehq.com/posts/excel-convert-text-to-number.html</link>
