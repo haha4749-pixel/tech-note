@@ -1,0 +1,123 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//technotehq.com//CES 2027 Korea time//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:CES 2027 주요 발표 (한국 시간)
+BEGIN:VEVENT
+UID:ces2027-unveiled@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270105T000000Z
+DTEND:20270105T030000Z
+SUMMARY:CES Unveiled (미디어 전용 사전 공개)
+LOCATION:Mandalay Bay\, Shoreline Exhibit Hall, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/04 (월) 16:00~19:00 / 한국 01/
+ 05 (화) 09:00~12:00. 출처: ces.tech 일정. 취재진만 입장. 일정
+ 은 바뀔 수 있으니 공식 페이지를 확인하세요. technotehq.c
+ om
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-samsung@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270105T030000Z
+DTEND:20270105T040000Z
+SUMMARY:삼성전자 더 퍼스트 룩 2027
+LOCATION:Wynn Las Vegas\, Latour Ballroom, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/04 (월) 19:00~20:00 / 한국 01/
+ 05 (화) 12:00~13:00. 출처: ces.tech·삼성 뉴스룸. 삼성 뉴스룸
+ ·유튜브 생중계. 일정은 바뀔 수 있으니 공식 페이지를 
+ 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-lg@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270105T160000Z
+DTEND:20270105T170000Z
+SUMMARY:LG 월드 프리미어 (이족보행 클로이드 첫 공개)
+LOCATION:Mandalay Bay Convention Center, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/05 (화) 08:00 / 한국 01/06 (
+ 수) 01:00. 출처: LG 글로벌 뉴스룸. LG 웹사이트·유튜브·X 
+ 생중계\, 끝나는 시각 미발표. 일정은 바뀔 수 있으니 공
+ 식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-kia@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270105T210000Z
+DTEND:20270105T220000Z
+SUMMARY:기아 CES 2027 미디어데이 (아틀라스 물류 전략·새 
+ 로봇)
+LOCATION:Mandalay Bay Convention Center, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/05 (화) 13:00 / 한국 01/06 (
+ 수) 06:00. 출처: 기아 뉴스룸. 끝나는 시각 미발표. 일정
+ 은 바뀔 수 있으니 공식 페이지를 확인하세요. technotehq.c
+ om
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-waymo@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T023000Z
+DTEND:20270106T034500Z
+SUMMARY:웨이모 기조연설
+LOCATION:Venetian\, Palazzo Ballroom, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/05 (화) 18:30~19:45 / 한국 01/
+ 06 (수) 11:30~12:45. 출처: ces.tech 기조연설. 일정은 바뀔 수 
+ 있으니 공식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-cta@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T163000Z
+DTEND:20270106T180000Z
+SUMMARY:CTA 산업 현황 + 워너뮤직 기조연설
+LOCATION:Venetian\, Palazzo Ballroom, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/06 (수) 08:30~10:00 / 한국 01/
+ 07 (목) 01:30~03:00. 출처: ces.tech 기조연설. 일정은 바뀔 수 
+ 있으니 공식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-qualcomm@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T184000Z
+DTEND:20270106T190500Z
+SUMMARY:퀄컴 기조연설 (크리스티아노 아몬)
+LOCATION:Fontainebleau\, Breakthrough Stage, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/06 (수) 10:40~11:05 / 한국 01/
+ 07 (목) 03:40~04:05. 출처: ces.tech 기조연설. 일정은 바뀔 수 
+ 있으니 공식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-wpp@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270106T190000Z
+DTEND:20270106T194000Z
+SUMMARY:WPP 기조연설
+LOCATION:ARIA\, Mariposa 5, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/06 (수) 11:00~11:40 / 한국 01/
+ 07 (목) 04:00~04:40. 출처: ces.tech 기조연설. 일정은 바뀔 수 
+ 있으니 공식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-lenovo@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270107T010000Z
+DTEND:20270107T023000Z
+SUMMARY:레노버 테크 월드 기조연설 (스피어)
+LOCATION:Sphere, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/06 (수) 17:00~18:30 / 한국 01/
+ 07 (목) 10:00~11:30. 출처: ces.tech 기조연설. 별도 입장권. 일
+ 정은 바뀔 수 있으니 공식 페이지를 확인하세요. technoteh
+ q.com
+END:VEVENT
+BEGIN:VEVENT
+UID:ces2027-taketwo@technotehq.com
+DTSTAMP:20261230T000000Z
+DTSTART:20270107T180000Z
+DTEND:20270107T184000Z
+SUMMARY:테이크투 인터랙티브 기조연설
+LOCATION:ARIA\, Mariposa 5, Las Vegas
+DESCRIPTION:현지(라스베이거스) 01/07 (목) 10:00~10:40 / 한국 01/
+ 08 (금) 03:00~03:40. 출처: ces.tech 기조연설. 일정은 바뀔 수 
+ 있으니 공식 페이지를 확인하세요. technotehq.com
+END:VEVENT
+END:VCALENDAR

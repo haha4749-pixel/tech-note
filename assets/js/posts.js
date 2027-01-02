@@ -2,6 +2,14 @@
    새 글을 추가하면 이 배열과 index.html 카드, sitemap.xml, feed.xml 을 함께 갱신합니다. */
 window.TN_POSTS = [
   {
+    slug: "ces-2027-preview-korea-time-robots",
+    title: "CES 2027 미리보기 핵심 정리: 일정·한국 시간, 삼성·LG·기아 로봇, 116형 RGB TV, 생중계 보는 법",
+    cat: "it",
+    date: "2027-01-02",
+    read: "8분",
+    tags: ["CES 2027", "로봇", "일정"]
+  },
+  {
     slug: "korea-ai-assistant-agents-2026-12",
     title: "2026년 12월 한국 AI 비서 총정리: 모두의 AI·닷츠·뮤즈·클로드 듀엣·제미나이·버드·피클, 무료와 유료 비교",
     cat: "ai",

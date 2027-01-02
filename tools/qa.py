@@ -74,6 +74,7 @@ PAGES = [
     "posts/excel-inventory-management-template.html",
     "posts/excel-convert-text-to-number.html",
     "posts/korea-ai-assistant-agents-2026-12.html",
+    "posts/ces-2027-preview-korea-time-robots.html",
     "about.html",
     "contact.html",
     "privacy.html",
@@ -221,7 +222,7 @@ def main() -> int:
             # ---------- 검색 · 필터 ----------
             page.goto(base_url + "index.html", wait_until="load")
             total = page.locator("[data-post]:visible").count()
-            check("홈 카드 27개 표시", total == 27, f"{total}")
+            check("홈 카드 28개 표시", total == 28, f"{total}")
             page.click('[data-filter="office"]')
             page.wait_for_timeout(120)
             office_cat = page.locator("[data-post]:visible").count()
@@ -237,7 +238,7 @@ def main() -> int:
             page.click('[data-filter="it"]')
             page.wait_for_timeout(120)
             itcat = page.locator("[data-post]:visible").count()
-            check("IT·업무환경 필터 2개", itcat == 2, f"{itcat}")
+            check("IT·업무환경 필터 3개", itcat == 3, f"{itcat}")
             page.click('[data-filter="all"]')
             page.fill("#q", "n8n")
             page.wait_for_timeout(150)
@@ -267,7 +268,7 @@ def main() -> int:
             page.goto(base_url + "index.html?cat=it", wait_until="load")
             page.wait_for_timeout(150)
             it_url = page.locator("[data-post]:visible").count()
-            check("?cat=it 링크 2개", it_url == 2, f"{it_url}")
+            check("?cat=it 링크 3개", it_url == 3, f"{it_url}")
 
             # ---------- 글 페이지 기능 ----------
             post = base_url + "posts/pdf-data-extraction.html"
